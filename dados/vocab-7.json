@@ -3,81 +3,81 @@
   "tema": "Esporte, música e lazer",
   "dias": [
     { "p": [
-      ["team", "time; equipe", "n", "Our team practices three times a week."],
+      ["opponent", "adversário", "n", "Our opponent was very strong."],
       ["coach", "técnico", "n", "The coach gave us a new drill."],
       ["referee", "árbitro", "n", "The referee blew the whistle."],
-      ["match", "partida", "n", "The match starts at seven."],
+      ["rival", "rival", "n", "Our biggest rival plays in the same city."],
       ["tournament", "torneio", "n", "We are playing in a tournament this weekend."],
-      ["champion", "campeão", "n", "She became the state champion."],
+      ["captain", "capitão", "n", "The captain gave a speech before the game."],
       ["supporter", "torcedor; apoiador", "n", "He is a loyal supporter of that team."],
       ["stadium", "estádio", "n", "The stadium was full of people."],
-      ["league", "liga; campeonato", "n", "Her team is first in the league."]
+      ["trophy", "troféu", "n", "Our team won the trophy."]
     ], "c": ["it is worth noting that", "vale notar que", "exp", "It is worth noting that this team has won five titles."] },
     { "p": [
-      ["point", "ponto", "n", "She won the last point with a strong serve."],
-      ["win", "ganhar", "v", "We won the first set."],
-      ["lose", "perder", "v", "They lost by two points."],
+      ["spike", "cortada", "n", "She jumped and hit a powerful spike."],
+      ["block", "bloquear", "v", "Tall players block the ball at the net."],
+      ["dribble", "driblar", "v", "He can dribble past three players."],
       ["defend", "defender", "v", "Our libero defends very well."],
       ["attack", "atacar; ataque", "v", "The team attacks from the left side."],
-      ["serve", "sacar; saque", "v", "It is my turn to serve."],
-      ["train", "treinar", "v", "I train five days a week."],
-      ["compete", "competir", "v", "She competes in national tournaments."],
+      ["sprint", "correr em velocidade", "v", "The runners sprint in the last hundred meters."],
+      ["kick", "chutar", "v", "Kick the ball to your teammate."],
+      ["tie", "empatar", "v", "We tied the game in the last minute."],
       ["throw", "arremessar; jogar", "v", "Throw the ball to your partner."]
     ], "c": ["plays a key role in", "tem um papel fundamental em", "exp", "Teamwork plays a key role in every sport."] },
     { "p": [
-      ["exercise", "exercício; exercitar-se", "n", "Regular exercise helps me sleep better."],
+      ["stamina", "resistência física", "n", "Running every day builds stamina."],
       ["muscle", "músculo", "n", "Swimming builds strong muscles."],
       ["stretch", "alongar", "v", "Stretch before you run."],
-      ["warm up", "aquecer", "pv", "We warm up for ten minutes before the game."],
+      ["squat", "agachamento", "n", "A squat works your legs."],
       ["endurance", "resistência", "n", "Running improves your endurance."],
       ["coordination", "coordenação", "n", "Dancing improves my coordination."],
-      ["workout", "treino; sessão de exercícios", "n", "My workout lasts about an hour."],
-      ["fitness", "condicionamento físico", "n", "He wants to improve his fitness."],
-      ["athlete", "atleta", "n", "A professional athlete trains every day."]
+      ["flexibility", "flexibilidade", "n", "Yoga improves your flexibility."],
+      ["posture", "postura", "n", "Good posture helps your back."],
+      ["sweat", "suar", "v", "We sweat a lot during the game."]
     ], "c": ["due to", "devido a", "exp", "The game was canceled due to the rain."] },
     { "p": [
-      ["song", "música; canção", "n", "This song is stuck in my head."],
-      ["lyrics", "letra (de música)", "n", "I know all the lyrics by heart."],
-      ["melody", "melodia", "n", "The melody is simple but beautiful."],
+      ["genre", "gênero (musical)", "n", "Pop is my favorite music genre."],
+      ["chorus", "refrão", "n", "Everyone sings the chorus together."],
+      ["playlist", "lista de músicas; playlist", "n", "I made a playlist for the trip."],
       ["rhythm", "ritmo", "n", "I like songs with a fast rhythm."],
-      ["beat", "batida", "n", "The beat makes everyone dance."],
-      ["singer", "cantor(a)", "n", "My favorite singer is coming to Brazil."],
+      ["composer", "compositor", "n", "Mozart was a famous composer."],
+      ["soundtrack", "trilha sonora", "n", "The movie has a beautiful soundtrack."],
       ["band", "banda", "n", "He plays the drums in a band."],
-      ["album", "álbum", "n", "Her new album comes out on Friday."],
-      ["concert", "show; concerto", "n", "We bought tickets for the concert."]
+      ["harmony", "harmonia", "n", "The singers created a perfect harmony."],
+      ["acoustic", "acústico", "adj", "He played an acoustic guitar."]
     ], "c": ["in terms of", "em termos de", "exp", "In terms of price, this concert is a bargain."] },
     { "p": [
-      ["voice", "voz", "n", "She has a powerful voice."],
-      ["perform", "apresentar-se", "v", "They will perform on stage tonight."],
+      ["applause", "aplausos", "n", "The audience gave her loud applause."],
+      ["backstage", "nos bastidores; bastidores", "adv", "The singer waited backstage before the show."],
       ["audience", "plateia", "n", "The audience clapped for five minutes."],
       ["stage", "palco", "n", "He was nervous before going on stage."],
       ["rehearse", "ensaiar", "v", "We rehearse every Tuesday."],
-      ["sing along", "cantar junto", "pv", "Everyone sang along to the chorus."],
+      ["spotlight", "holofote", "n", "The singer stood in the spotlight."],
       ["tune", "melodia; afinação", "n", "I can't get this tune out of my head."],
-      ["instrument", "instrumento", "n", "Can you play a musical instrument?"],
-      ["microphone", "microfone", "n", "Hold the microphone closer to your mouth."]
+      ["encore", "bis", "n", "The crowd shouted for an encore."],
+      ["volume", "volume", "n", "Please turn down the volume."]
     ], "c": ["nevertheless", "mesmo assim; no entanto", "adv", "The tickets were expensive. Nevertheless, we bought them."] },
     { "p": [
-      ["hobby", "passatempo", "n", "My hobby is photography."],
-      ["hang out", "sair com amigos", "pv", "We hang out at the mall on Saturdays."],
-      ["series", "série", "n", "I'm watching a new series on weekends."],
-      ["video game", "videogame", "n", "He plays video games after dinner."],
+      ["knitting", "tricô", "n", "My grandmother loves knitting in the evening."],
+      ["puzzle", "quebra-cabeça", "n", "We did a puzzle with a thousand pieces."],
+      ["fishing", "pesca", "n", "My dad goes fishing every Sunday."],
+      ["camping", "acampar; camping", "n", "We went camping in the mountains."],
       ["hike", "fazer trilha", "v", "We hiked to the top of the mountain."],
-      ["paint", "pintar", "v", "She likes to paint landscapes."],
-      ["photography", "fotografia", "n", "Photography is a relaxing hobby."],
+      ["sketch", "desenhar; esboçar", "v", "She likes to sketch people in the park."],
+      ["pottery", "cerâmica", "n", "I took a pottery class last summer."],
       ["collect", "colecionar", "v", "He collects old coins."],
       ["gardening", "jardinagem", "n", "Gardening helps my grandfather relax."]
     ], "c": ["consequently", "consequentemente", "adv", "He trained hard. Consequently, he won the race."] },
     { "p": [
-      ["enjoy", "gostar de; aproveitar", "v", "I enjoy watching live matches."],
+      ["hilarious", "hilário", "adj", "The movie was hilarious."],
       ["prefer", "preferir", "v", "I prefer movies to series."],
       ["fascinating", "fascinante", "adj", "The documentary was fascinating."],
       ["boring", "chato; entediante", "adj", "The first half was boring."],
       ["entertaining", "divertido; entretenimento", "adj", "The show was very entertaining."],
       ["thrilling", "emocionante", "adj", "The final set was thrilling."],
-      ["relaxing", "relaxante", "adj", "A walk on the beach is relaxing."],
-      ["popular", "popular", "adj", "Volleyball is popular in Brazil."],
-      ["addicted", "viciado", "adj", "I'm addicted to this series."]
+      ["tedious", "tedioso; chato", "adj", "Filling out forms is tedious."],
+      ["overrated", "superestimado", "adj", "Some people think this singer is overrated."],
+      ["addictive", "viciante", "adj", "This game is addictive."]
     ], "c": ["to sum up", "resumindo", "exp", "To sum up, sports and music make my life better."] }
   ]
 }

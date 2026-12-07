@@ -3,81 +3,81 @@
   "tema": "Ciência, tecnologia e espaço",
   "dias": [
     { "p": [
-      ["experiment", "experimento", "n", "We did an experiment with water and salt."],
-      ["scientist", "cientista", "n", "The scientist shared her findings."],
-      ["discover", "descobrir", "v", "Scientists discovered a new planet."],
+      ["microscope", "microscópio", "n", "We looked at the cells under a microscope."],
+      ["breakthrough", "avanço importante", "n", "Doctors announced a breakthrough in cancer research."],
+      ["substance", "substância", "n", "This substance is dangerous."],
       ["invent", "inventar", "v", "Who invented the telephone?"],
-      ["theory", "teoria", "n", "This theory explains how plants grow."],
-      ["hypothesis", "hipótese", "n", "Our hypothesis was wrong."],
+      ["formula", "fórmula", "n", "The formula for water is H2O."],
+      ["variable", "variável", "n", "In this test, time is the only variable."],
       ["measure", "medir", "v", "We measured the temperature every hour."],
       ["observe", "observar", "v", "The students observed the plants for a week."],
-      ["laboratory", "laboratório", "n", "The laboratory is on the third floor."]
+      ["molecule", "molécula", "n", "A water molecule has two hydrogen atoms."]
     ], "c": ["in contrast", "em contraste", "exp", "The north is cold. In contrast, the south is warm."] },
     { "p": [
-      ["energy", "energia", "n", "Solar energy is clean."],
-      ["gravity", "gravidade", "n", "Gravity keeps us on the ground."],
+      ["friction", "atrito", "n", "Friction makes the wheels stop."],
+      ["voltage", "voltagem; tensão", "n", "The voltage of this battery is low."],
       ["force", "força", "n", "You need more force to open this door."],
       ["heat", "calor; aquecer", "n", "The heat of the sun melted the ice."],
-      ["electricity", "eletricidade", "n", "We lost electricity during the storm."],
+      ["pressure", "pressão", "n", "The pressure of the water is very strong."],
       ["magnet", "ímã", "n", "A magnet attracts metal."],
-      ["atom", "átomo", "n", "Everything is made of atoms."],
-      ["speed", "velocidade", "n", "The speed of light is incredible."],
+      ["wave", "onda", "n", "A sound wave travels through the air."],
+      ["fuel", "combustível", "n", "The car stopped because it ran out of fuel."],
       ["matter", "matéria; importar", "n", "Everything around us is made of matter."]
     ], "c": ["for this reason", "por essa razão", "exp", "The road was closed. For this reason, we took another way."] },
     { "p": [
-      ["climate", "clima", "n", "The climate here is warm and humid."],
+      ["drought", "seca", "n", "The drought destroyed the crops."],
       ["pollution", "poluição", "n", "Pollution is a big problem in large cities."],
-      ["recycle", "reciclar", "v", "We recycle paper and plastic at home."],
+      ["habitat", "habitat", "n", "Forests are the natural habitat of many animals."],
       ["renewable", "renovável", "adj", "Wind is a renewable source of energy."],
       ["species", "espécie", "n", "This species of bird is very rare."],
-      ["ecosystem", "ecossistema", "n", "A forest is a complex ecosystem."],
+      ["emissions", "emissões", "n", "Cars produce harmful emissions."],
       ["extinct", "extinto", "adj", "Dinosaurs became extinct millions of years ago."],
-      ["temperature", "temperatura", "n", "The temperature dropped at night."],
-      ["resource", "recurso", "n", "Water is a precious resource."]
+      ["landfill", "aterro sanitário", "n", "Most of our trash ends up in a landfill."],
+      ["sustainable", "sustentável", "adj", "We need more sustainable ways to travel."]
     ], "c": ["apart from", "além de; exceto", "exp", "Apart from English, she speaks French."] },
     { "p": [
-      ["device", "dispositivo", "n", "Turn off your devices during the test."],
-      ["software", "software", "n", "I need to update the software."],
-      ["app", "aplicativo", "n", "This app helps me learn new words."],
+      ["install", "instalar", "v", "I need to install a new app on my phone."],
+      ["hardware", "equipamento (hardware)", "n", "The store sells computer hardware."],
+      ["browser", "navegador", "n", "Open your browser and search for the answer."],
       ["battery", "bateria", "n", "My phone battery is almost dead."],
-      ["screen", "tela", "n", "I look at a screen for too many hours."],
+      ["cable", "cabo", "n", "I need a cable to charge my phone."],
       ["wireless", "sem fio", "adj", "I use wireless headphones."],
       ["download", "baixar", "v", "I downloaded the file yesterday."],
-      ["upload", "enviar (arquivo)", "v", "Upload your essay before midnight."],
-      ["update", "atualizar; atualização", "v", "The app asks me to update every week."]
+      ["gadget", "aparelho; dispositivo", "n", "This kitchen gadget cuts vegetables fast."],
+      ["keyboard", "teclado", "n", "My keyboard has a broken key."]
     ], "c": ["in particular", "em especial", "exp", "I love science, in particular astronomy."] },
     { "p": [
-      ["internet", "internet", "n", "I can't work without the internet."],
-      ["website", "site", "n", "This website has great articles."],
-      ["password", "senha", "n", "Never share your password."],
-      ["online", "online; na internet", "adj", "I take classes online."],
-      ["network", "rede", "n", "The school network is very fast."],
-      ["data", "dados", "n", "The app collects a lot of data."],
-      ["artificial intelligence", "inteligência artificial", "n", "Artificial intelligence can translate texts in seconds."],
-      ["robot", "robô", "n", "A robot cleans my cousin's house."],
-      ["algorithm", "algoritmo", "n", "The algorithm shows videos based on what you watch."]
+      ["hacker", "hacker", "n", "A hacker stole thousands of passwords."],
+      ["encryption", "criptografia", "n", "Encryption keeps your messages private."],
+      ["malware", "software malicioso", "n", "This app contains malware, so don't download it."],
+      ["database", "banco de dados", "n", "The school keeps students' names in a database."],
+      ["server", "servidor", "n", "The website is down because the server crashed."],
+      ["privacy", "privacidade", "n", "Online privacy is very important."],
+      ["automation", "automação", "n", "Automation is replacing many factory jobs."],
+      ["bandwidth", "largura de banda", "n", "My internet is slow because of low bandwidth."],
+      ["cloud", "nuvem", "n", "I save my photos in the cloud."]
     ], "c": ["as soon as", "assim que", "exp", "Call me as soon as you arrive."] },
     { "p": [
-      ["planet", "planeta", "n", "Mars is the fourth planet from the sun."],
-      ["galaxy", "galáxia", "n", "Our galaxy is called the Milky Way."],
-      ["orbit", "órbita; orbitar", "n", "The moon orbits the Earth."],
+      ["asteroid", "asteroide", "n", "An asteroid passed close to Earth."],
+      ["comet", "cometa", "n", "A comet appears in the sky every 76 years."],
+      ["eclipse", "eclipse", "n", "We watched the solar eclipse with special glasses."],
       ["rocket", "foguete", "n", "The rocket launched at dawn."],
       ["satellite", "satélite", "n", "A satellite sends photos of the Earth."],
-      ["astronaut", "astronauta", "n", "The astronaut spent six months in space."],
+      ["constellation", "constelação", "n", "Orion is a famous constellation."],
       ["telescope", "telescópio", "n", "We looked at Saturn through a telescope."],
       ["spacecraft", "nave espacial", "n", "The spacecraft landed on the moon."],
-      ["universe", "universo", "n", "The universe is huge."]
+      ["crater", "cratera", "n", "There is a huge crater on the Moon."]
     ], "c": ["whether", "se (ou não)", "conj", "I don't know whether the store is open."] },
     { "p": [
       ["develop", "desenvolver", "v", "Engineers develop new technologies."],
-      ["design", "projetar; design", "v", "She designs mobile apps."],
+      ["decrease", "diminuir", "v", "Prices usually decrease after the holidays."],
       ["launch", "lançar", "v", "They will launch the new phone in March."],
-      ["explore", "explorar", "v", "Scientists explore the deep ocean."],
-      ["predict", "prever", "v", "It is hard to predict the weather."],
+      ["expand", "expandir; ampliar", "v", "The company wants to expand into new countries."],
+      ["enhance", "melhorar; aprimorar", "v", "Good lighting can enhance any photo."],
       ["solve", "resolver", "v", "We solved the problem together."],
-      ["produce", "produzir", "v", "Plants produce oxygen."],
-      ["increase", "aumentar; aumento", "v", "The price of phones increased this year."],
-      ["reduce", "reduzir", "v", "We must reduce plastic waste."]
+      ["boost", "impulsionar; aumentar", "v", "Exercise can boost your energy."],
+      ["innovate", "inovar", "v", "Companies must innovate to survive."],
+      ["generate", "gerar", "v", "Solar panels generate electricity."]
     ], "c": ["not only… but also", "não apenas… mas também", "exp", "He is not only smart but also very kind."] }
   ]
 }

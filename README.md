@@ -6,6 +6,8 @@ Roteiro de 8 semanas (30/11/2026 a 24/01/2027) para sair do A2 final e chegar ao
 2. **Palavras (~15–20 min):** 9 palavras novas e 1 conectivo. Para cada item: estudar, ver a frase de exemplo, criar o card no Revisa. Depois revisar os cards do dia.
 3. **Bloco do dia:** segunda gramática (explicação e quiz de 10 questões), terça fala, quarta escrita (80–120 palavras), quinta fala no formato DET, sexta gramática (quiz de revisão e refazer as erradas), sábado escrita longa (resenha de 150–200 palavras), domingo escuta (transcrição estilo Listen and Type).
 
+As 9 palavras do dia são **palavras soltas** (uma palavra só), sem expressões nem phrasal verbs; as expressões você monta depois com as palavras que já sabe. Só os conectivos podem ter mais de uma palavra (for example, as a result). A partir de 08/12/2026 o vocabulário foi refeito para tirar palavras que você já conhecia e as expressões; os dias até 07/12 ficaram como estavam.
+
 Por semana são 63 palavras e 7 conectivos (504 e 56 no ciclo). A gramática tem uma reserva de 16 tópicos, e o botão **Adiantar gramática** puxa o próximo.
 
 ## Instalar no computador (app com atalho)
