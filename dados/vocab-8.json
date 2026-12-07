@@ -14,7 +14,7 @@
       ["layover", "escala", "n", "We have a four-hour layover in Miami."]
     ], "c": ["according to", "de acordo com", "exp", "According to the schedule, the flight leaves at noon."] },
     { "p": [
-      ["route", "rota; trajeto", "n", "What is the fastest route to the airport?"],
+      ["pedestrian", "pedestre", "n", "A pedestrian crossed the street."],
       ["subway", "metrô", "n", "I take the subway to class."],
       ["traffic", "trânsito", "n", "There was a lot of traffic this morning."],
       ["landmark", "ponto turístico; marco", "n", "The tower is a famous landmark."],
@@ -33,16 +33,16 @@
       ["deposit", "depósito; caução", "n", "You pay a deposit when you sign the lease."],
       ["utilities", "contas (água, luz, gás)", "n", "Rent includes all utilities."],
       ["curfew", "toque de recolher; horário limite", "n", "Our dorm has a curfew at midnight."],
-      ["neighborhood", "bairro", "n", "It is a quiet and safe neighborhood."]
+      ["tenant", "inquilino", "n", "The tenant pays rent on the first day of the month."]
     ], "c": ["as a result of", "como resultado de", "exp", "As a result of the storm, many flights were canceled."] },
     { "p": [
       ["etiquette", "etiqueta; boas maneiras", "n", "Table etiquette is different in every country."],
       ["stereotype", "estereótipo", "n", "That is just a stereotype, not the truth."],
       ["heritage", "herança; patrimônio", "n", "We want to protect our national heritage."],
-      ["accent", "sotaque", "n", "She has a British accent."],
+      ["slang", "gíria", "n", "Young people use a lot of slang."],
       ["homesick", "com saudade de casa", "adj", "I felt homesick in my first month."],
       ["adapt", "se adaptar", "v", "It takes time to adapt to a new country."],
-      ["diversity", "diversidade", "n", "The city is proud of its diversity."],
+      ["tolerance", "tolerância", "n", "Tolerance is important in a multicultural city."],
       ["dialect", "dialeto", "n", "People in the north speak a different dialect."],
       ["foreign", "estrangeiro", "adj", "She speaks three foreign languages."]
     ], "c": ["what is more", "além do mais", "exp", "The program is free. What is more, it includes housing."] },
@@ -62,20 +62,20 @@
       ["determined", "determinado", "adj", "She is determined to pass the exam."],
       ["achievement", "conquista", "n", "Finishing college was her biggest achievement."],
       ["passionate", "apaixonado", "adj", "He is passionate about music."],
-      ["dream", "sonho; sonhar", "n", "Studying abroad is my biggest dream."],
+      ["accomplish", "realizar; conquistar", "v", "She wants to accomplish all her goals before thirty."],
       ["vision", "visão", "n", "She has a clear vision for her future."],
       ["weakness", "ponto fraco", "n", "My weakness is speaking fast."],
-      ["talent", "talento", "n", "You have a real talent for languages."],
+      ["fulfill", "cumprir; realizar", "v", "I want to fulfill my promise."],
       ["purpose", "propósito", "n", "My purpose is to help other students."]
     ], "c": ["all in all", "no geral", "exp", "All in all, I think I am ready for this experience."] },
     { "p": [
-      ["profession", "profissão", "n", "Teaching is a respected profession."],
+      ["occupation", "ocupação; profissão", "n", "Please write your occupation on the form."],
       ["salary", "salário", "n", "Her salary is higher than mine."],
       ["colleague", "colega de trabalho", "n", "My colleague helped me with the report."],
-      ["mentor", "mentor", "n", "My mentor gave me great advice."],
+      ["supervisor", "supervisor", "n", "My supervisor checks our work every week."],
       ["employer", "empregador", "n", "My employer offers free English classes."],
       ["leadership", "liderança", "n", "Leadership is important in a team."],
-      ["promotion", "promoção", "n", "He got a promotion after two years."],
+      ["recruit", "recrutar", "v", "The company will recruit ten new engineers."],
       ["commitment", "comprometimento", "n", "Learning a language requires commitment."],
       ["resign", "pedir demissão", "v", "She decided to resign and start her own business."]
     ], "c": ["with regard to", "a respeito de", "exp", "With regard to my plans, I want to study engineering."] }

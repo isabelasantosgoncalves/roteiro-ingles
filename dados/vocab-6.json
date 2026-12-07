@@ -8,7 +8,7 @@
       ["substance", "substância", "n", "This substance is dangerous."],
       ["invent", "inventar", "v", "Who invented the telephone?"],
       ["formula", "fórmula", "n", "The formula for water is H2O."],
-      ["variable", "variável", "n", "In this test, time is the only variable."],
+      ["equation", "equação", "n", "Can you solve this equation?"],
       ["measure", "medir", "v", "We measured the temperature every hour."],
       ["observe", "observar", "v", "The students observed the plants for a week."],
       ["molecule", "molécula", "n", "A water molecule has two hydrogen atoms."]
@@ -29,22 +29,22 @@
       ["pollution", "poluição", "n", "Pollution is a big problem in large cities."],
       ["habitat", "habitat", "n", "Forests are the natural habitat of many animals."],
       ["renewable", "renovável", "adj", "Wind is a renewable source of energy."],
-      ["species", "espécie", "n", "This species of bird is very rare."],
+      ["biodiversity", "biodiversidade", "n", "Rainforests have incredible biodiversity."],
       ["emissions", "emissões", "n", "Cars produce harmful emissions."],
       ["extinct", "extinto", "adj", "Dinosaurs became extinct millions of years ago."],
       ["landfill", "aterro sanitário", "n", "Most of our trash ends up in a landfill."],
       ["sustainable", "sustentável", "adj", "We need more sustainable ways to travel."]
     ], "c": ["apart from", "além de; exceto", "exp", "Apart from English, she speaks French."] },
     { "p": [
-      ["install", "instalar", "v", "I need to install a new app on my phone."],
+      ["sensor", "sensor", "n", "The sensor turns on the light when you walk in."],
       ["hardware", "equipamento (hardware)", "n", "The store sells computer hardware."],
-      ["browser", "navegador", "n", "Open your browser and search for the answer."],
-      ["battery", "bateria", "n", "My phone battery is almost dead."],
+      ["firewall", "firewall; proteção de rede", "n", "The firewall blocks dangerous websites."],
+      ["processor", "processador", "n", "A fast processor makes the computer run better."],
       ["cable", "cabo", "n", "I need a cable to charge my phone."],
       ["wireless", "sem fio", "adj", "I use wireless headphones."],
-      ["download", "baixar", "v", "I downloaded the file yesterday."],
+      ["interface", "interface", "n", "The app has a simple and clean interface."],
       ["gadget", "aparelho; dispositivo", "n", "This kitchen gadget cuts vegetables fast."],
-      ["keyboard", "teclado", "n", "My keyboard has a broken key."]
+      ["pixel", "pixel", "n", "Each pixel on the screen shows one color."]
     ], "c": ["in particular", "em especial", "exp", "I love science, in particular astronomy."] },
     { "p": [
       ["hacker", "hacker", "n", "A hacker stole thousands of passwords."],
@@ -55,7 +55,7 @@
       ["privacy", "privacidade", "n", "Online privacy is very important."],
       ["automation", "automação", "n", "Automation is replacing many factory jobs."],
       ["bandwidth", "largura de banda", "n", "My internet is slow because of low bandwidth."],
-      ["cloud", "nuvem", "n", "I save my photos in the cloud."]
+      ["cybersecurity", "segurança cibernética", "n", "Cybersecurity is important for every company."]
     ], "c": ["as soon as", "assim que", "exp", "Call me as soon as you arrive."] },
     { "p": [
       ["asteroid", "asteroide", "n", "An asteroid passed close to Earth."],
@@ -69,10 +69,10 @@
       ["crater", "cratera", "n", "There is a huge crater on the Moon."]
     ], "c": ["whether", "se (ou não)", "conj", "I don't know whether the store is open."] },
     { "p": [
-      ["develop", "desenvolver", "v", "Engineers develop new technologies."],
-      ["decrease", "diminuir", "v", "Prices usually decrease after the holidays."],
+      ["accelerate", "acelerar", "v", "New technology can accelerate the process."],
+      ["minimize", "minimizar", "v", "Good planning can minimize mistakes."],
       ["launch", "lançar", "v", "They will launch the new phone in March."],
-      ["expand", "expandir; ampliar", "v", "The company wants to expand into new countries."],
+      ["optimize", "otimizar", "v", "We want to optimize the website for phones."],
       ["enhance", "melhorar; aprimorar", "v", "Good lighting can enhance any photo."],
       ["solve", "resolver", "v", "We solved the problem together."],
       ["boost", "impulsionar; aumentar", "v", "Exercise can boost your energy."],

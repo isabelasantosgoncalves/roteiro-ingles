@@ -9,14 +9,14 @@
       ["undergraduate", "aluno de graduação", "n", "He is an undergraduate in his second year."],
       ["graduate", "formar-se", "v", "She will graduate in June."],
       ["freshman", "calouro", "n", "Every freshman gets a map of the campus."],
-      ["classmate", "colega de classe", "n", "My classmate lent me her notes."],
+      ["scholar", "estudioso; acadêmico", "n", "She is a respected scholar of ancient history."],
       ["principal", "diretor(a) de escola", "n", "The principal gave a speech at the ceremony."],
       ["tutor", "tutor; professor particular", "n", "I have a tutor for math."]
     ], "c": ["moreover", "além disso", "adv", "The course is cheap. Moreover, it is very useful."] },
     { "p": [
       ["subject", "matéria; assunto", "n", "My favorite subject is biology."],
       ["curriculum", "currículo; grade curricular", "n", "The curriculum includes math, science and English."],
-      ["major", "área principal do curso", "n", "Her major is computer science."],
+      ["prerequisite", "pré-requisito", "n", "Algebra is a prerequisite for this course."],
       ["degree", "diploma; grau acadêmico", "n", "He has a degree in engineering."],
       ["semester", "semestre", "n", "The first semester starts in August."],
       ["lecture", "aula expositiva", "n", "The lecture was long but interesting."],
@@ -38,7 +38,7 @@
     { "p": [
       ["skim", "ler por cima", "v", "Skim the text first to get the main idea."],
       ["memorize", "memorizar", "v", "It is hard to memorize so many dates."],
-      ["recall", "lembrar; recordar", "v", "I can't recall the answer right now."],
+      ["retain", "reter; guardar na memória", "v", "It is hard to retain new words without practice."],
       ["concentrate", "concentrar-se", "v", "I can't concentrate with this noise."],
       ["cram", "estudar de última hora", "v", "He had to cram the night before the exam."],
       ["highlight", "destacar; marcar", "v", "Highlight the important sentences."],
@@ -48,8 +48,8 @@
     ], "c": ["as a result", "como resultado", "exp", "She studied every day. As a result, she passed the exam."] },
     { "p": [
       ["struggle", "ter dificuldade; lutar", "v", "Many students struggle with grammar at first."],
-      ["mistake", "erro", "n", "I made a few mistakes in the test."],
-      ["overcome", "superar", "v", "She worked hard to overcome her fear of speaking."],
+      ["flaw", "falha; defeito", "n", "There is a flaw in your argument."],
+      ["cope", "lidar com", "v", "Students need to cope with a lot of stress."],
       ["excel", "destacar-se", "v", "He wants to excel in science."],
       ["pass", "passar (em prova)", "v", "I need 60 points to pass."],
       ["persevere", "persistir", "v", "You must persevere, even when it is difficult."],
@@ -62,10 +62,10 @@
       ["source", "fonte", "n", "Always check the source of the information."],
       ["method", "método", "n", "This method helps me remember words."],
       ["sample", "amostra", "n", "The scientist took a sample of water."],
-      ["evidence", "evidência", "n", "There is strong evidence that sleep improves memory."],
+      ["bias", "viés; preconceito", "n", "The article shows a clear bias against the new law."],
       ["statistics", "estatísticas", "n", "The statistics show that more people study online."],
-      ["finding", "descoberta; resultado", "n", "The main finding was surprising."],
-      ["claim", "afirmar; afirmação", "v", "The author claims that homework is useful."],
+      ["correlation", "correlação", "n", "The study found a correlation between sleep and grades."],
+      ["assume", "presumir; supor", "v", "Don't assume that everyone agrees with you."],
       ["conclusion", "conclusão", "n", "Write a clear conclusion at the end."]
     ], "c": ["in addition", "além disso; adicionalmente", "exp", "The school has a library. In addition, it has a science lab."] },
     { "p": [

@@ -15,26 +15,26 @@
     ], "c": ["finally", "finalmente; por fim", "adv", "I studied all night. Finally, I understood the lesson."] },
     { "p": [
       ["schedule", "agenda; horário", "n", "My schedule is full this week."],
-      ["routine", "rotina", "n", "A good routine helps me stay focused."],
+      ["workload", "carga de trabalho", "n", "My workload is heavy this month."],
       ["habit", "hábito", "n", "Drinking water is a healthy habit."],
       ["agenda", "pauta; programação do dia", "n", "The manager sent the agenda before the meeting."],
       ["appointment", "consulta; compromisso marcado", "n", "I have a dentist appointment at three."],
-      ["errand", "tarefa rápida na rua", "n", "I have a few errands to run after class."],
+      ["chore", "tarefa doméstica", "n", "Washing the dishes is my least favorite chore."],
       ["timetable", "horário (de aulas ou transporte)", "n", "Check the bus timetable before you leave."],
       ["hurry", "apressar-se", "v", "Hurry up, or we will miss the bus!"],
       ["busy", "ocupado", "adj", "I am too busy to go out tonight."]
-    ], "c": ["for example", "por exemplo", "exp", "I have many hobbies. For example, I play volleyball and sing."] },
+    ], "c": ["in other words", "em outras palavras", "exp", "The text is too complex. In other words, nobody understands it."] },
     { "p": [
       ["afternoon", "tarde", "n", "I usually study in the afternoon."],
       ["evening", "noite (início)", "n", "We eat dinner in the evening."],
-      ["midnight", "meia-noite", "n", "The party ended at midnight."],
+      ["twilight", "crepúsculo", "n", "The sky turns purple at twilight."],
       ["noon", "meio-dia", "n", "Lunch is at noon."],
       ["weekday", "dia de semana", "n", "On weekdays I wake up early."],
       ["weekend", "fim de semana", "n", "What are you doing this weekend?"],
       ["dawn", "amanhecer; alvorecer", "n", "We left home at dawn to avoid traffic."],
       ["nowadays", "hoje em dia", "adv", "Nowadays, many people work from home."],
       ["dusk", "entardecer; crepúsculo", "n", "The streetlights turn on at dusk."]
-    ], "c": ["too", "também (no fim da frase)", "adv", "I'm hungry, and my brother is hungry too."] },
+    ], "c": ["besides", "além disso", "adv", "I don't want to go out. Besides, it is raining."] },
     { "p": [
       ["frequently", "com frequência", "adv", "She frequently walks to work."],
       ["occasionally", "de vez em quando", "adv", "I occasionally watch a movie on weekdays."],
@@ -45,7 +45,7 @@
       ["constantly", "constantemente", "adv", "The phone is constantly ringing today."],
       ["annually", "anualmente", "adv", "The festival is held annually in July."],
       ["repeatedly", "repetidamente", "adv", "I called him repeatedly, but he did not answer."]
-    ], "c": ["when", "quando", "conj", "When I get home, I take a shower."] },
+    ], "c": ["whenever", "sempre que", "conj", "I feel happy whenever I practice English."] },
     { "p": [
       ["fortnight", "quinzena; duas semanas", "n", "I will be on vacation for a fortnight."],
       ["instant", "instante", "n", "In an instant, the lights went out."],
@@ -53,10 +53,10 @@
       ["era", "era", "n", "The Internet changed everything in the digital era."],
       ["generation", "geração", "n", "My grandmother's generation used to write letters."],
       ["decade", "década", "n", "This town has changed a lot in a decade."],
-      ["century", "século", "n", "The house is more than a century old."],
+      ["millennium", "milênio", "n", "A millennium is a period of one thousand years."],
       ["overnight", "da noite para o dia", "adv", "She became famous overnight."],
       ["duration", "duração", "n", "The duration of the flight is six hours."]
-    ], "c": ["before", "antes (de)", "conj", "I always check my bag before I leave."] },
+    ], "c": ["meanwhile", "enquanto isso", "adv", "I cooked dinner. Meanwhile, my brother set the table."] },
     { "p": [
       ["nap", "cochilo", "n", "I always take a short nap after lunch."],
       ["yawn", "bocejar", "v", "I try not to yawn during the lesson."],
@@ -67,11 +67,11 @@
       ["drowsy", "sonolento", "adj", "This medicine can make you drowsy."],
       ["bedtime", "hora de dormir", "n", "My bedtime is usually around eleven."],
       ["exhausted", "exausto", "adj", "She was exhausted after the long trip."]
-    ], "c": ["after", "depois (de)", "conj", "After I finish my homework, I watch a series."] },
+    ], "c": ["afterwards", "depois; em seguida", "adv", "We watched the movie. Afterwards, we went for a walk."] },
     { "p": [
       ["plan", "planejar; plano", "v", "I plan my week on Sunday night."],
       ["reschedule", "remarcar", "v", "Can we reschedule the meeting for Friday?"],
-      ["remind", "lembrar (alguém)", "v", "Please remind me to call my mom."],
+      ["anticipate", "antecipar; prever", "v", "It is hard to anticipate every problem."],
       ["arrange", "organizar; combinar", "v", "I will arrange a time for us to talk."],
       ["remember", "lembrar", "v", "Do you remember my phone number?"],
       ["postpone", "adiar", "v", "They postponed the game because of the rain."],

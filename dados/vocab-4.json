@@ -3,26 +3,26 @@
   "tema": "Comida, corpo e saúde cotidiana",
   "dias": [
     { "p": [
-      ["vegetable", "legume; verdura", "n", "I try to eat a vegetable at every meal."],
+      ["herb", "erva (tempero)", "n", "Basil is my favorite herb."],
       ["flour", "farinha", "n", "You need two cups of flour for this cake."],
-      ["yogurt", "iogurte", "n", "I eat yogurt with fruit for breakfast."],
+      ["lentil", "lentilha", "n", "Lentil soup is cheap and healthy."],
       ["garlic", "alho", "n", "Add some garlic to the pan."],
       ["mushroom", "cogumelo", "n", "Do you want mushroom on your pizza?"],
       ["lettuce", "alface", "n", "I put lettuce and tomato in my sandwich."],
       ["cabbage", "repolho", "n", "My mom makes soup with cabbage and carrots."],
       ["pumpkin", "abóbora", "n", "We made a pumpkin pie for dessert."],
-      ["honey", "mel", "n", "I put honey in my tea."]
+      ["almond", "amêndoa", "n", "I eat an almond when I am hungry between meals."]
     ], "c": ["as well as", "assim como; além de", "exp", "She speaks English as well as Spanish."] },
     { "p": [
       ["recipe", "receita", "n", "This recipe is easy to follow."],
-      ["ingredient", "ingrediente", "n", "Sugar is the main ingredient in this cake."],
+      ["seasoning", "tempero", "n", "This soup needs a little more seasoning."],
       ["stir", "mexer", "v", "Stir the soup slowly so it doesn't burn."],
       ["fry", "fritar", "v", "I fry the eggs in a little oil."],
       ["peel", "descascar", "v", "Please peel the potatoes before you cook them."],
       ["chop", "picar; cortar", "v", "Chop the onions into small pieces."],
       ["mix", "misturar", "v", "Mix the flour and the eggs."],
       ["grill", "grelhar", "v", "We like to grill chicken on weekends."],
-      ["delicious", "delicioso", "adj", "The dessert was absolutely delicious."]
+      ["bland", "sem graça; insosso", "adj", "The soup was bland, so I added salt."]
     ], "c": ["as long as", "contanto que", "exp", "You can eat dessert as long as you finish your vegetables."] },
     { "p": [
       ["appetizer", "entrada (prato)", "n", "We shared an appetizer before the main course."],
@@ -31,17 +31,17 @@
       ["bill", "conta (restaurante)", "n", "Could we have the bill, please?"],
       ["portion", "porção", "n", "The portion was too big for me."],
       ["takeaway", "comida para viagem", "n", "Let's get a takeaway tonight."],
-      ["snack", "lanche", "n", "I eat a healthy snack at four o'clock."],
+      ["beverage", "bebida", "n", "Coffee is my favorite hot beverage."],
       ["dessert", "sobremesa", "n", "Do you want dessert?"],
       ["cuisine", "culinária", "n", "Italian cuisine is popular all over the world."]
     ], "c": ["otherwise", "caso contrário", "adv", "Eat something now. Otherwise, you will be hungry later."] },
     { "p": [
-      ["neck", "pescoço", "n", "My neck hurts after studying all day."],
+      ["spine", "coluna", "n", "Sitting all day is bad for your spine."],
       ["wrist", "pulso", "n", "I hurt my wrist playing volleyball."],
-      ["chest", "peito", "n", "He felt a pain in his chest."],
-      ["stomach", "estômago; barriga", "n", "My stomach is growling."],
-      ["hip", "quadril", "n", "My hip hurts after running."],
-      ["knee", "joelho", "n", "She hurt her knee during the match."],
+      ["jaw", "mandíbula", "n", "My jaw hurts when I chew."],
+      ["thigh", "coxa", "n", "I felt pain in my thigh after the run."],
+      ["calf", "panturrilha", "n", "I have a pain in my calf."],
+      ["palm", "palma da mão", "n", "She wrote the number on her palm."],
       ["elbow", "cotovelo", "n", "Don't put your elbows on the table."],
       ["ankle", "tornozelo", "n", "He twisted his ankle on the stairs."],
       ["throat", "garganta", "n", "I have a sore throat."]
@@ -58,14 +58,14 @@
       ["sneeze", "espirrar", "v", "Cover your mouth when you sneeze."]
     ], "c": ["instead of", "em vez de", "exp", "I drank water instead of juice."] },
     { "p": [
-      ["virus", "vírus", "n", "The flu is caused by a virus."],
+      ["bacteria", "bactérias", "n", "Washing your hands kills bacteria."],
       ["flu", "gripe", "n", "My brother has the flu."],
       ["allergy", "alergia", "n", "I have an allergy to peanuts."],
-      ["infection", "infecção", "n", "The doctor said it was an ear infection."],
+      ["inflammation", "inflamação", "n", "The inflammation in my knee is going down."],
       ["injury", "lesão; machucado", "n", "A knee injury kept him out of the team."],
       ["contagious", "contagioso", "adj", "Be careful, this illness is contagious."],
       ["sick", "doente; enjoado", "adj", "I'm sick today, so I can't go to school."],
-      ["recover", "se recuperar", "v", "It takes a few days to recover from the flu."],
+      ["heal", "cicatrizar; curar", "v", "It takes weeks for a broken bone to heal."],
       ["symptom", "sintoma", "n", "Fever is a common symptom of the flu."]
     ], "c": ["in order to", "a fim de; para", "exp", "I drink a lot of water in order to stay healthy."] },
     { "p": [

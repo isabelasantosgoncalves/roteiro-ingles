@@ -4,7 +4,7 @@
   "dias": [
     { "p": [
       ["opponent", "adversário", "n", "Our opponent was very strong."],
-      ["coach", "técnico", "n", "The coach gave us a new drill."],
+      ["goalkeeper", "goleiro", "n", "The goalkeeper saved the penalty."],
       ["referee", "árbitro", "n", "The referee blew the whistle."],
       ["rival", "rival", "n", "Our biggest rival plays in the same city."],
       ["tournament", "torneio", "n", "We are playing in a tournament this weekend."],
@@ -14,11 +14,11 @@
       ["trophy", "troféu", "n", "Our team won the trophy."]
     ], "c": ["it is worth noting that", "vale notar que", "exp", "It is worth noting that this team has won five titles."] },
     { "p": [
-      ["spike", "cortada", "n", "She jumped and hit a powerful spike."],
-      ["block", "bloquear", "v", "Tall players block the ball at the net."],
+      ["rally", "disputa de pontos; rally", "n", "The rally lasted over thirty seconds."],
+      ["dodge", "esquivar-se", "v", "He tried to dodge the ball."],
       ["dribble", "driblar", "v", "He can dribble past three players."],
-      ["defend", "defender", "v", "Our libero defends very well."],
-      ["attack", "atacar; ataque", "v", "The team attacks from the left side."],
+      ["intercept", "interceptar", "v", "She jumped to intercept the pass."],
+      ["foul", "falta (infração)", "n", "The referee called a foul."],
       ["sprint", "correr em velocidade", "v", "The runners sprint in the last hundred meters."],
       ["kick", "chutar", "v", "Kick the ball to your teammate."],
       ["tie", "empatar", "v", "We tied the game in the last minute."],
@@ -26,42 +26,42 @@
     ], "c": ["plays a key role in", "tem um papel fundamental em", "exp", "Teamwork plays a key role in every sport."] },
     { "p": [
       ["stamina", "resistência física", "n", "Running every day builds stamina."],
-      ["muscle", "músculo", "n", "Swimming builds strong muscles."],
+      ["agility", "agilidade", "n", "Cats have great agility."],
       ["stretch", "alongar", "v", "Stretch before you run."],
-      ["squat", "agachamento", "n", "A squat works your legs."],
+      ["calorie", "caloria", "n", "One apple has about eighty calories."],
       ["endurance", "resistência", "n", "Running improves your endurance."],
       ["coordination", "coordenação", "n", "Dancing improves my coordination."],
-      ["flexibility", "flexibilidade", "n", "Yoga improves your flexibility."],
-      ["posture", "postura", "n", "Good posture helps your back."],
+      ["sprain", "torção", "n", "I got a sprain in my ankle during practice."],
+      ["hydrate", "hidratar-se", "v", "Remember to hydrate during the game."],
       ["sweat", "suar", "v", "We sweat a lot during the game."]
     ], "c": ["due to", "devido a", "exp", "The game was canceled due to the rain."] },
     { "p": [
-      ["genre", "gênero (musical)", "n", "Pop is my favorite music genre."],
-      ["chorus", "refrão", "n", "Everyone sings the chorus together."],
-      ["playlist", "lista de músicas; playlist", "n", "I made a playlist for the trip."],
-      ["rhythm", "ritmo", "n", "I like songs with a fast rhythm."],
+      ["ballad", "balada", "n", "She sang a slow and romantic ballad."],
+      ["tempo", "andamento; ritmo", "n", "The song has a fast tempo."],
+      ["remix", "remix", "n", "This remix sounds better than the original song."],
+      ["orchestra", "orquestra", "n", "The orchestra played a famous symphony."],
       ["composer", "compositor", "n", "Mozart was a famous composer."],
-      ["soundtrack", "trilha sonora", "n", "The movie has a beautiful soundtrack."],
-      ["band", "banda", "n", "He plays the drums in a band."],
+      ["improvise", "improvisar", "v", "Jazz musicians often improvise on stage."],
+      ["verse", "verso; estrofe", "n", "The first verse tells a sad story."],
       ["harmony", "harmonia", "n", "The singers created a perfect harmony."],
-      ["acoustic", "acústico", "adj", "He played an acoustic guitar."]
+      ["ensemble", "conjunto musical", "n", "A string ensemble played at the wedding."]
     ], "c": ["in terms of", "em termos de", "exp", "In terms of price, this concert is a bargain."] },
     { "p": [
       ["applause", "aplausos", "n", "The audience gave her loud applause."],
-      ["backstage", "nos bastidores; bastidores", "adv", "The singer waited backstage before the show."],
-      ["audience", "plateia", "n", "The audience clapped for five minutes."],
+      ["vocalist", "vocalista", "n", "The vocalist has an amazing voice."],
+      ["venue", "local do evento", "n", "The venue holds five thousand people."],
       ["stage", "palco", "n", "He was nervous before going on stage."],
       ["rehearse", "ensaiar", "v", "We rehearse every Tuesday."],
       ["spotlight", "holofote", "n", "The singer stood in the spotlight."],
       ["tune", "melodia; afinação", "n", "I can't get this tune out of my head."],
       ["encore", "bis", "n", "The crowd shouted for an encore."],
-      ["volume", "volume", "n", "Please turn down the volume."]
+      ["lineup", "programação de artistas", "n", "The festival lineup includes six bands."]
     ], "c": ["nevertheless", "mesmo assim; no entanto", "adv", "The tickets were expensive. Nevertheless, we bought them."] },
     { "p": [
       ["knitting", "tricô", "n", "My grandmother loves knitting in the evening."],
-      ["puzzle", "quebra-cabeça", "n", "We did a puzzle with a thousand pieces."],
+      ["calligraphy", "caligrafia", "n", "She practices calligraphy with a special pen."],
       ["fishing", "pesca", "n", "My dad goes fishing every Sunday."],
-      ["camping", "acampar; camping", "n", "We went camping in the mountains."],
+      ["woodworking", "marcenaria", "n", "Woodworking is his favorite hobby."],
       ["hike", "fazer trilha", "v", "We hiked to the top of the mountain."],
       ["sketch", "desenhar; esboçar", "v", "She likes to sketch people in the park."],
       ["pottery", "cerâmica", "n", "I took a pottery class last summer."],
