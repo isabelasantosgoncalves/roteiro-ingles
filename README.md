@@ -76,6 +76,8 @@ Início em 30/11/2026 e fim em 24/01/2027. Metas: vídeos do intercâmbio (jan/2
 
 ## Links
 
+Na leitura, cada dia tem o botão **Buscar** (abre a busca do próprio site com o tema do dia) e **Abrir fonte** (a seção do site). Alguns dias trazem o link direto do artigo (**Abrir o artigo**). As fontes da leitura são só de texto: o BBC 6 Minute English, que é em áudio, saiu.
+
 Os links levam a seções, canais, podcasts ou páginas de busca (todos conferidos). Desde 05/12/2026 o Breaking News English não é mais usado (só no dia 01/12, que já tinha passado); os dias seguintes vão para VOA, News in Levels, NatGeo Kids e Science News Explores. O artigo ou o trecho específico é escolhido por você, com o tema indicado em "Procure". As páginas de busca do TED só abrem em navegador de verdade.
 
 ## Arquivos

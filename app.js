@@ -291,10 +291,14 @@ function bloco(w, d, b) {
   if (b === 3) return blocoRevisao(w, d);
   const S = R.semanas[w], dia = R.dias[d];
   if (b === 0) {
-    const [fk, tit, busca] = L.semanas[w][d], f = L.fontes[fk];
+    const [fk, tit, busca, direto] = L.semanas[w][d], f = L.fontes[fk];
+    const busy = f.q ? f.q.replace('{q}', encodeURIComponent(busca)) : '';
+    const botoes = direto
+      ? link(direto, 'Abrir o artigo') + (busy ? link(busy, 'Buscar outro sobre ' + busca) : '') + link(f.url, 'Abrir fonte')
+      : (busy ? link(busy, 'Buscar “' + busca + '”') : '') + link(f.url, 'Abrir fonte');
     return { titulo: 'Leitura · ' + R.temasLeitura[d], faixa: String(R.blocosFixos.leitura.faixa), html:
       `<p class="bdesc">Leia 1 artigo e anote 3 frases boas. Tema de hoje: <b>${esc(tit)}</b>.</p>
-       <p class="bdesc">Procure por ${chip(busca)} em ${esc(f.nome)}.</p><div class="links">${link(f.url, 'Abrir fonte')}</div>` };
+       <p class="bdesc">${direto ? 'Artigo de hoje em' : `Procure por ${chip(busca)} em`} ${esc(f.nome)}.</p><div class="links">${botoes}</div>` };
   }
   if (b === 1) {
     const it = itensDia(w, d);
