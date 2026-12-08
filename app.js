@@ -297,7 +297,7 @@ function bloco(w, d, b) {
       ? link(direto, 'Abrir o artigo') + (busy ? link(busy, 'Buscar outro sobre ' + busca) : '') + link(f.url, 'Abrir fonte')
       : (busy ? link(busy, 'Buscar “' + busca + '”') : '') + link(f.url, 'Abrir fonte');
     return { titulo: 'Leitura · ' + R.temasLeitura[d], faixa: String(R.blocosFixos.leitura.faixa), html:
-      `<p class="bdesc">Leia 1 artigo e anote 3 frases boas. Tema de hoje: <b>${esc(tit)}</b>.</p>
+      `<p class="bdesc">Leia 1 artigo. Tema de hoje: <b>${esc(tit)}</b>.</p>
        <p class="bdesc">${direto ? 'Artigo de hoje em' : `Procure por ${chip(busca)} em`} ${esc(f.nome)}.</p><div class="links">${botoes}</div>` };
   }
   if (b === 1) {
@@ -696,7 +696,7 @@ function renderFim() {
 /* ---------- notas e vídeos ---------- */
 const palavrasDe = t => (String(t || '').match(/[A-Za-zÀ-ÿ0-9'’-]+/g) || []).length;
 const TIPOS_NOTA = ['escrita', 'escrita-longa', 'escuta', 'fala', 'fala-det'];
-const tipoDoBloco = (w, d, b) => (b === 0 ? 'leitura' : b === 1 || b === 3 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
+const tipoDoBloco = (w, d, b) => (b <= 1 || b === 3 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
 const idNota = (w, d, b) => w + '-' + d + '-' + b;
 const agoraISO = () => new Date().toISOString();
 const salvarAnot = () => sv(K.anot, anot);
@@ -790,7 +790,7 @@ function renderNotas() {
   const todas = Object.values(anot);
   $('#main').innerHTML = `<div class="page"><header class="page-head"><div>
       <div class="eyebrow">Caderno</div><h1 class="display">Notas e <em class="hl">vídeos</em></h1>
-      <p class="lede">O que você escreve e grava nas tarefas fica aqui. Nas tarefas de leitura, escrita, escuta e fala há um atalho que cria a nota do dia já com as instruções.</p></div>
+      <p class="lede">O que você escreve e grava nas tarefas fica aqui. Nas tarefas de escrita, escuta e fala há um atalho que cria a nota do dia já com as instruções.</p></div>
       <div class="head-meta"><button class="btn primary sm" data-act="novanota">${ic('edit', '', 15)}Nova nota livre</button></div></header>
     ${todas.length ? `<div class="vtools"><div class="srch">${ic('search', '', 17)}<input type="search" id="nq" placeholder="Buscar nas suas notas" aria-label="Buscar nas notas"></div></div><div class="nlist" id="nl"></div>`
       : `<div class="card"><p class="bdesc" style="margin:0">Ainda não há notas. Abra um dia e use “Escrever no app” em uma tarefa, ou crie uma nota livre.</p></div>`}</div>`;

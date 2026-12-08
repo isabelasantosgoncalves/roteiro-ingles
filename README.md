@@ -32,7 +32,7 @@ O progresso (blocos feitos, notas dos quizzes, questões erradas, tópico de gra
 
 ## Notas e vídeos
 
-As tarefas de **Leitura** (3 frases), **Escrita**, **Escrita longa**, **Escuta** e **Fala** têm o botão **Escrever no app**. Ele cria a nota daquele dia, já com a semana, o dia e as instruções da tarefa. O menu **Notas e vídeos** lista todas as notas (com busca) e também cria **notas livres**.
+As tarefas de **Escrita**, **Escrita longa**, **Escuta** e **Fala** têm o botão **Escrever no app**. Ele cria a nota daquele dia, já com a semana, o dia e as instruções da tarefa. O menu **Notas e vídeos** lista todas as notas (com busca) e também cria **notas livres**.
 
 - A nota salva sozinha enquanto você escreve e mostra **palavras e caracteres** (passando o mouse, os caracteres sem espaços). Nas escritas aparece a meta de palavras (80–120 e 150–200) e quais conectivos da semana você já usou.
 - Cada nota aceita vídeos de três jeitos: **Gravar agora** (câmera e microfone, com permissão do navegador), **Escolher arquivo** (vídeo ou áudio do computador) e **colar um link** do YouTube ou de outro site (com a opção "Assistir aqui" para links do YouTube).
