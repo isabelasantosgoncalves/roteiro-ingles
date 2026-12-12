@@ -1,83 +1,154 @@
 {
   "s": 8,
-  "tema": "Viagem, intercâmbio e apresentação pessoal",
+  "tema": "Opinião, argumentação e viagem",
+  "novo": true,
   "dias": [
-    { "p": [
-      ["departure", "partida; saída", "n", "The departure is at nine in the morning."],
-      ["visa", "visto", "n", "I need a student visa to study there."],
-      ["luggage", "bagagem", "n", "My luggage arrived late."],
-      ["arrival", "chegada", "n", "The arrival time is 3:15."],
-      ["itinerary", "roteiro de viagem", "n", "Our itinerary includes three cities."],
-      ["customs", "alfândega", "n", "We went through customs in ten minutes."],
-      ["gate", "portão de embarque", "n", "Your gate is number twelve."],
-      ["terminal", "terminal", "n", "My flight leaves from terminal two."],
-      ["layover", "escala", "n", "We have a four-hour layover in Miami."]
-    ], "c": ["according to", "de acordo com", "exp", "According to the schedule, the flight leaves at noon."] },
-    { "p": [
-      ["pedestrian", "pedestre", "n", "A pedestrian crossed the street."],
-      ["subway", "metrô", "n", "I take the subway to class."],
-      ["traffic", "trânsito", "n", "There was a lot of traffic this morning."],
-      ["landmark", "ponto turístico; marco", "n", "The tower is a famous landmark."],
-      ["fare", "tarifa; passagem", "n", "The bus fare is two dollars."],
-      ["rent", "alugar; aluguel", "v", "We rented a car for the weekend."],
-      ["intersection", "cruzamento", "n", "Turn left at the next intersection."],
-      ["nearby", "por perto", "adv", "Is there a pharmacy nearby?"],
-      ["transfer", "fazer baldeação; transferência", "v", "You have to transfer at the next station."]
-    ], "c": ["thanks to", "graças a", "exp", "Thanks to my host mother, I felt at home quickly."] },
-    { "p": [
-      ["lease", "contrato de aluguel", "n", "We signed a one-year lease."],
-      ["dorm", "alojamento universitário", "n", "Most freshmen live in a dorm."],
-      ["furnished", "mobiliado", "adj", "The apartment is fully furnished."],
-      ["hostel", "albergue", "n", "We stayed in a cheap hostel."],
-      ["landlord", "proprietário (de imóvel)", "n", "The landlord fixed the heater."],
-      ["deposit", "depósito; caução", "n", "You pay a deposit when you sign the lease."],
-      ["utilities", "contas (água, luz, gás)", "n", "Rent includes all utilities."],
-      ["curfew", "toque de recolher; horário limite", "n", "Our dorm has a curfew at midnight."],
-      ["tenant", "inquilino", "n", "The tenant pays rent on the first day of the month."]
-    ], "c": ["as a result of", "como resultado de", "exp", "As a result of the storm, many flights were canceled."] },
-    { "p": [
-      ["etiquette", "etiqueta; boas maneiras", "n", "Table etiquette is different in every country."],
-      ["stereotype", "estereótipo", "n", "That is just a stereotype, not the truth."],
-      ["heritage", "herança; patrimônio", "n", "We want to protect our national heritage."],
-      ["slang", "gíria", "n", "Young people use a lot of slang."],
-      ["homesick", "com saudade de casa", "adj", "I felt homesick in my first month."],
-      ["adapt", "se adaptar", "v", "It takes time to adapt to a new country."],
-      ["tolerance", "tolerância", "n", "Tolerance is important in a multicultural city."],
-      ["dialect", "dialeto", "n", "People in the north speak a different dialect."],
-      ["foreign", "estrangeiro", "adj", "She speaks three foreign languages."]
-    ], "c": ["what is more", "além do mais", "exp", "The program is free. What is more, it includes housing."] },
-    { "p": [
-      ["fluent", "fluente", "adj", "She is fluent in three languages."],
-      ["abroad", "no exterior", "adv", "I want to study abroad next year."],
-      ["bilingual", "bilíngue", "adj", "Many children here are bilingual."],
-      ["overseas", "no exterior", "adv", "My cousin studies overseas."],
-      ["adventure", "aventura", "n", "Studying abroad is a big adventure."],
-      ["independent", "independente", "adj", "Living alone made me more independent."],
-      ["curiosity", "curiosidade", "n", "Curiosity is the best way to learn a language."],
-      ["resilient", "resiliente", "adj", "Students who live abroad become more resilient."],
-      ["broaden", "ampliar", "v", "Traveling can broaden your mind."]
-    ], "c": ["in conclusion", "em conclusão", "exp", "In conclusion, studying abroad changed my life."] },
-    { "p": [
-      ["aspire", "aspirar", "v", "I aspire to work in another country."],
-      ["determined", "determinado", "adj", "She is determined to pass the exam."],
-      ["achievement", "conquista", "n", "Finishing college was her biggest achievement."],
-      ["passionate", "apaixonado", "adj", "He is passionate about music."],
-      ["accomplish", "realizar; conquistar", "v", "She wants to accomplish all her goals before thirty."],
-      ["vision", "visão", "n", "She has a clear vision for her future."],
-      ["weakness", "ponto fraco", "n", "My weakness is speaking fast."],
-      ["fulfill", "cumprir; realizar", "v", "I want to fulfill my promise."],
-      ["purpose", "propósito", "n", "My purpose is to help other students."]
-    ], "c": ["all in all", "no geral", "exp", "All in all, I think I am ready for this experience."] },
-    { "p": [
-      ["occupation", "ocupação; profissão", "n", "Please write your occupation on the form."],
-      ["salary", "salário", "n", "Her salary is higher than mine."],
-      ["colleague", "colega de trabalho", "n", "My colleague helped me with the report."],
-      ["supervisor", "supervisor", "n", "My supervisor checks our work every week."],
-      ["employer", "empregador", "n", "My employer offers free English classes."],
-      ["leadership", "liderança", "n", "Leadership is important in a team."],
-      ["recruit", "recrutar", "v", "The company will recruit ten new engineers."],
-      ["commitment", "comprometimento", "n", "Learning a language requires commitment."],
-      ["resign", "pedir demissão", "v", "She decided to resign and start her own business."]
-    ], "c": ["with regard to", "a respeito de", "exp", "With regard to my plans, I want to study engineering."] }
+    {
+      "p": [
+        ["debate","debater","v","We debated the topic in class."],
+        ["interpret","interpretar","v","How do you interpret this poem?"],
+        ["comment","comentar","v","Many people commented on her post."],
+        ["depart","partir, sair (formal)","v","The train departs at 8:15."],
+        ["wander","vagar, passear sem rumo","v","We wandered around the old town."],
+        ["pursue","perseguir; seguir (uma carreira, um sonho)","v","She wants to pursue a career in law."],
+        ["viewpoint","ponto de vista","n","Try to understand his viewpoint."],
+        ["assumption","suposição, pressuposto","n","Your assumption was wrong."],
+        ["destination","destino (de viagem)","n","Paris is a popular destination."],
+        ["cliff","penhasco","n","The house is on the edge of a cliff."],
+        ["reasonable","razoável; sensato","adj","The price is reasonable."],
+        ["remote","remoto, isolado","adj","They live in a remote village."],
+        ["apparently","pelo visto, aparentemente","adv","Apparently, the test was canceled."]
+      ],
+      "c": [
+        ["above all","acima de tudo","con","Above all, be kind to yourself."],
+        ["all in all","no fim das contas, tudo somado","con","All in all, it was a great trip."]
+      ]
+    },
+    {
+      "p": [
+        ["oppose","opor-se a, ser contra","v","Many parents oppose the new rule."],
+        ["imply","insinuar, implicar","v","Are you implying that I'm lying?"],
+        ["quote","citar","v","She quoted a famous writer in her essay."],
+        ["board","embarcar","v","Passengers can now board the plane."],
+        ["tour","fazer turnê, visitar","v","We toured the city by bike."],
+        ["guarantee","garantir","v","I can't guarantee that it will work."],
+        ["stance","posição, postura (opinião)","n","What is your stance on school uniforms?"],
+        ["bias","viés, preconceito","n","The article shows a clear bias."],
+        ["arrival","chegada","n","Our arrival was delayed by the storm."],
+        ["shore","costa, margem","n","We walked along the shore."],
+        ["logical","lógico","adj","It's the logical choice."],
+        ["exotic","exótico","adj","They sell exotic fruits at the market."],
+        ["indeed","de fato, realmente","adv","It was indeed a difficult choice."]
+      ],
+      "c": [
+        ["to sum up","resumindo","con","To sum up, the plan has more advantages than problems."],
+        ["in conclusion","em conclusão, para concluir","con","In conclusion, I believe uniforms should be optional."]
+      ]
+    },
+    {
+      "p": [
+        ["justify","justificar","v","How can you justify spending so much?"],
+        ["emphasize","enfatizar","v","The teacher emphasized the importance of reading."],
+        ["clarify","esclarecer","v","Can you clarify what you mean?"],
+        ["reserve","reservar","v","I reserved a table for four."],
+        ["attract","atrair","v","The beach attracts many tourists."],
+        ["resolve","resolver","v","We resolved the problem quickly."],
+        ["proof","prova, comprovação","n","Do you have any proof?"],
+        ["criterion","critério (plural: criteria)","n","Price is my main criterion when I buy shoes."],
+        ["visa","visto (de viagem)","n","Do I need a visa to visit Canada?"],
+        ["venue","local (de um evento)","n","The venue for the concert changed."],
+        ["controversial","polêmico","adj","It's a controversial topic."],
+        ["distant","distante","adj","I could hear distant music."],
+        ["personally","pessoalmente, na minha opinião","adv","Personally, I prefer the beach."]
+      ],
+      "c": [
+        ["admittedly","é verdade que, reconhecidamente","con","Admittedly, the hotel was small, but it was clean."],
+        ["nonetheless","no entanto, mesmo assim","con","It was expensive. Nonetheless, it was worth it."]
+      ]
+    },
+    {
+      "p": [
+        ["criticize","criticar","v","He always criticizes my choices."],
+        ["highlight","destacar","v","The report highlights three main problems."],
+        ["contrast","contrastar, comparar","v","Contrast the two articles in your essay."],
+        ["host","sediar; receber (como anfitrião)","v","Brazil hosted the World Cup in 2014."],
+        ["settle","resolver; estabelecer-se","v","They settled in Canada after the war."],
+        ["escape","escapar, fugir","v","The bird escaped from its cage."],
+        ["aspect","aspecto","n","Money is only one aspect of the problem."],
+        ["remark","comentário, observação","n","His remark about my hair was rude."],
+        ["fare","tarifa, preço da passagem","n","The bus fare went up again."],
+        ["atmosphere","atmosfera, clima (de um lugar)","n","The café has a cozy atmosphere."],
+        ["valid","válido","adj","Is your passport still valid?"],
+        ["vast","vasto, enorme","adj","The Amazon is a vast forest."],
+        ["absolutely","absolutamente, com certeza","adv","You are absolutely right."]
+      ],
+      "c": [
+        ["conversely","inversamente, por outro lado","con","Some people work better in the morning. Conversely, others prefer the night."],
+        ["namely","ou seja, a saber","con","Two students were late, namely Ana and Leo."]
+      ]
+    },
+    {
+      "p": [
+        ["reckon","achar, calcular (informal)","v","I reckon it will rain later."],
+        ["illustrate","ilustrar, exemplificar","v","Let me illustrate my point with an example."],
+        ["differ","diferir, ser diferente","v","Our opinions differ on this topic."],
+        ["exchange","trocar, intercambiar","v","We exchanged phone numbers."],
+        ["locate","localizar","v","The hotel is located near the station."],
+        ["suspect","suspeitar","v","I suspect he forgot about the meeting."],
+        ["principle","princípio","n","It's against my principles to lie."],
+        ["notion","noção, ideia","n","I have no notion of how to fix this."],
+        ["accommodation","hospedagem, acomodação","n","Accommodation in London is expensive."],
+        ["occasion","ocasião","n","We only use these plates on special occasions."],
+        ["objective","objetivo, imparcial","adj","Try to be objective when you judge."],
+        ["neutral","neutro","adj","She stayed neutral in the argument."],
+        ["spectacular","espetacular","adj","The view from the top was spectacular."]
+      ],
+      "c": [
+        ["that is to say","ou seja, quer dizer","con","He's a vegetarian, that is to say, he doesn't eat meat."],
+        ["whereby","pelo qual, por meio do qual (formal)","con","They created a system whereby students can vote online."]
+      ]
+    },
+    {
+      "p": [
+        ["regard","considerar, ver como (regard as)","v","I regard her as my best friend."],
+        ["acknowledge","reconhecer, admitir","v","He acknowledged his mistake."],
+        ["speculate","especular","v","People speculated about the reasons for his decision."],
+        ["transfer","transferir","v","I transferred the money to your account."],
+        ["perceive","perceber, ver (de certa forma)","v","How do others perceive you?"],
+        ["favor","favorecer, preferir","v","The rules favor bigger teams."],
+        ["perspective","perspectiva","n","Travel gives you a new perspective."],
+        ["reputation","reputação","n","The school has a good reputation."],
+        ["landscape","paisagem","n","The landscape in the south is beautiful."],
+        ["border","fronteira","n","We crossed the border at night."],
+        ["realistic","realista","adj","Set realistic goals."],
+        ["optimistic","otimista","adj","I'm optimistic about the future."],
+        ["memorable","memorável","adj","It was a memorable trip."]
+      ],
+      "c": [
+        ["thereby","assim, desse modo (formal)","con","She practiced daily, thereby improving her pronunciation."],
+        ["notwithstanding","não obstante, apesar de (muito formal)","con","Notwithstanding the rain, the event was a success."]
+      ]
+    },
+    {
+      "p": [
+        ["object","opor-se, objetar (object to)","v","Nobody objected to the plan."],
+        ["state","declarar, afirmar","v","The report states that prices will rise."],
+        ["dismiss","descartar, rejeitar (uma ideia); dispensar","v","She dismissed my idea without listening."],
+        ["reflect","refletir","v","Take time to reflect on what you learned."],
+        ["address","tratar de, abordar (um problema)","v","We need to address this problem now."],
+        ["transport","transportar","v","Trucks transport food across the country."],
+        ["countryside","campo, interior","n","We spent the weekend in the countryside."],
+        ["expedition","expedição","n","They went on an expedition to the Arctic."],
+        ["highway","rodovia","n","The highway was full of cars."],
+        ["harbor","porto (área de água para barcos)","n","The boats stayed in the harbor during the storm."],
+        ["firm","firme","adj","She gave a firm answer: no."],
+        ["critical","crítico, decisivo","adj","This is a critical moment for the team."],
+        ["sensible","sensato (não é \"sensível\")","adj","It was a sensible decision."]
+      ],
+      "c": [
+        ["insofar as","na medida em que (muito formal)","con","The plan is good insofar as it is cheap."],
+        ["assuming that","supondo que","con","Assuming that the bus is on time, we'll arrive at six."]
+      ]
+    }
   ]
 }

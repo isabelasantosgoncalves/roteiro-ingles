@@ -1,83 +1,154 @@
 {
   "s": 6,
-  "tema": "Ciência, tecnologia e espaço",
+  "tema": "Saúde, corpo e dia a dia",
+  "novo": true,
   "dias": [
-    { "p": [
-      ["microscope", "microscópio", "n", "We looked at the cells under a microscope."],
-      ["breakthrough", "avanço importante", "n", "Doctors announced a breakthrough in cancer research."],
-      ["substance", "substância", "n", "This substance is dangerous."],
-      ["invent", "inventar", "v", "Who invented the telephone?"],
-      ["formula", "fórmula", "n", "The formula for water is H2O."],
-      ["equation", "equação", "n", "Can you solve this equation?"],
-      ["measure", "medir", "v", "We measured the temperature every hour."],
-      ["observe", "observar", "v", "The students observed the plants for a week."],
-      ["molecule", "molécula", "n", "A water molecule has two hydrogen atoms."]
-    ], "c": ["in contrast", "em contraste", "exp", "The north is cold. In contrast, the south is warm."] },
-    { "p": [
-      ["friction", "atrito", "n", "Friction makes the wheels stop."],
-      ["voltage", "voltagem; tensão", "n", "The voltage of this battery is low."],
-      ["force", "força", "n", "You need more force to open this door."],
-      ["heat", "calor; aquecer", "n", "The heat of the sun melted the ice."],
-      ["pressure", "pressão", "n", "The pressure of the water is very strong."],
-      ["magnet", "ímã", "n", "A magnet attracts metal."],
-      ["wave", "onda", "n", "A sound wave travels through the air."],
-      ["fuel", "combustível", "n", "The car stopped because it ran out of fuel."],
-      ["matter", "matéria; importar", "n", "Everything around us is made of matter."]
-    ], "c": ["for this reason", "por essa razão", "exp", "The road was closed. For this reason, we took another way."] },
-    { "p": [
-      ["drought", "seca", "n", "The drought destroyed the crops."],
-      ["pollution", "poluição", "n", "Pollution is a big problem in large cities."],
-      ["habitat", "habitat", "n", "Forests are the natural habitat of many animals."],
-      ["renewable", "renovável", "adj", "Wind is a renewable source of energy."],
-      ["biodiversity", "biodiversidade", "n", "Rainforests have incredible biodiversity."],
-      ["emissions", "emissões", "n", "Cars produce harmful emissions."],
-      ["extinct", "extinto", "adj", "Dinosaurs became extinct millions of years ago."],
-      ["landfill", "aterro sanitário", "n", "Most of our trash ends up in a landfill."],
-      ["sustainable", "sustentável", "adj", "We need more sustainable ways to travel."]
-    ], "c": ["apart from", "além de; exceto", "exp", "Apart from English, she speaks French."] },
-    { "p": [
-      ["sensor", "sensor", "n", "The sensor turns on the light when you walk in."],
-      ["hardware", "equipamento (hardware)", "n", "The store sells computer hardware."],
-      ["firewall", "firewall; proteção de rede", "n", "The firewall blocks dangerous websites."],
-      ["processor", "processador", "n", "A fast processor makes the computer run better."],
-      ["cable", "cabo", "n", "I need a cable to charge my phone."],
-      ["wireless", "sem fio", "adj", "I use wireless headphones."],
-      ["interface", "interface", "n", "The app has a simple and clean interface."],
-      ["gadget", "aparelho; dispositivo", "n", "This kitchen gadget cuts vegetables fast."],
-      ["pixel", "pixel", "n", "Each pixel on the screen shows one color."]
-    ], "c": ["in particular", "em especial", "exp", "I love science, in particular astronomy."] },
-    { "p": [
-      ["hacker", "hacker", "n", "A hacker stole thousands of passwords."],
-      ["encryption", "criptografia", "n", "Encryption keeps your messages private."],
-      ["malware", "software malicioso", "n", "This app contains malware, so don't download it."],
-      ["database", "banco de dados", "n", "The school keeps students' names in a database."],
-      ["server", "servidor", "n", "The website is down because the server crashed."],
-      ["privacy", "privacidade", "n", "Online privacy is very important."],
-      ["automation", "automação", "n", "Automation is replacing many factory jobs."],
-      ["bandwidth", "largura de banda", "n", "My internet is slow because of low bandwidth."],
-      ["cybersecurity", "segurança cibernética", "n", "Cybersecurity is important for every company."]
-    ], "c": ["as soon as", "assim que", "exp", "Call me as soon as you arrive."] },
-    { "p": [
-      ["asteroid", "asteroide", "n", "An asteroid passed close to Earth."],
-      ["comet", "cometa", "n", "A comet appears in the sky every 76 years."],
-      ["eclipse", "eclipse", "n", "We watched the solar eclipse with special glasses."],
-      ["rocket", "foguete", "n", "The rocket launched at dawn."],
-      ["satellite", "satélite", "n", "A satellite sends photos of the Earth."],
-      ["constellation", "constelação", "n", "Orion is a famous constellation."],
-      ["telescope", "telescópio", "n", "We looked at Saturn through a telescope."],
-      ["spacecraft", "nave espacial", "n", "The spacecraft landed on the moon."],
-      ["crater", "cratera", "n", "There is a huge crater on the Moon."]
-    ], "c": ["whether", "se (ou não)", "conj", "I don't know whether the store is open."] },
-    { "p": [
-      ["accelerate", "acelerar", "v", "New technology can accelerate the process."],
-      ["minimize", "minimizar", "v", "Good planning can minimize mistakes."],
-      ["launch", "lançar", "v", "They will launch the new phone in March."],
-      ["optimize", "otimizar", "v", "We want to optimize the website for phones."],
-      ["enhance", "melhorar; aprimorar", "v", "Good lighting can enhance any photo."],
-      ["solve", "resolver", "v", "We solved the problem together."],
-      ["boost", "impulsionar; aumentar", "v", "Exercise can boost your energy."],
-      ["innovate", "inovar", "v", "Companies must innovate to survive."],
-      ["generate", "gerar", "v", "Solar panels generate electricity."]
-    ], "c": ["not only… but also", "não apenas… mas também", "exp", "He is not only smart but also very kind."] }
+    {
+      "p": [
+        ["breathe","respirar","v","Breathe slowly when you feel nervous."],
+        ["bend","dobrar, curvar(-se)","v","Bend your knees when you lift something heavy."],
+        ["heal","sarar, curar (uma ferida)","v","The cut healed in a week."],
+        ["pour","despejar, servir (líquido)","v","Can you pour me some water?"],
+        ["wrap","embrulhar, enrolar","v","I wrapped the gift in red paper."],
+        ["rent","alugar","v","We rented an apartment near the beach."],
+        ["clinic","clínica","n","I went to the clinic for a blood test."],
+        ["lung","pulmão","n","Smoking damages your lungs."],
+        ["grocery","mercearia; groceries: compras de mercado","n","I need to buy groceries for the week."],
+        ["leisure","lazer","n","What do you do in your leisure time?"],
+        ["painful","doloroso","adj","The injection was a little painful."],
+        ["smooth","liso, suave","adj","The baby's skin is very smooth."],
+        ["heavily","muito, intensamente (chover, fumar)","adv","It rained heavily all night."]
+      ],
+      "c": [
+        ["once","uma vez que, assim que","con","Once you finish, you can go home."],
+        ["by the time","quando, até o momento em que","con","By the time we arrived, the movie had started."]
+      ]
+    },
+    {
+      "p": [
+        ["stretch","alongar(-se), esticar","v","Stretch your legs before you run."],
+        ["cure","curar (uma doença)","v","There is no medicine that can cure a cold."],
+        ["fry","fritar","v","Fry the onions for five minutes."],
+        ["rub","esfregar","v","He rubbed his eyes because he was tired."],
+        ["queue","fazer fila (UK)","v","We queued for an hour to get tickets."],
+        ["dig","cavar","v","The dog dug a hole in the garden."],
+        ["symptom","sintoma","n","A headache is a common symptom of the flu."],
+        ["throat","garganta","n","I have a sore throat."],
+        ["household","casa, família (as pessoas da casa)","n","Household chores are shared in my family."],
+        ["mess","bagunça","n","My room is a mess."],
+        ["mild","leve, suave","adj","I have a mild headache."],
+        ["rough","áspero; difícil (um dia ruim)","adj","I had a rough day at school."],
+        ["slightly","um pouco, levemente","adv","I feel slightly better today."]
+      ],
+      "c": [
+        ["now that","agora que","con","Now that I have a bike, I don't take the bus."],
+        ["provided that","desde que, contanto que","con","You can go out provided that you finish your homework."]
+      ]
+    },
+    {
+      "p": [
+        ["swallow","engolir","v","It hurts when I swallow."],
+        ["injure","machucar, ferir","v","He injured his ankle playing soccer."],
+        ["chop","picar, cortar em pedaços","v","Chop the tomatoes into small pieces."],
+        ["scratch","coçar, arranhar","v","Try not to scratch the mosquito bite."],
+        ["fasten","apertar, prender (cinto)","v","Please fasten your seatbelt."],
+        ["rush","apressar-se, correr","v","I rushed to catch the bus."],
+        ["surgery","cirurgia","n","She needs surgery on her knee."],
+        ["tongue","língua (do corpo)","n","I burned my tongue on the hot soup."],
+        ["receipt","recibo, nota fiscal","n","Keep the receipt in case you need to return it."],
+        ["dust","poeira, pó","n","There was dust all over the old books."],
+        ["severe","grave, forte, severo","adj","He has a severe allergy to peanuts."],
+        ["sticky","grudento, pegajoso","adj","My hands are sticky from the candy."],
+        ["barely","mal, por pouco","adv","I barely slept last night."]
+      ],
+      "c": [
+        ["given that","dado que, considerando que","con","Given that it's raining, we should stay home."],
+        ["yet","mas, porém","con","The test was short, yet very difficult."]
+      ]
+    },
+    {
+      "p": [
+        ["treat","tratar","v","The doctor treated the wound."],
+        ["freeze","congelar","v","You can freeze bread for a month."],
+        ["fold","dobrar (roupa, papel)","v","Fold your clothes and put them away."],
+        ["lean","apoiar-se, inclinar-se","v","Don't lean on the door."],
+        ["slip","escorregar","v","I slipped on the wet floor."],
+        ["survive","sobreviver","v","Only two plants survived the winter."],
+        ["therapy","terapia","n","Therapy helped her deal with stress."],
+        ["elbow","cotovelo","n","I hit my elbow on the table."],
+        ["discount","desconto","n","Students get a ten percent discount."],
+        ["container","recipiente, pote","n","Put the leftovers in a plastic container."],
+        ["pale","pálido","adj","You look pale. Are you sick?"],
+        ["sharp","afiado; forte (dor); esperto","adj","I felt a sharp pain in my back."],
+        ["instantly","instantaneamente, na hora","adv","The medicine worked almost instantly."]
+      ],
+      "c": [
+        ["even so","mesmo assim","con","The hotel was old. Even so, we liked it."],
+        ["all the same","mesmo assim, ainda assim","con","I know it's late. All the same, I want to finish this."]
+      ]
+    },
+    {
+      "p": [
+        ["weigh","pesar","v","How much do you weigh?"],
+        ["consume","consumir","v","Teenagers consume a lot of sugar."],
+        ["melt","derreter","v","The ice cream melted in the sun."],
+        ["hang","pendurar","v","Hang your coat behind the door."],
+        ["trip","tropeçar","v","I tripped over a cable."],
+        ["attach","prender, anexar","v","I attached the file to the email."],
+        ["medication","medicação, remédio","n","Are you taking any medication?"],
+        ["wrist","pulso","n","She broke her wrist playing volleyball."],
+        ["bargain","pechincha; ótima compra","n","These shoes were a bargain."],
+        ["packet","pacote, saquinho","n","I ate a whole packet of cookies."],
+        ["raw","cru","adj","Do you like raw fish?"],
+        ["tight","apertado","adj","These jeans are too tight."],
+        ["stiff","rígido, duro (músculo travado)","adj","My neck is stiff from sleeping badly."]
+      ],
+      "c": [
+        ["on the contrary","pelo contrário","con","It wasn't boring. On the contrary, it was great."],
+        ["in contrast","em contraste","con","The north is dry. In contrast, the south gets a lot of rain."]
+      ]
+    },
+    {
+      "p": [
+        ["spill","derramar","v","I spilled coffee on my shirt."],
+        ["empty","esvaziar","v","Empty your pockets before you wash your jeans."],
+        ["switch","trocar, mudar; switch on/off: ligar/desligar","v","I switched seats with my friend."],
+        ["tear","rasgar","v","Be careful not to tear the paper."],
+        ["bite","morder","v","Does your dog bite?"],
+        ["stick","colar, grudar; ficar preso","v","Stick the photo on the wall."],
+        ["nutrition","nutrição","n","Good nutrition is important for athletes."],
+        ["thumb","polegar","n","I cut my thumb while cooking."],
+        ["heel","calcanhar; salto (do sapato)","n","My heel hurts after running."],
+        ["heating","aquecimento (da casa)","n","Turn on the heating, it's freezing."],
+        ["spicy","apimentado","adj","I can't eat very spicy food."],
+        ["sudden","repentino","adj","There was a sudden change in the weather."],
+        ["convenient","conveniente, prático","adj","Is Monday convenient for you?"]
+      ],
+      "c": [
+        ["similarly","da mesma forma","con","Cats need care. Similarly, plants need attention every day."],
+        ["likewise","da mesma forma; igualmente","con","She was polite, and I tried to do likewise."]
+      ]
+    },
+    {
+      "p": [
+        ["mix","misturar","v","Mix the flour with the eggs."],
+        ["spread","espalhar, passar (manteiga)","v","The news spread quickly."],
+        ["damage","danificar, estragar","v","The storm damaged many houses."],
+        ["harm","prejudicar, fazer mal","v","Too much sun can harm your skin."],
+        ["remain","permanecer, continuar","v","Please remain seated."],
+        ["starve","passar fome","v","I'm starving! What's for dinner?"],
+        ["vitamin","vitamina","n","Oranges are full of vitamin C."],
+        ["protein","proteína","n","Eggs are a good source of protein."],
+        ["nerve","nervo; coragem (the nerve to)","n","The dentist touched a nerve."],
+        ["ambulance","ambulância","n","Call an ambulance!"],
+        ["pleasant","agradável","adj","We had a pleasant evening."],
+        ["dull","chato, sem graça; sem brilho","adj","The lecture was long and dull."],
+        ["domestic","doméstico; nacional (voo)","adj","Domestic flights are cheaper."]
+      ],
+      "c": [
+        ["unlike","ao contrário de, diferente de","con","Unlike my brother, I love vegetables."],
+        ["compared with","comparado com","con","Compared with last year, prices are higher."]
+      ]
+    }
   ]
 }

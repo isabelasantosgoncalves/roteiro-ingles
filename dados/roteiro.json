@@ -2,6 +2,8 @@
   "ciclo": 1,
   "inicio": "2026-11-30",
   "fim": "2027-01-24",
+  "preliminares": 2,
+  "inicioCiclo": "2026-12-14",
   "metas": [
     { "id": "videos", "nome": "Vídeos do intercâmbio", "mes": "2027-01" },
     { "id": "b1", "nome": "B1 sólido", "mes": "2027-05" },
@@ -14,7 +16,9 @@
     "cartoes": "cartoes.json",
     "revisao": "revisao.json",
     "leitura": "leitura.json",
-    "materiais": "materiais.json"
+    "materiais": "materiais.json",
+    "reserva": "reserva.json",
+    "ligue": "ligue.json"
   },
   "revisaoGramatica": {
     "nome": "Revisão de gramática",
@@ -32,7 +36,7 @@
   "dias": [
     { "abv": "Seg", "nome": "Segunda", "bloco": { "tipo": "gramatica", "nome": "Gramática", "min": 25, "resumo": "Explicação do tópico + exemplos + quiz de 10 questões" } },
     { "abv": "Ter", "nome": "Terça", "bloco": { "tipo": "fala", "nome": "Fala", "min": 25, "resumo": "Shadowing + responder a uma pergunta gravando 1–2 min" } },
-    { "abv": "Qua", "nome": "Quarta", "bloco": { "tipo": "escrita", "nome": "Escrita", "min": 25, "resumo": "Parágrafo de 80–120 palavras com os conectivos da semana" } },
+    { "abv": "Qua", "nome": "Quarta", "bloco": { "tipo": "escrita", "nome": "Escrita", "min": 25, "resumo": "Parágrafo de 80–120 palavras (você escolhe os conectivos) + Ligue as ideias" } },
     { "abv": "Qui", "nome": "Quinta", "bloco": { "tipo": "fala-det", "nome": "Fala (DET)", "min": 25, "resumo": "Shadowing + pergunta no formato DET" } },
     { "abv": "Sex", "nome": "Sexta", "bloco": { "tipo": "revisao", "nome": "Gramática (revisão)", "min": 20, "resumo": "Quiz de revisão + refazer as questões erradas" } },
     { "abv": "Sáb", "nome": "Sábado", "bloco": { "tipo": "escrita-longa", "nome": "Escrita longa", "min": 30, "resumo": "Resenha de 150–200 palavras de um artigo lido na semana" } },
@@ -57,52 +61,52 @@
       "escrita": "Write about your morning routine and one habit you want to change."
     },
     {
+      "n": 1,
+      "titulo": "Palavras que movem frases",
+      "tema": "Verbos e palavras de alta frequência",
+      "fala": "Talk about something you managed to do this year that was hard for you. What did you have to avoid or give up?",
+      "det": { "tipo": "ler", "leia": "It is better to fail many times than to never try.", "texto": "Leia a frase, pense por 20 segundos e fale por 1–2 minutos: você concorda? Dê um exemplo da sua vida." },
+      "escrita": "Write about a goal you are working on now: why it matters to you, what makes it hard and how you are dealing with it."
+    },
+    {
+      "n": 2,
+      "titulo": "Emoções e relações",
+      "tema": "Emoções, amizade, família e convivência",
+      "fala": "Talk about a time you had a disagreement with a friend or relative. What happened, how did you feel and how did it end?",
+      "det": { "tipo": "foto", "busca": "family dinner", "texto": "Escolha uma foto de pessoas juntas (busque 'family dinner'). Descreva quem está lá, o que parecem sentir e qual é a relação entre elas." },
+      "escrita": "Describe a friendship that changed you. How did you meet, what do you admire in this person and what did you learn?"
+    },
+    {
       "n": 3,
-      "titulo": "Pessoas e sentimentos",
-      "tema": "Pessoas, aparência, personalidade e sentimentos",
-      "fala": "Talk about a person you admire. What do they look like, what are they like, and how do you feel when you are with them?",
-      "det": { "tipo": "foto", "busca": "friends laughing", "texto": "Escolha uma foto de pessoas juntas (ou busque 'friends laughing'). Descreva a aparência delas, o que parecem sentir e o que você acha que aconteceu antes da foto." },
-      "escrita": "Describe a friend or family member: their looks, their personality and a moment that shows who they are."
+      "titulo": "Estudos e trabalho",
+      "tema": "Escola, estudos, profissões e trabalho",
+      "fala": "What job would you like to have in ten years? Explain what it involves and what you need to do to get there.",
+      "det": { "tipo": "ler", "leia": "School should teach practical skills, like managing money, not only academic subjects.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Dê duas razões e um exemplo." },
+      "escrita": "Compare two ways of studying for a test (for example, alone or in a group). Which works better for you, and why?"
     },
     {
       "n": 4,
-      "titulo": "Comida, corpo e saúde",
-      "tema": "Comida, corpo e saúde cotidiana (sintomas, doenças comuns, médico, farmácia)",
-      "fala": "What did you eat yesterday? Do you think your diet is healthy? What would you change?",
-      "det": { "tipo": "ler", "leia": "Eating at home is healthier than eating at restaurants.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Dê duas razões e um exemplo pessoal." },
-      "escrita": "Explain what a healthy day of meals looks like for you, and what you usually eat instead."
+      "titulo": "Saúde, corpo e dia a dia",
+      "tema": "Saúde, corpo, comida e tarefas do dia a dia",
+      "fala": "Describe a time you were sick or injured. What happened, what did you feel and how did you get better?",
+      "det": { "tipo": "foto", "busca": "busy supermarket", "texto": "Escolha uma foto de um mercado ou cozinha (busque 'busy supermarket'). Descreva o lugar, as pessoas e o que elas estão fazendo." },
+      "escrita": "Explain one healthy habit you have and one unhealthy habit you want to change, and how you plan to do it."
     },
     {
       "n": 5,
-      "titulo": "Estudos e educação",
-      "tema": "Estudos e educação",
-      "fala": "What is the hardest part of studying for you? Explain how you deal with it.",
-      "det": { "tipo": "foto", "busca": "students in library", "texto": "Escolha uma foto de uma sala de aula ou biblioteca (busque 'students in library'). Descreva o lugar, as pessoas e o que elas estão fazendo, e diga se você gostaria de estudar ali." },
-      "escrita": "Compare studying at home with studying in a library. Which one works better for you?"
+      "titulo": "Ciência, tecnologia e sociedade",
+      "tema": "Ciência, tecnologia, meio ambiente e sociedade",
+      "fala": "Choose one technology that changed the world. Explain how it works in simple words and how it affects people today.",
+      "det": { "tipo": "ler", "leia": "Social media does more harm than good to teenagers.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Mostre os dois lados antes de dar a sua opinião." },
+      "escrita": "Write about an environmental problem in your city or country: what causes it, who it affects and one realistic solution."
     },
     {
       "n": 6,
-      "titulo": "Ciência, tecnologia e espaço",
-      "tema": "Ciência, tecnologia e espaço",
-      "fala": "Choose one technology you use every day. What would change in your life without it?",
-      "det": { "tipo": "ler", "leia": "Technology makes us more connected, but it can also make us feel more alone.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Use um conectivo de contraste (however, whereas, on the other hand) e um exemplo." },
-      "escrita": "Write about a technology that changed your life, with one advantage and one risk."
-    },
-    {
-      "n": 7,
-      "titulo": "Esporte, música e lazer",
-      "tema": "Esporte, música e lazer",
-      "fala": "What sport or kind of music is important to you? Tell the story of how it became part of your life.",
-      "det": { "tipo": "foto", "busca": "concert crowd", "texto": "Escolha uma foto de um estádio ou show (busque 'concert crowd'). Descreva o lugar, a atmosfera e o que as pessoas fazem, e conte se você já esteve em um lugar assim." },
-      "escrita": "Write about a sport or a song that matters to you and explain why."
-    },
-    {
-      "n": 8,
-      "titulo": "Viagem e intercâmbio",
-      "tema": "Viagem, intercâmbio e apresentação pessoal (preparação para os vídeos)",
+      "titulo": "Opinião, argumentação e viagem",
+      "tema": "Opinião, argumentação, viagem e intercâmbio",
       "fala": "Introduce yourself as if you were talking to a host family or an admissions team: who you are, what you like and why you want an exchange year.",
       "det": { "tipo": "ler", "leia": "Studying abroad changes how you see your own country.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Inclua uma experiência sua e uma expectativa para o intercâmbio." },
-      "escrita": "Write a short introduction of yourself for an exchange program: who you are, what you want to learn and what you can offer."
+      "escrita": "Should every student spend some time studying abroad? Give your opinion with two arguments and answer one argument against it."
     }
   ],
   "escritaLonga": {
@@ -110,7 +114,7 @@
     "estrutura": [
       "Do que o artigo trata (2 frases)",
       "Dois pontos principais, com suas próprias palavras",
-      "Sua opinião, usando pelo menos um conectivo de contraste e um de consequência",
+      "Sua opinião, ligando as ideias com os conectivos que você escolher",
       "Uma palavra ou expressão nova que você aprendeu nele"
     ]
   },
@@ -126,7 +130,7 @@
   "fimCiclo": {
     "checklist": [
       { "id": "det", "texto": "Fazer o teste do Duolingo English Test e registrar a nota", "campo": "nota" },
-      { "id": "comparar", "texto": "Comparar o primeiro e o último vídeo/gravação (a da semana 1 com a da semana 8)" },
+      { "id": "comparar", "texto": "Comparar o primeiro e o último vídeo/gravação (a primeira gravação do ciclo com a da semana 6)" },
       { "id": "auto", "texto": "Preencher a autoavaliação de 1 a 5 abaixo" }
     ],
     "areas": [

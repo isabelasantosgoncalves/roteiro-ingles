@@ -10,6 +10,16 @@ As 9 palavras do dia são **palavras soltas** (uma palavra só), sem expressões
 
 Por semana são 63 palavras e 7 conectivos (504 e 56 no ciclo). A gramática tem uma reserva de 16 tópicos, e o botão **Adiantar gramática** puxa o próximo.
 
+## Reformulação de 14/12/2026: semanas preliminares + ciclo de 6 semanas
+
+As duas primeiras semanas (30/11 a 13/12) viraram **Semanas preliminares** (P1 e P2 no menu). Tudo delas continua salvo: dias marcados, notas, vídeos, estrelas e notas dos quizzes. O **ciclo novo** vai da **Semana 1 (14/12)** à **Semana 6 (24/01/2027)**; progresso, sequência e "você está aqui" passam a contar só o ciclo (42 dias). Internamente as semanas continuam com índices 0 a 7 (preliminares 0–1, ciclo 2–7), então nenhum dado salvo precisou de migração.
+
+- **Palavras:** 13 palavras + 2 conectivos por dia (91 + 14 por semana), cerca de 6 verbos, 4 substantivos e 3 adjetivos/advérbios, nível B1–B2, só a forma base, sem palavras parecidas no mesmo dia e sem repetir nada das preliminares nem da lista de palavras que você já sabe. Conectivos vão do mais simples ao mais acadêmico. A Semana 1 usa exatamente a lista que você passou; as Semanas 2 a 6 seguem os temas emoções e relações, estudos e trabalho, saúde e dia a dia, ciência e sociedade, opinião e viagem.
+- **Estudo ativo:** o bloco mostra só o inglês; tradução, classe, pronúncia e exemplo ficam em **Revelar**. Quatro passos com checkbox próprio: 1) **Pesquisar** (link do Cambridge em cada palavra), 2) **Usar em voz alta com IA** (botão que copia o prompt de conversa), 3) **Criar os próprios cards** (frase sua na frente e verso escrito por você; o app salva e exporta CSV `frente;verso;exemplo;tag`, JSON e a colagem do Revisa, tag `ingles-vocab-semX`), 4) **Pedir correção** (opcional; copia um prompt com as suas frases). Marcar os passos 1 a 3 conclui o bloco.
+- **Já sei — trocar:** tira a palavra do dia e coloca uma da reserva (`dados/reserva.json`, 166 palavras), de preferência da mesma classe. A aba **Já sei** lista as conhecidas e tem **Desfazer**.
+- **Escrita sem cola:** os conectivos ficam escondidos até **Ver conectivos da semana**. Na quarta há também **Ligue as ideias** (`dados/ligue.json`): duas frases para juntar sem lista, depois 2–3 respostas possíveis com a diferença de sentido.
+- **Leitura e escuta:** só material real, escrito para nativos (Science News Explores, BBC, National Geographic, TED, NPR), sem sites feitos para quem aprende inglês.
+
 ## Instalar no computador (app com atalho)
 
 O app é instalável, como o Dossiê e o Revisa. Para o navegador permitir a instalação, a página precisa estar em um endereço `https`, por isso o repositório usa o GitHub Pages (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
@@ -88,7 +98,9 @@ Os links levam a seções, canais, podcasts ou páginas de busca (todos conferid
 | --- | --- |
 | `index.html`, `styles.css`, `app.js` | Interface e lógica |
 | `dados/roteiro.json` | Estrutura do ciclo: datas, metas, blocos de cada dia, temas, perguntas de fala e escrita, fim do ciclo |
-| `dados/vocab-1.json` a `vocab-8.json` | Vocabulário de cada semana (9 palavras + 1 conectivo por dia, com classe e frase de exemplo) |
+| `dados/vocab-1.json` a `vocab-8.json` | Vocabulário de cada semana. 1 e 2 (preliminares): 9 palavras + 1 conectivo por dia. 3 a 8 (ciclo, `"novo": true`): 13 palavras + 2 conectivos por dia |
+| `dados/reserva.json` | Reserva de palavras para o botão "Já sei — trocar" |
+| `dados/ligue.json` | Exercício "Ligue as ideias" de cada semana do ciclo |
 | `dados/gramatica-01.json` a `gramatica-16.json` | Tópicos de gramática: resumo, exemplos e 10 questões com explicação de cada alternativa |
 | `dados/revisao.json` | Banco da revisão de quarta e domingo: questões e frases de drill (tópicos 1 a 8) |
 | `dados/cartoes.json` | Formato dos cards de vocabulário: pronúncia (IPA) de cada item e ajustes de forma e tradução |

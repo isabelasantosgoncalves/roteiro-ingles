@@ -1,83 +1,154 @@
 {
   "s": 4,
-  "tema": "Comida, corpo e saúde cotidiana",
+  "tema": "Emoções e relações",
+  "novo": true,
   "dias": [
-    { "p": [
-      ["herb", "erva (tempero)", "n", "Basil is my favorite herb."],
-      ["flour", "farinha", "n", "You need two cups of flour for this cake."],
-      ["lentil", "lentilha", "n", "Lentil soup is cheap and healthy."],
-      ["garlic", "alho", "n", "Add some garlic to the pan."],
-      ["mushroom", "cogumelo", "n", "Do you want mushroom on your pizza?"],
-      ["lettuce", "alface", "n", "I put lettuce and tomato in my sandwich."],
-      ["cabbage", "repolho", "n", "My mom makes soup with cabbage and carrots."],
-      ["pumpkin", "abóbora", "n", "We made a pumpkin pie for dessert."],
-      ["almond", "amêndoa", "n", "I eat an almond when I am hungry between meals."]
-    ], "c": ["as well as", "assim como; além de", "exp", "She speaks English as well as Spanish."] },
-    { "p": [
-      ["recipe", "receita", "n", "This recipe is easy to follow."],
-      ["seasoning", "tempero", "n", "This soup needs a little more seasoning."],
-      ["stir", "mexer", "v", "Stir the soup slowly so it doesn't burn."],
-      ["fry", "fritar", "v", "I fry the eggs in a little oil."],
-      ["peel", "descascar", "v", "Please peel the potatoes before you cook them."],
-      ["chop", "picar; cortar", "v", "Chop the onions into small pieces."],
-      ["mix", "misturar", "v", "Mix the flour and the eggs."],
-      ["grill", "grelhar", "v", "We like to grill chicken on weekends."],
-      ["bland", "sem graça; insosso", "adj", "The soup was bland, so I added salt."]
-    ], "c": ["as long as", "contanto que", "exp", "You can eat dessert as long as you finish your vegetables."] },
-    { "p": [
-      ["appetizer", "entrada (prato)", "n", "We shared an appetizer before the main course."],
-      ["leftovers", "sobras", "n", "We ate the leftovers for lunch today."],
-      ["waiter", "garçom", "n", "The waiter brought us some water."],
-      ["bill", "conta (restaurante)", "n", "Could we have the bill, please?"],
-      ["portion", "porção", "n", "The portion was too big for me."],
-      ["takeaway", "comida para viagem", "n", "Let's get a takeaway tonight."],
-      ["beverage", "bebida", "n", "Coffee is my favorite hot beverage."],
-      ["dessert", "sobremesa", "n", "Do you want dessert?"],
-      ["cuisine", "culinária", "n", "Italian cuisine is popular all over the world."]
-    ], "c": ["otherwise", "caso contrário", "adv", "Eat something now. Otherwise, you will be hungry later."] },
-    { "p": [
-      ["spine", "coluna", "n", "Sitting all day is bad for your spine."],
-      ["wrist", "pulso", "n", "I hurt my wrist playing volleyball."],
-      ["jaw", "mandíbula", "n", "My jaw hurts when I chew."],
-      ["thigh", "coxa", "n", "I felt pain in my thigh after the run."],
-      ["calf", "panturrilha", "n", "I have a pain in my calf."],
-      ["palm", "palma da mão", "n", "She wrote the number on her palm."],
-      ["elbow", "cotovelo", "n", "Don't put your elbows on the table."],
-      ["ankle", "tornozelo", "n", "He twisted his ankle on the stairs."],
-      ["throat", "garganta", "n", "I have a sore throat."]
-    ], "c": ["in fact", "na verdade; de fato", "exp", "He is not lazy. In fact, he works very hard."] },
-    { "p": [
-      ["headache", "dor de cabeça", "n", "I have a terrible headache."],
-      ["chills", "calafrios", "n", "I had chills and a headache last night."],
-      ["cough", "tosse; tossir", "n", "I have a bad cough since Monday."],
-      ["nausea", "náusea", "n", "The smell gave me nausea."],
-      ["swollen", "inchado", "adj", "My ankle is swollen after the game."],
-      ["stomachache", "dor de barriga", "n", "I ate too much and now I have a stomachache."],
-      ["dizzy", "tonto; com tontura", "adj", "I felt dizzy when I stood up."],
-      ["rash", "irritação na pele; alergia", "n", "He got a rash on his arm."],
-      ["sneeze", "espirrar", "v", "Cover your mouth when you sneeze."]
-    ], "c": ["instead of", "em vez de", "exp", "I drank water instead of juice."] },
-    { "p": [
-      ["bacteria", "bactérias", "n", "Washing your hands kills bacteria."],
-      ["flu", "gripe", "n", "My brother has the flu."],
-      ["allergy", "alergia", "n", "I have an allergy to peanuts."],
-      ["inflammation", "inflamação", "n", "The inflammation in my knee is going down."],
-      ["injury", "lesão; machucado", "n", "A knee injury kept him out of the team."],
-      ["contagious", "contagioso", "adj", "Be careful, this illness is contagious."],
-      ["sick", "doente; enjoado", "adj", "I'm sick today, so I can't go to school."],
-      ["heal", "cicatrizar; curar", "v", "It takes weeks for a broken bone to heal."],
-      ["symptom", "sintoma", "n", "Fever is a common symptom of the flu."]
-    ], "c": ["in order to", "a fim de; para", "exp", "I drink a lot of water in order to stay healthy."] },
-    { "p": [
-      ["prescription", "receita médica", "n", "You need a prescription to buy this medicine."],
-      ["medicine", "remédio; medicina", "n", "Take this medicine twice a day."],
-      ["painkiller", "analgésico", "n", "I took a painkiller for my headache."],
-      ["pharmacy", "farmácia", "n", "The pharmacy closes at ten."],
-      ["ointment", "pomada", "n", "Put some ointment on the cut."],
-      ["vaccine", "vacina", "n", "The flu vaccine is free in my city."],
-      ["treatment", "tratamento", "n", "The treatment lasts two weeks."],
-      ["bandage", "curativo; atadura", "n", "The nurse put a bandage on my finger."],
-      ["dose", "dose", "n", "Do not take more than one dose per day."]
-    ], "c": ["for instance", "por exemplo", "exp", "Some foods are great for energy. For instance, bananas and oats."] }
+    {
+      "p": [
+        ["admire","admirar","v","I admire people who speak their mind."],
+        ["apologize","pedir desculpas","v","He apologized for being late."],
+        ["blame","culpar","v","Don't blame me for your mistake."],
+        ["forgive","perdoar","v","She forgave her friend after a few days."],
+        ["hesitate","hesitar","v","If you need help, don't hesitate to call me."],
+        ["whisper","sussurrar","v","She whispered the answer to me."],
+        ["emotion","emoção","n","It's hard to hide your emotions."],
+        ["friendship","amizade","n","Their friendship started in kindergarten."],
+        ["stranger","desconhecido, estranho (pessoa)","n","Don't get in a car with a stranger."],
+        ["courage","coragem","n","It takes courage to say you were wrong."],
+        ["cheerful","alegre, animado","adj","She is always cheerful in the morning."],
+        ["honest","honesto, sincero","adj","To be honest, I didn't like the movie."],
+        ["deeply","profundamente","adv","I was deeply moved by the story."]
+      ],
+      "c": [
+        ["as well","também (no fim da frase)","con","I like pizza, and I like pasta as well."],
+        ["as soon as","assim que","con","Call me as soon as you arrive."]
+      ]
+    },
+    {
+      "p": [
+        ["appreciate","valorizar, agradecer","v","I really appreciate your help."],
+        ["annoy","irritar, incomodar","v","It annoys me when people talk during movies."],
+        ["comfort","consolar, confortar","v","She comforted her friend after the bad news."],
+        ["deny","negar","v","He denied breaking the window."],
+        ["wonder","se perguntar, imaginar","v","I wonder what she is doing now."],
+        ["stare","encarar, olhar fixamente","v","Why are you staring at me?"],
+        ["mood","humor (estado de espírito)","n","I'm in a good mood today."],
+        ["sibling","irmão ou irmã","n","Do you have any siblings?"],
+        ["gesture","gesto","n","Opening the door for her was a kind gesture."],
+        ["loss","perda","n","The loss of his dog made him very sad."],
+        ["gentle","gentil, delicado, suave","adj","Be gentle with the baby."],
+        ["guilty","culpado","adj","I feel guilty when I don't call my grandmother."],
+        ["truly","verdadeiramente, de verdade","adv","I'm truly sorry."]
+      ],
+      "c": [
+        ["until","até (que)","con","Wait here until I come back."],
+        ["even if","mesmo se","con","I'll go even if it rains."]
+      ]
+    },
+    {
+      "p": [
+        ["bother","incomodar, chatear; se dar ao trabalho","v","Does the music bother you?"],
+        ["regret","arrepender-se de","v","I regret not studying more."],
+        ["confess","confessar","v","She confessed that she ate the last cookie."],
+        ["insist","insistir","v","He insisted on paying for dinner."],
+        ["respect","respeitar","v","I respect your decision."],
+        ["scream","gritar (de medo ou dor)","v","She screamed when she saw the spider."],
+        ["anger","raiva","n","He couldn't control his anger."],
+        ["marriage","casamento (a união)","n","Their marriage lasted fifty years."],
+        ["peer","colega, pessoa da mesma idade ou grupo","n","Teenagers care a lot about what their peers think."],
+        ["wisdom","sabedoria","n","My grandmother is full of wisdom."],
+        ["generous","generoso","adj","He is generous with his time."],
+        ["shy","tímido","adj","I was very shy as a child."],
+        ["openly","abertamente","adv","We talked openly about our problems."]
+      ],
+      "c": [
+        ["in case","caso, para o caso de","con","Take an umbrella in case it rains."],
+        ["as if","como se","con","He talks as if he knows everything."]
+      ]
+    },
+    {
+      "p": [
+        ["offend","ofender","v","I didn't mean to offend you."],
+        ["praise","elogiar","v","The teacher praised my essay."],
+        ["beg","implorar, pedir muito","v","The kids begged their parents for a dog."],
+        ["doubt","duvidar","v","I doubt he will come."],
+        ["ignore","ignorar","v","She ignored my message."],
+        ["suffer","sofrer","v","Many people suffer from back pain."],
+        ["anxiety","ansiedade","n","Exercise can help with anxiety."],
+        ["relative","parente","n","We visit our relatives every Christmas."],
+        ["childhood","infância","n","I had a happy childhood."],
+        ["bond","vínculo, laço","n","There is a strong bond between the two sisters."],
+        ["embarrassed","envergonhado, sem graça","adj","I was embarrassed when I fell in front of everyone."],
+        ["loyal","leal, fiel","adj","Dogs are very loyal animals."],
+        ["keen","interessado, empolgado (keen on)","adj","She is keen on photography."]
+      ],
+      "c": [
+        ["at least","pelo menos","con","The food was bad, but at least it was cheap."],
+        ["anyway","de qualquer forma, enfim","con","It might rain. Anyway, let's go."]
+      ]
+    },
+    {
+      "p": [
+        ["scare","assustar","v","The loud noise scared the cat."],
+        ["threaten","ameaçar","v","He threatened to tell the teacher."],
+        ["dare","ousar, ter coragem; desafiar","v","I didn't dare to say no."],
+        ["reject","rejeitar, recusar","v","The company rejected my application."],
+        ["impress","impressionar","v","She impressed everyone with her speech."],
+        ["owe","dever (dinheiro, um favor)","v","I owe you ten dollars."],
+        ["joy","alegria","n","The baby brought joy to the family."],
+        ["enemy","inimigo","n","They used to be enemies, but now they are friends."],
+        ["complaint","reclamação","n","We made a complaint about the noise."],
+        ["confusion","confusão (falta de clareza)","n","There was some confusion about the time of the meeting."],
+        ["sensitive","sensível","adj","He is sensitive to criticism."],
+        ["miserable","muito triste, infeliz","adj","I felt miserable when I had the flu."],
+        ["fond","que gosta muito de (fond of)","adj","I'm fond of my old teacher."]
+      ],
+      "c": [
+        ["by the way","a propósito, aliás","con","By the way, did you call Ana?"],
+        ["at the same time","ao mesmo tempo","con","I was happy and, at the same time, a little scared."]
+      ]
+    },
+    {
+      "p": [
+        ["accuse","acusar","v","They accused him of lying."],
+        ["cheat","trapacear, colar (na prova); trair","v","He cheated on the exam."],
+        ["disappoint","decepcionar","v","I don't want to disappoint my parents."],
+        ["inspire","inspirar","v","Her story inspired me to start running."],
+        ["relieve","aliviar","v","This tea can relieve a sore throat."],
+        ["judge","julgar","v","Don't judge people by their clothes."],
+        ["pride","orgulho","n","She spoke about her country with pride."],
+        ["attitude","atitude, postura","n","He has a positive attitude."],
+        ["tension","tensão","n","There was tension between the two teams."],
+        ["nightmare","pesadelo","n","I had a nightmare last night."],
+        ["sincere","sincero","adj","Please accept my sincere apologies."],
+        ["cruel","cruel","adj","It was cruel to laugh at him."],
+        ["hopefully","com sorte, tomara que","adv","Hopefully, it won't rain tomorrow."]
+      ],
+      "c": [
+        ["apart from","além de; exceto","con","Apart from English, she speaks French."],
+        ["after all","afinal (de contas)","con","Don't be so hard on him. After all, he's only five."]
+      ]
+    },
+    {
+      "p": [
+        ["motivate","motivar","v","Good grades motivate me to keep studying."],
+        ["swear","jurar; xingar","v","I swear I didn't tell anyone."],
+        ["fear","temer, ter medo de","v","Many people fear the dark."],
+        ["shock","chocar","v","The news shocked everyone."],
+        ["embrace","abraçar; aceitar (uma ideia)","v","She embraced her mother at the airport."],
+        ["interrupt","interromper","v","Sorry to interrupt, but dinner is ready."],
+        ["shame","vergonha; pena (what a shame)","n","What a shame you can't come!"],
+        ["sympathy","compaixão, solidariedade (não é \"simpatia\")","n","I have a lot of sympathy for her situation."],
+        ["patience","paciência","n","Teaching kids requires patience."],
+        ["disagreement","desacordo, discordância","n","We had a small disagreement about money."],
+        ["furious","furioso","adj","My dad was furious when I broke his phone."],
+        ["tough","duro, difícil; resistente","adj","It was a tough decision."],
+        ["glad","contente, feliz","adj","I'm glad you came."]
+      ],
+      "c": [
+        ["that's why","é por isso que","con","I was tired. That's why I went to bed early."],
+        ["in the end","no fim, no final","con","We argued a lot, but in the end we agreed."]
+      ]
+    }
   ]
 }

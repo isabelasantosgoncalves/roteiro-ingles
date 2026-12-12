@@ -1,0 +1,123 @@
+{
+  "aviso": "Ligue as ideias: duas frases separadas; escreva uma frase só ligando as duas, sem olhar lista de conectivos. Depois veja as respostas possíveis e a diferença de sentido entre elas.",
+  "semanas": {
+    "2": [
+      { "a": "I studied a lot.", "b": "I failed the test.",
+        "r": [
+          ["Even though I studied a lot, I failed the test.", "Even though: contraste forte; o resultado foi o contrário do esperado."],
+          ["I studied a lot. Nevertheless, I failed the test.", "Nevertheless: mesmo contraste, mas mais formal e em duas frases."],
+          ["I studied a lot, but I failed the test.", "But: o contraste mais simples e neutro, bom para a fala."]
+        ] },
+      { "a": "The bus was late.", "b": "I missed the first class.",
+        "r": [
+          ["The bus was late, so I missed the first class.", "So: consequência, simples e informal."],
+          ["The bus was late. As a result, I missed the first class.", "As a result: consequência, um pouco mais formal; começa uma nova frase."],
+          ["I missed the first class because the bus was late.", "Because: inverte a ordem e destaca a causa."]
+        ] },
+      { "a": "You can use my laptop.", "b": "You have to be careful with it.",
+        "r": [
+          ["You can use my laptop as long as you are careful with it.", "As long as: condição; o empréstimo só vale se a condição for cumprida."],
+          ["You can use my laptop, but you have to be careful with it.", "But: só acrescenta um aviso; não é uma condição."]
+        ] }
+    ],
+    "3": [
+      { "a": "I was scared.", "b": "I went on the roller coaster.",
+        "r": [
+          ["Even though I was scared, I went on the roller coaster.", "Even though: o medo era real, e mesmo assim você foi."],
+          ["Even if I was scared, I would go on the roller coaster.", "Even if: hipótese; não diz que você estava com medo de verdade."],
+          ["I was scared. Anyway, I went on the roller coaster.", "Anyway: informal; deixa o medo de lado e segue a história."]
+        ] },
+      { "a": "She called me.", "b": "She arrived at the airport.",
+        "r": [
+          ["She called me as soon as she arrived at the airport.", "As soon as: imediatamente depois."],
+          ["She called me when she arrived at the airport.", "When: no momento em que chegou, sem a ideia de pressa."],
+          ["She didn't call me until she arrived at the airport.", "Until: ela só ligou depois de chegar; antes, nada."]
+        ] },
+      { "a": "Take a jacket.", "b": "It might get cold later.",
+        "r": [
+          ["Take a jacket in case it gets cold later.", "In case: precaução; leve agora, para o caso de esfriar."],
+          ["Take a jacket if it gets cold later.", "If: condição; só pegue o casaco se esfriar (o sentido muda!)."]
+        ] }
+    ],
+    "4": [
+      { "a": "He studied every night.", "b": "He wanted to get a scholarship.",
+        "r": [
+          ["He studied every night in order to get a scholarship.", "In order to: objetivo, com o mesmo sujeito nas duas partes."],
+          ["He studied every night because he wanted to get a scholarship.", "Because: apresenta como motivo, não como objetivo."],
+          ["He studied every night so that he could get a scholarship.", "So that: objetivo, seguido de sujeito + could/can."]
+        ] },
+      { "a": "The trip was canceled.", "b": "There was a storm.",
+        "r": [
+          ["The trip was canceled because of the storm.", "Because of: seguido de substantivo (the storm), não de frase."],
+          ["The trip was canceled due to the storm.", "Due to: mesmo sentido, mais formal (avisos, notícias)."],
+          ["The trip was canceled because there was a storm.", "Because: seguido de frase completa (sujeito + verbo)."]
+        ] },
+      { "a": "The course is cheap.", "b": "The course is online.",
+        "r": [
+          ["The course is not only cheap but also online.", "Not only... but also: soma duas vantagens com ênfase."],
+          ["The course is cheap. What's more, it is online.", "What's more: acrescenta uma informação ainda mais forte."],
+          ["The course is cheap and online.", "And: só soma, sem ênfase."]
+        ] }
+    ],
+    "5": [
+      { "a": "You finish your homework.", "b": "You can watch TV.",
+        "r": [
+          ["Once you finish your homework, you can watch TV.", "Once: depois que terminar (ordem no tempo)."],
+          ["You can watch TV provided that you finish your homework.", "Provided that: condição formal, como uma regra."],
+          ["You can watch TV after you finish your homework.", "After: só ordem no tempo, sem tom de regra."]
+        ] },
+      { "a": "My sister loves spicy food.", "b": "I can't eat anything spicy.",
+        "r": [
+          ["My sister loves spicy food, whereas I can't eat anything spicy.", "Whereas: compara duas pessoas, lado a lado."],
+          ["Unlike my sister, I can't eat anything spicy.", "Unlike: seguido de substantivo; o foco fica em você."],
+          ["My sister loves spicy food. In contrast, I can't eat anything spicy.", "In contrast: mais formal, em duas frases."]
+        ] },
+      { "a": "The medicine is strong.", "b": "It didn't help my headache.",
+        "r": [
+          ["The medicine is strong, yet it didn't help my headache.", "Yet: contraste curto e um pouco surpreso."],
+          ["The medicine is strong. Even so, it didn't help my headache.", "Even so: contraste em duas frases, tom de conversa."],
+          ["Although the medicine is strong, it didn't help my headache.", "Although: contraste com a ideia de concessão logo no começo."]
+        ] }
+    ],
+    "6": [
+      { "a": "Many people use social media.", "b": "Few people read the privacy rules.",
+        "r": [
+          ["Many people use social media; however, few read the privacy rules.", "However: contraste formal entre duas ideias completas."],
+          ["Many people use social media, but few read the privacy rules.", "But: mesmo contraste, mais simples."],
+          ["Although many people use social media, few read the privacy rules.", "Although: coloca a primeira ideia como concessão."]
+        ] },
+      { "a": "The forest was cut down.", "b": "Many animals lost their homes.",
+        "r": [
+          ["The forest was cut down. As a consequence, many animals lost their homes.", "As a consequence: consequência formal, como em textos de ciência."],
+          ["Many animals lost their homes because the forest was cut down.", "Because: começa pelo efeito e explica a causa."],
+          ["The forest was cut down, so many animals lost their homes.", "So: consequência simples, de conversa."]
+        ] },
+      { "a": "The phone is expensive.", "b": "It has the best camera on the market.",
+        "r": [
+          ["In spite of the price, the phone has the best camera on the market.", "In spite of: seguido de substantivo (the price)."],
+          ["The phone is expensive. On the other hand, it has the best camera on the market.", "On the other hand: pesa os dois lados, sem dizer qual vence."],
+          ["The phone is expensive, but it has the best camera on the market.", "But: o contraste mais neutro."]
+        ] }
+    ],
+    "7": [
+      { "a": "Studying abroad is expensive.", "b": "It changes the way you see the world.",
+        "r": [
+          ["Admittedly, studying abroad is expensive; nonetheless, it changes the way you see the world.", "Admittedly + nonetheless: reconhece o ponto contrário e depois defende a sua opinião (bom para redações)."],
+          ["Although studying abroad is expensive, it changes the way you see the world.", "Although: mesma ideia em uma frase, mais simples."],
+          ["Studying abroad is expensive. Even so, it changes the way you see the world.", "Even so: tom de conversa."]
+        ] },
+      { "a": "She practiced every day.", "b": "She improved her pronunciation.",
+        "r": [
+          ["She practiced every day, thereby improving her pronunciation.", "Thereby: formal; a segunda parte é o resultado direto da primeira (com -ing)."],
+          ["She practiced every day. As a result, she improved her pronunciation.", "As a result: mesma relação, mais comum."],
+          ["By practicing every day, she improved her pronunciation.", "By + -ing: destaca o meio usado para chegar ao resultado."]
+        ] },
+      { "a": "Some people prefer the beach.", "b": "Others prefer the mountains.",
+        "r": [
+          ["Some people prefer the beach, whereas others prefer the mountains.", "Whereas: compara os dois grupos lado a lado."],
+          ["Some people prefer the beach. Conversely, others prefer the mountains.", "Conversely: formal; indica o oposto exato."],
+          ["Some people prefer the beach, while others prefer the mountains.", "While: igual a whereas, mais comum na fala."]
+        ] }
+    ]
+  }
+}

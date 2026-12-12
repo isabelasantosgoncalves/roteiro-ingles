@@ -1,83 +1,154 @@
 {
   "s": 7,
-  "tema": "Esporte, música e lazer",
+  "tema": "Ciência, tecnologia e sociedade",
+  "novo": true,
   "dias": [
-    { "p": [
-      ["opponent", "adversário", "n", "Our opponent was very strong."],
-      ["goalkeeper", "goleiro", "n", "The goalkeeper saved the penalty."],
-      ["referee", "árbitro", "n", "The referee blew the whistle."],
-      ["rival", "rival", "n", "Our biggest rival plays in the same city."],
-      ["tournament", "torneio", "n", "We are playing in a tournament this weekend."],
-      ["captain", "capitão", "n", "The captain gave a speech before the game."],
-      ["supporter", "torcedor; apoiador", "n", "He is a loyal supporter of that team."],
-      ["stadium", "estádio", "n", "The stadium was full of people."],
-      ["trophy", "troféu", "n", "Our team won the trophy."]
-    ], "c": ["it is worth noting that", "vale notar que", "exp", "It is worth noting that this team has won five titles."] },
-    { "p": [
-      ["rally", "disputa de pontos; rally", "n", "The rally lasted over thirty seconds."],
-      ["dodge", "esquivar-se", "v", "He tried to dodge the ball."],
-      ["dribble", "driblar", "v", "He can dribble past three players."],
-      ["intercept", "interceptar", "v", "She jumped to intercept the pass."],
-      ["foul", "falta (infração)", "n", "The referee called a foul."],
-      ["sprint", "correr em velocidade", "v", "The runners sprint in the last hundred meters."],
-      ["kick", "chutar", "v", "Kick the ball to your teammate."],
-      ["tie", "empatar", "v", "We tied the game in the last minute."],
-      ["throw", "arremessar; jogar", "v", "Throw the ball to your partner."]
-    ], "c": ["plays a key role in", "tem um papel fundamental em", "exp", "Teamwork plays a key role in every sport."] },
-    { "p": [
-      ["stamina", "resistência física", "n", "Running every day builds stamina."],
-      ["agility", "agilidade", "n", "Cats have great agility."],
-      ["stretch", "alongar", "v", "Stretch before you run."],
-      ["calorie", "caloria", "n", "One apple has about eighty calories."],
-      ["endurance", "resistência", "n", "Running improves your endurance."],
-      ["coordination", "coordenação", "n", "Dancing improves my coordination."],
-      ["sprain", "torção", "n", "I got a sprain in my ankle during practice."],
-      ["hydrate", "hidratar-se", "v", "Remember to hydrate during the game."],
-      ["sweat", "suar", "v", "We sweat a lot during the game."]
-    ], "c": ["due to", "devido a", "exp", "The game was canceled due to the rain."] },
-    { "p": [
-      ["ballad", "balada", "n", "She sang a slow and romantic ballad."],
-      ["tempo", "andamento; ritmo", "n", "The song has a fast tempo."],
-      ["remix", "remix", "n", "This remix sounds better than the original song."],
-      ["orchestra", "orquestra", "n", "The orchestra played a famous symphony."],
-      ["composer", "compositor", "n", "Mozart was a famous composer."],
-      ["improvise", "improvisar", "v", "Jazz musicians often improvise on stage."],
-      ["verse", "verso; estrofe", "n", "The first verse tells a sad story."],
-      ["harmony", "harmonia", "n", "The singers created a perfect harmony."],
-      ["ensemble", "conjunto musical", "n", "A string ensemble played at the wedding."]
-    ], "c": ["in terms of", "em termos de", "exp", "In terms of price, this concert is a bargain."] },
-    { "p": [
-      ["applause", "aplausos", "n", "The audience gave her loud applause."],
-      ["vocalist", "vocalista", "n", "The vocalist has an amazing voice."],
-      ["venue", "local do evento", "n", "The venue holds five thousand people."],
-      ["stage", "palco", "n", "He was nervous before going on stage."],
-      ["rehearse", "ensaiar", "v", "We rehearse every Tuesday."],
-      ["spotlight", "holofote", "n", "The singer stood in the spotlight."],
-      ["tune", "melodia; afinação", "n", "I can't get this tune out of my head."],
-      ["encore", "bis", "n", "The crowd shouted for an encore."],
-      ["lineup", "programação de artistas", "n", "The festival lineup includes six bands."]
-    ], "c": ["nevertheless", "mesmo assim; no entanto", "adv", "The tickets were expensive. Nevertheless, we bought them."] },
-    { "p": [
-      ["knitting", "tricô", "n", "My grandmother loves knitting in the evening."],
-      ["calligraphy", "caligrafia", "n", "She practices calligraphy with a special pen."],
-      ["fishing", "pesca", "n", "My dad goes fishing every Sunday."],
-      ["woodworking", "marcenaria", "n", "Woodworking is his favorite hobby."],
-      ["hike", "fazer trilha", "v", "We hiked to the top of the mountain."],
-      ["sketch", "desenhar; esboçar", "v", "She likes to sketch people in the park."],
-      ["pottery", "cerâmica", "n", "I took a pottery class last summer."],
-      ["collect", "colecionar", "v", "He collects old coins."],
-      ["gardening", "jardinagem", "n", "Gardening helps my grandfather relax."]
-    ], "c": ["consequently", "consequentemente", "adv", "He trained hard. Consequently, he won the race."] },
-    { "p": [
-      ["hilarious", "hilário", "adj", "The movie was hilarious."],
-      ["prefer", "preferir", "v", "I prefer movies to series."],
-      ["fascinating", "fascinante", "adj", "The documentary was fascinating."],
-      ["boring", "chato; entediante", "adj", "The first half was boring."],
-      ["entertaining", "divertido; entretenimento", "adj", "The show was very entertaining."],
-      ["thrilling", "emocionante", "adj", "The final set was thrilling."],
-      ["tedious", "tedioso; chato", "adj", "Filling out forms is tedious."],
-      ["overrated", "superestimado", "adj", "Some people think this singer is overrated."],
-      ["addictive", "viciante", "adj", "This game is addictive."]
-    ], "c": ["to sum up", "resumindo", "exp", "To sum up, sports and music make my life better."] }
+    {
+      "p": [
+        ["observe","observar","v","Scientists observed the birds for three months."],
+        ["generate","gerar","v","Solar panels generate electricity."],
+        ["launch","lançar","v","The company launched a new phone."],
+        ["monitor","monitorar, acompanhar","v","The app monitors your sleep."],
+        ["separate","separar","v","Separate the plastic from the paper."],
+        ["vote","votar","v","In Brazil, people vote at sixteen."],
+        ["phenomenon","fenômeno","n","The northern lights are a natural phenomenon."],
+        ["cell","célula; celular (cell phone)","n","The human body has trillions of cells."],
+        ["satellite","satélite","n","The satellite sends images of the Earth."],
+        ["citizen","cidadão","n","Every citizen has the right to vote."],
+        ["scientific","científico","adj","There is no scientific proof for that."],
+        ["global","global, mundial","adj","Climate change is a global problem."],
+        ["rapidly","rapidamente","adv","Technology is changing rapidly."]
+      ],
+      "c": [
+        ["in that case","nesse caso","con","\"It's raining.\" \"In that case, let's stay home.\""],
+        ["if so","se for assim, em caso positivo","con","Is the shop open? If so, I'll buy some milk."]
+      ]
+    },
+    {
+      "p": [
+        ["detect","detectar","v","The test can detect the virus early."],
+        ["transform","transformar","v","The internet transformed the way we study."],
+        ["delete","apagar, deletar","v","I deleted the photos by mistake."],
+        ["track","rastrear, acompanhar","v","You can track your package online."],
+        ["reveal","revelar","v","The study revealed some surprising results."],
+        ["govern","governar","v","The country is governed by a president."],
+        ["gene","gene","n","Eye color is passed on through genes."],
+        ["oxygen","oxigênio","n","Plants produce oxygen."],
+        ["innovation","inovação","n","The company is known for innovation."],
+        ["poverty","pobreza","n","Millions of people live in poverty."],
+        ["artificial","artificial","adj","Artificial intelligence is everywhere now."],
+        ["urban","urbano","adj","Urban areas are growing fast."],
+        ["increasingly","cada vez mais","adv","Online classes are increasingly popular."]
+      ],
+      "c": [
+        ["alternatively","como alternativa, ou então","con","You can take the bus. Alternatively, you can walk."],
+        ["in spite of","apesar de","con","We went out in spite of the rain."]
+      ]
+    },
+    {
+      "p": [
+        ["prove","provar, comprovar","v","Can you prove that?"],
+        ["adapt","adaptar(-se)","v","Animals adapt to their environment."],
+        ["access","acessar","v","You can access the class videos from home."],
+        ["process","processar","v","The computer processes data very fast."],
+        ["expose","expor","v","Don't expose your skin to the sun for too long."],
+        ["protest","protestar","v","Students protested against the new rule."],
+        ["bacteria","bactérias","n","Wash your hands to remove bacteria."],
+        ["carbon","carbono","n","Cars produce carbon dioxide."],
+        ["technique","técnica","n","This is a good technique for memorizing words."],
+        ["democracy","democracia","n","In a democracy, people choose their leaders."],
+        ["virtual","virtual","adj","We took a virtual tour of the museum."],
+        ["rural","rural","adj","Life in rural areas is quieter."],
+        ["largely","em grande parte","adv","The project was largely successful."]
+      ],
+      "c": [
+        ["regardless of","independentemente de","con","Everyone can join, regardless of age."],
+        ["as opposed to","em vez de, em oposição a","con","I prefer real books as opposed to e-books."]
+      ]
+    },
+    {
+      "p": [
+        ["evolve","evoluir","v","Humans evolved over millions of years."],
+        ["transmit","transmitir","v","Mosquitoes can transmit diseases."],
+        ["scan","escanear; dar uma olhada rápida","v","Scan the text to find the dates."],
+        ["convert","converter","v","Convert the file to PDF."],
+        ["vary","variar","v","Prices vary from store to store."],
+        ["elect","eleger","v","They elected a new mayor."],
+        ["radiation","radiação","n","The sun produces radiation."],
+        ["drought","seca","n","The drought killed the crops."],
+        ["database","banco de dados","n","The library has a large database of articles."],
+        ["policy","política (regra, diretriz)","n","The school has a strict phone policy."],
+        ["automatic","automático","adj","The doors are automatic."],
+        ["legal","legal (dentro da lei); jurídico","adj","Is it legal to drive at sixteen here?"],
+        ["potentially","potencialmente","adv","This is potentially dangerous."]
+      ],
+      "c": [
+        ["in terms of","em termos de","con","In terms of price, this phone is the best."],
+        ["with regard to","com relação a","con","With regard to your question, I'll answer tomorrow."]
+      ]
+    },
+    {
+      "p": [
+        ["emerge","surgir, emergir","v","New problems emerged during the project."],
+        ["combine","combinar, juntar","v","Combine the two lists into one."],
+        ["decline","diminuir, cair; recusar","v","The number of bees is declining."],
+        ["absorb","absorver","v","Plants absorb water through their roots."],
+        ["regulate","regular","v","The government regulates the price of medicine."],
+        ["preserve","preservar","v","We need to preserve the forest."],
+        ["emission","emissão","n","Cars are a big source of emissions."],
+        ["earthquake","terremoto","n","The earthquake destroyed many buildings."],
+        ["justice","justiça","n","The family wants justice."],
+        ["trend","tendência","n","Short videos are a big trend now."],
+        ["precise","preciso, exato","adj","I need the precise time of arrival."],
+        ["political","político","adj","They had a long political discussion."],
+        ["harmful","prejudicial, nocivo","adj","Smoking is harmful to your health."]
+      ],
+      "c": [
+        ["as far as","pelo que; no que diz respeito a","con","As far as I know, the test is on Monday."],
+        ["as a consequence","como consequência","con","The forest was cut down. As a consequence, many animals lost their homes."]
+      ]
+    },
+    {
+      "p": [
+        ["multiply","multiplicar(-se)","v","Bacteria multiply quickly in warm places."],
+        ["collapse","desabar, entrar em colapso","v","The old bridge collapsed."],
+        ["extend","estender, prolongar","v","They extended the deadline by a week."],
+        ["ban","proibir","v","The school banned phones in class."],
+        ["restore","restaurar","v","They restored the old church."],
+        ["determine","determinar, definir","v","Your effort determines your results."],
+        ["wildlife","vida selvagem","n","The park protects local wildlife."],
+        ["unemployment","desemprego","n","Unemployment is high among young people."],
+        ["freedom","liberdade","n","Freedom of speech is important."],
+        ["percentage","porcentagem","n","What percentage of students passed?"],
+        ["sustainable","sustentável","adj","We need more sustainable transport."],
+        ["equal","igual","adj","Men and women should get equal pay."],
+        ["visible","visível","adj","The stars are visible tonight."]
+      ],
+      "c": [
+        ["accordingly","de acordo, de forma adequada","con","The rules changed, and we acted accordingly."],
+        ["on the whole","de modo geral","con","On the whole, I enjoyed the course."]
+      ]
+    },
+    {
+      "p": [
+        ["influence","influenciar","v","Friends influence the way we dress."],
+        ["distribute","distribuir","v","Volunteers distributed food to families."],
+        ["enable","permitir, possibilitar","v","The internet enables us to work from home."],
+        ["occur","ocorrer","v","The accident occurred at night."],
+        ["indicate","indicar","v","The results indicate a big change."],
+        ["exploit","explorar (abusar de)","v","Some companies exploit their workers."],
+        ["habitat","habitat","n","Pollution destroys natural habitats."],
+        ["violence","violência","n","There is too much violence on TV."],
+        ["majority","maioria","n","The majority of students agreed."],
+        ["welfare","bem-estar; assistência social","n","Animal welfare is important to me."],
+        ["environmental","ambiental","adj","Plastic is a serious environmental problem."],
+        ["widespread","generalizado, muito difundido","adj","The use of smartphones is widespread."],
+        ["advanced","avançado","adj","This is an advanced course."]
+      ],
+      "c": [
+        ["overall","no geral","con","Overall, it was a good year."],
+        ["in short","em resumo","con","In short, we need more time."]
+      ]
+    }
   ]
 }

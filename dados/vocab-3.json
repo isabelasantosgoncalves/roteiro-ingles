@@ -1,83 +1,154 @@
 {
   "s": 3,
-  "tema": "Pessoas, aparência, personalidade e sentimentos",
+  "tema": "Verbos e palavras de alta frequência",
+  "novo": true,
   "dias": [
-    { "p": [
-      ["wrinkle", "ruga", "n", "A wrinkle appeared on his forehead when he frowned."],
-      ["mustache", "bigode", "n", "My uncle grew a mustache last year."],
-      ["muscular", "musculoso", "adj", "The athlete has a muscular body."],
-      ["curly", "cacheado", "adj", "I have long curly hair."],
-      ["bald", "careca", "adj", "My uncle went bald at thirty."],
-      ["beard", "barba", "n", "He grew a beard last winter."],
-      ["freckles", "sardas", "n", "She has freckles on her nose."],
-      ["handsome", "bonito (homem)", "adj", "The actor is tall and handsome."],
-      ["pretty", "bonita", "adj", "That is a pretty dress."]
-    ], "c": ["however", "no entanto", "adv", "I like the city. However, it is too expensive."] },
-    { "p": [
-      ["wear", "usar; vestir", "v", "She wears a uniform to work."],
-      ["fit", "servir; caber", "v", "These jeans don't fit me anymore."],
-      ["tight", "apertado", "adj", "The shoes are too tight."],
-      ["baggy", "largo; folgado", "adj", "He wears baggy jeans and a big T-shirt."],
-      ["stylish", "elegante; estiloso", "adj", "Your jacket is really stylish."],
-      ["sleeve", "manga", "n", "The sleeve of this shirt is too long."],
-      ["formal", "formal", "adj", "You need formal clothes for the interview."],
-      ["fabric", "tecido", "n", "This fabric is soft and easy to wash."],
-      ["outfit", "roupa; conjunto de roupas", "n", "She chose a nice outfit for the party."]
-    ], "c": ["although", "embora", "conj", "Although it was cold, we went to the beach."] },
-    { "p": [
-      ["kind", "gentil", "adj", "She is kind to everyone."],
-      ["friendly", "simpático; amigável", "adj", "The neighbors are very friendly."],
-      ["thoughtful", "atencioso", "adj", "It was thoughtful of you to bring flowers."],
-      ["polite", "educado", "adj", "Please be polite to the guests."],
-      ["honest", "honesto", "adj", "I want an honest answer."],
-      ["humble", "humilde", "adj", "He is a famous singer, but he is very humble."],
-      ["generous", "generoso", "adj", "My aunt is generous with her time."],
-      ["patient", "paciente", "adj", "A good teacher is patient."],
-      ["reliable", "confiável", "adj", "He is a reliable friend, and I can count on him."]
-    ], "c": ["while", "enquanto; ao passo que", "conj", "I study while my sister watches TV."] },
-    { "p": [
-      ["shy", "tímido", "adj", "I was shy when I was a child."],
-      ["lazy", "preguiçoso", "adj", "I feel lazy on rainy days."],
-      ["rude", "mal-educado", "adj", "It is rude to interrupt people."],
-      ["bossy", "mandão", "adj", "My little sister is bossy and always gives orders."],
-      ["stubborn", "teimoso", "adj", "My dad is stubborn and never changes his mind."],
-      ["jealous", "ciumento", "adj", "He felt jealous of his friend's success."],
-      ["arrogant", "arrogante", "adj", "He sounds arrogant, but he is just nervous."],
-      ["moody", "de humor instável", "adj", "She gets moody when she is hungry."],
-      ["talkative", "falante", "adj", "My cousin is very talkative."]
-    ], "c": ["therefore", "portanto", "adv", "He was tired. Therefore, he went to bed early."] },
-    { "p": [
-      ["delighted", "encantado; muito feliz", "adj", "I am delighted to meet you."],
-      ["excited", "animado", "adj", "She is excited about the trip."],
-      ["optimistic", "otimista", "adj", "She is optimistic about the future."],
-      ["relieved", "aliviado", "adj", "I was relieved when the exam ended."],
-      ["grateful", "grato", "adj", "I am grateful for your help."],
-      ["hopeful", "esperançoso", "adj", "We are hopeful that the weather will be good."],
-      ["confident", "confiante", "adj", "I feel confident before a match."],
-      ["cheerful", "alegre", "adj", "He is always cheerful in the morning."],
-      ["thrilled", "empolgado", "adj", "They were thrilled to win the game."]
-    ], "c": ["such as", "como (para dar exemplos)", "exp", "I like sports such as volleyball and swimming."] },
-    { "p": [
-      ["furious", "furioso", "adj", "He was furious when he saw the broken window."],
-      ["anxious", "ansioso", "adj", "I always feel anxious before an exam."],
-      ["nervous", "nervoso", "adj", "I get nervous before speaking in public."],
-      ["worried", "preocupado", "adj", "My mom is worried about my exam."],
-      ["upset", "chateado; chateada", "adj", "She was upset because she lost her phone."],
-      ["embarrassed", "constrangido", "adj", "I was embarrassed when I forgot his name."],
-      ["disappointed", "decepcionado", "adj", "We were disappointed with the result."],
-      ["stressed", "estressado", "adj", "I feel stressed during exam week."],
-      ["frustrated", "frustrado", "adj", "She felt frustrated because the app kept crashing."]
-    ], "c": ["instead", "em vez disso", "adv", "I didn't go out. Instead, I stayed home and read."] },
-    { "p": [
-      ["apologize", "pedir desculpas", "v", "I want to apologize for being late."],
-      ["forgive", "perdoar", "v", "Please forgive me for forgetting your birthday."],
-      ["argue", "discutir", "v", "My brother and I argue about the remote control."],
-      ["miss", "sentir falta de", "v", "I miss my family when I travel."],
-      ["support", "apoiar", "v", "My parents support my dreams."],
-      ["hug", "abraçar; abraço", "v", "She hugged her friend at the airport."],
-      ["introduce", "apresentar (alguém)", "v", "Let me introduce you to my cousin."],
-      ["relationship", "relacionamento", "n", "They have a good relationship."],
-      ["acquaintance", "conhecido (pessoa)", "n", "He is not a friend, just an acquaintance."]
-    ], "c": ["unless", "a menos que", "conj", "I will go to the party unless I have to study."] }
+    {
+      "p": [
+        ["avoid","evitar","v","I try to avoid sugar after dinner."],
+        ["achieve","alcançar, conseguir (um objetivo)","v","She achieved her dream of studying abroad."],
+        ["struggle","ter dificuldade, lutar","v","I struggle to wake up early in winter."],
+        ["refuse","recusar(-se)","v","He refused to answer my question."],
+        ["rely","contar com, depender de (rely on)","v","You can rely on me."],
+        ["encourage","incentivar, encorajar","v","My parents encourage me to read more."],
+        ["aware","ciente, consciente (aware of)","adj","Are you aware of the risks?"],
+        ["eager","ansioso (no bom sentido), com vontade","adj","The kids were eager to open their presents."],
+        ["actually","na verdade (não é \"atualmente\")","adv","I thought it was hard, but it was actually easy."],
+        ["current","atual","adj","What is your current address?"],
+        ["effort","esforço","n","Learning a language takes a lot of effort."],
+        ["ability","capacidade, habilidade","n","She has the ability to stay calm under pressure."],
+        ["mistake","erro, engano","n","Everyone makes mistakes when they start."]
+      ],
+      "c": [
+        ["in fact","na verdade, de fato","con","He said it was cheap. In fact, it was very expensive."],
+        ["for instance","por exemplo","con","Some fruits, for instance oranges, have a lot of vitamin C."]
+      ]
+    },
+    {
+      "p": [
+        ["manage","conseguir (fazer algo difícil); administrar","v","I managed to finish the project on time."],
+        ["afford","ter dinheiro para, poder pagar","v","I can't afford a new phone right now."],
+        ["pretend","fingir (não é \"pretender\")","v","He pretended to be asleep."],
+        ["realize","perceber, se dar conta","v","I didn't realize it was so late."],
+        ["provide","fornecer, oferecer","v","The school provides free lunch."],
+        ["involve","envolver, incluir","v","The job involves a lot of travel."],
+        ["worth","que vale a pena; que vale (worth + valor)","adj","The museum is worth a visit."],
+        ["upset","chateado","adj","She was upset because nobody called her."],
+        ["proud","orgulhoso","adj","My mom is proud of me."],
+        ["nearly","quase","adv","I nearly missed the bus."],
+        ["outcome","resultado","n","Nobody knew the outcome of the game until the end."],
+        ["belief","crença","n","It is a common belief that carrots help your eyes."],
+        ["source","fonte, origem","n","Fruit is a good source of energy."]
+      ],
+      "c": [
+        ["even though","mesmo que, embora","con","Even though it was raining, we went for a walk."],
+        ["as long as","desde que, contanto que","con","You can borrow my book as long as you give it back."]
+      ]
+    },
+    {
+      "p": [
+        ["recognize","reconhecer","v","I didn't recognize you with short hair."],
+        ["require","exigir, precisar de","v","This job requires good English."],
+        ["develop","desenvolver","v","Reading helps you develop your vocabulary."],
+        ["reduce","reduzir","v","We need to reduce the noise in the classroom."],
+        ["seek","buscar, procurar","v","Many people seek advice online."],
+        ["earn","ganhar (dinheiro, por trabalho); merecer","v","She earns money by teaching guitar."],
+        ["willing","disposto (a fazer algo)","adj","Are you willing to help me?"],
+        ["fair","justo","adj","It isn't fair that I always wash the dishes."],
+        ["curious","curioso","adj","Children are curious about everything."],
+        ["hardly","mal, quase não","adv","I could hardly hear the teacher."],
+        ["behavior","comportamento","n","His behavior in class has improved."],
+        ["knowledge","conhecimento","n","She has a lot of knowledge about history."],
+        ["risk","risco","n","There is a risk of rain this afternoon."]
+      ],
+      "c": [
+        ["so that","para que","con","Speak slowly so that everyone can understand."],
+        ["on the other hand","por outro lado","con","The city is exciting. On the other hand, it is very expensive."]
+      ]
+    },
+    {
+      "p": [
+        ["consider","considerar, pensar em","v","I'm considering a trip to Chile."],
+        ["maintain","manter","v","It is hard to maintain a good routine on vacation."],
+        ["claim","afirmar, alegar","v","He claims he saw a ghost."],
+        ["ensure","garantir, assegurar","v","Please ensure the door is locked."],
+        ["lend","emprestar (para alguém)","v","Can you lend me your pen?"],
+        ["persuade","persuadir, convencer (a fazer algo)","v","She persuaded me to join the team."],
+        ["reliable","confiável","adj","My old car is still very reliable."],
+        ["harsh","duro, severo, áspero","adj","The coach was harsh with the players."],
+        ["anxious","ansioso, nervoso (preocupado)","adj","I always feel anxious before exams."],
+        ["rather","bastante; um tanto","adv","The test was rather difficult."],
+        ["advantage","vantagem","n","Living near school is a big advantage."],
+        ["amount","quantidade (incontável)","n","He drinks a large amount of coffee."],
+        ["trust","confiança","n","Trust is important in a friendship."]
+      ],
+      "c": [
+        ["in addition","além disso","con","The hotel is cheap. In addition, it is close to the beach."],
+        ["as a result","como resultado","con","I didn't study. As a result, I failed the test."]
+      ]
+    },
+    {
+      "p": [
+        ["prevent","impedir, evitar (que algo aconteça)","v","Wearing a helmet can prevent injuries."],
+        ["assume","supor, presumir","v","I assumed you knew the answer."],
+        ["argue","discutir, brigar; argumentar","v","My brothers argue about everything."],
+        ["depend","depender (depend on)","v","It depends on the weather."],
+        ["complain","reclamar","v","He always complains about the food."],
+        ["hire","contratar","v","The store hired three new workers."],
+        ["accurate","preciso, exato","adj","The weather forecast was accurate."],
+        ["grateful","grato","adj","I'm grateful for your help."],
+        ["jealous","com ciúmes, com inveja","adj","She was jealous of her sister's new bike."],
+        ["quite","bastante, bem","adv","The movie was quite good."],
+        ["attempt","tentativa","n","He passed the test on his first attempt."],
+        ["request","pedido, solicitação","n","The teacher accepted my request."],
+        ["lack","falta","n","I'm tired because of a lack of sleep."]
+      ],
+      "c": [
+        ["rather than","em vez de","con","I'd like tea rather than coffee."],
+        ["furthermore","além disso (mais formal)","con","The plan is cheap. Furthermore, it is easy to follow."]
+      ]
+    },
+    {
+      "p": [
+        ["obtain","obter","v","You need to obtain a visa before you travel."],
+        ["belong","pertencer (belong to)","v","This bag belongs to my sister."],
+        ["convince","convencer (de algo)","v","He convinced me that he was right."],
+        ["behave","comportar-se","v","The children behaved well at the party."],
+        ["warn","avisar, alertar","v","They warned us about the storm."],
+        ["ashamed","envergonhado (por culpa)","adj","He was ashamed of his lie."],
+        ["obvious","óbvio","adj","The answer was obvious."],
+        ["rude","grosseiro, mal-educado","adj","It's rude to look at your phone during dinner."],
+        ["lazy","preguiçoso","adj","I feel lazy on Sunday mornings."],
+        ["eventually","finalmente, no fim (não é \"eventualmente\")","adv","After many tries, she eventually passed."],
+        ["approach","abordagem, forma de lidar","n","We need a new approach to this problem."],
+        ["deal","acordo, negócio","n","We made a deal: I cook and you clean."],
+        ["task","tarefa","n","My first task today is to answer emails."]
+      ],
+      "c": [
+        ["nevertheless","mesmo assim, no entanto","con","The test was hard. Nevertheless, I passed."],
+        ["consequently","consequentemente","con","He missed the bus and consequently arrived late."]
+      ]
+    },
+    {
+      "p": [
+        ["quit","largar, desistir, sair (de um emprego)","v","She quit her job last month."],
+        ["waste","desperdiçar, perder (tempo, dinheiro)","v","Don't waste water."],
+        ["delay","atrasar, adiar","v","The flight was delayed for two hours."],
+        ["gain","ganhar (aumentar, adquirir)","v","He gained experience working at a café."],
+        ["cope","lidar, dar conta (cope with)","v","How do you cope with stress?"],
+        ["stubborn","teimoso","adj","My grandfather is very stubborn."],
+        ["confident","confiante","adj","I feel more confident when I practice."],
+        ["essential","essencial","adj","Water is essential for life."],
+        ["entire","inteiro, todo","adj","I spent the entire day studying."],
+        ["previous","anterior","adj","My previous phone was slower."],
+        ["value","valor","n","Family has a lot of value for me."],
+        ["feature","característica, recurso","n","This app has a useful new feature."],
+        ["matter","assunto, questão","n","It's a personal matter."]
+      ],
+      "c": [
+        ["thus","assim, portanto","con","He trained every day and thus became faster."],
+        ["hence","por isso, daí (formal)","con","The road was closed; hence the delay."]
+      ]
+    }
   ]
 }

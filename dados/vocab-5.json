@@ -1,83 +1,154 @@
 {
   "s": 5,
-  "tema": "Estudos e educação",
+  "tema": "Estudos e trabalho",
+  "novo": true,
   "dias": [
-    { "p": [
-      ["cafeteria", "refeitório; cantina", "n", "We eat lunch in the school cafeteria."],
-      ["faculty", "corpo docente", "n", "The faculty meets every Monday morning."],
-      ["dean", "diretor de faculdade", "n", "The dean spoke to the new students."],
-      ["undergraduate", "aluno de graduação", "n", "He is an undergraduate in his second year."],
-      ["graduate", "formar-se", "v", "She will graduate in June."],
-      ["freshman", "calouro", "n", "Every freshman gets a map of the campus."],
-      ["scholar", "estudioso; acadêmico", "n", "She is a respected scholar of ancient history."],
-      ["principal", "diretor(a) de escola", "n", "The principal gave a speech at the ceremony."],
-      ["tutor", "tutor; professor particular", "n", "I have a tutor for math."]
-    ], "c": ["moreover", "além disso", "adv", "The course is cheap. Moreover, it is very useful."] },
-    { "p": [
-      ["subject", "matéria; assunto", "n", "My favorite subject is biology."],
-      ["curriculum", "currículo; grade curricular", "n", "The curriculum includes math, science and English."],
-      ["prerequisite", "pré-requisito", "n", "Algebra is a prerequisite for this course."],
-      ["degree", "diploma; grau acadêmico", "n", "He has a degree in engineering."],
-      ["semester", "semestre", "n", "The first semester starts in August."],
-      ["lecture", "aula expositiva", "n", "The lecture was long but interesting."],
-      ["syllabus", "plano da disciplina", "n", "Check the syllabus for the exam dates."],
-      ["grade", "nota", "n", "I got a good grade in history."],
-      ["elective", "disciplina optativa", "n", "She took cooking as an elective."]
-    ], "c": ["whereas", "enquanto (contraste)", "conj", "Some students prefer videos, whereas others prefer books."] },
-    { "p": [
-      ["assignment", "trabalho; tarefa", "n", "The assignment is due on Friday."],
-      ["outline", "esboço; roteiro", "n", "Write an outline before you write the essay."],
-      ["project", "projeto", "n", "We are working on a group project."],
-      ["presentation", "apresentação", "n", "My presentation is on Monday."],
-      ["plagiarism", "plágio", "n", "Plagiarism is a serious problem at school."],
-      ["exam", "prova; exame", "n", "I have an exam tomorrow morning."],
-      ["midterm", "prova do meio do semestre", "n", "I have a midterm on Thursday."],
-      ["report", "relatório", "n", "He wrote a report about the experiment."],
-      ["draft", "rascunho", "n", "Send me the first draft by tonight."]
-    ], "c": ["despite", "apesar de", "prep", "Despite the rain, the match started on time."] },
-    { "p": [
-      ["skim", "ler por cima", "v", "Skim the text first to get the main idea."],
-      ["memorize", "memorizar", "v", "It is hard to memorize so many dates."],
-      ["retain", "reter; guardar na memória", "v", "It is hard to retain new words without practice."],
-      ["concentrate", "concentrar-se", "v", "I can't concentrate with this noise."],
-      ["cram", "estudar de última hora", "v", "He had to cram the night before the exam."],
-      ["highlight", "destacar; marcar", "v", "Highlight the important sentences."],
-      ["summarize", "resumir", "v", "Can you summarize the text in two lines?"],
-      ["underline", "sublinhar", "v", "Underline the new words in the article."],
-      ["revise", "revisar; reescrever", "v", "Revise your essay before you submit it."]
-    ], "c": ["as a result", "como resultado", "exp", "She studied every day. As a result, she passed the exam."] },
-    { "p": [
-      ["struggle", "ter dificuldade; lutar", "v", "Many students struggle with grammar at first."],
-      ["flaw", "falha; defeito", "n", "There is a flaw in your argument."],
-      ["cope", "lidar com", "v", "Students need to cope with a lot of stress."],
-      ["excel", "destacar-se", "v", "He wants to excel in science."],
-      ["pass", "passar (em prova)", "v", "I need 60 points to pass."],
-      ["persevere", "persistir", "v", "You must persevere, even when it is difficult."],
-      ["grasp", "compreender; agarrar", "v", "It took me a while to grasp the idea."],
-      ["achieve", "alcançar", "v", "She achieved her goal."],
-      ["tackle", "enfrentar (um problema)", "v", "Let's tackle the hardest question first."]
-    ], "c": ["on the other hand", "por outro lado", "exp", "Online classes are flexible. On the other hand, they need discipline."] },
-    { "p": [
-      ["survey", "pesquisa (questionário)", "n", "We did a survey about sleep habits at school."],
-      ["source", "fonte", "n", "Always check the source of the information."],
-      ["method", "método", "n", "This method helps me remember words."],
-      ["sample", "amostra", "n", "The scientist took a sample of water."],
-      ["bias", "viés; preconceito", "n", "The article shows a clear bias against the new law."],
-      ["statistics", "estatísticas", "n", "The statistics show that more people study online."],
-      ["correlation", "correlação", "n", "The study found a correlation between sleep and grades."],
-      ["assume", "presumir; supor", "v", "Don't assume that everyone agrees with you."],
-      ["conclusion", "conclusão", "n", "Write a clear conclusion at the end."]
-    ], "c": ["in addition", "além disso; adicionalmente", "exp", "The school has a library. In addition, it has a science lab."] },
-    { "p": [
-      ["applicant", "candidato", "n", "Each applicant must send a letter."],
-      ["requirement", "requisito", "n", "A good TOEFL score is a requirement."],
-      ["eligible", "elegível; qualificado", "adj", "You are eligible for the scholarship if you have good grades."],
-      ["reference", "referência; carta de recomendação", "n", "My teacher wrote a reference for me."],
-      ["transcript", "histórico escolar", "n", "You must send your transcript to the university."],
-      ["interview", "entrevista", "n", "I have a job interview tomorrow."],
-      ["enroll", "matricular-se", "v", "I will enroll in a language course."],
-      ["certificate", "certificado", "n", "She received a certificate after the course."],
-      ["internship", "estágio", "n", "He found an internship at a technology company."]
-    ], "c": ["even though", "mesmo que; embora", "conj", "Even though I was tired, I finished the essay."] }
+    {
+      "p": [
+        ["concentrate","concentrar-se","v","I can't concentrate with the TV on."],
+        ["revise","revisar (a matéria para a prova); corrigir","v","I need to revise for my history test."],
+        ["examine","examinar","v","The doctor examined my knee."],
+        ["graduate","formar-se (graduate from)","v","She graduated from university last year."],
+        ["resign","pedir demissão","v","He resigned from his job to start a business."],
+        ["handle","lidar com, dar conta de","v","She handles stress very well."],
+        ["assignment","trabalho, tarefa (escolar ou de trabalho)","n","The assignment is due on Friday."],
+        ["income","renda","n","Their income is not enough for a big house."],
+        ["staff","equipe, funcionários","n","The hotel staff were very friendly."],
+        ["insight","percepção, compreensão profunda","n","The book gives a good insight into teenage life."],
+        ["academic","acadêmico","adj","Her academic results are excellent."],
+        ["flexible","flexível","adj","My schedule is flexible on Fridays."],
+        ["mainly","principalmente","adv","The class is mainly about grammar."]
+      ],
+      "c": [
+        ["in order to","para, a fim de","con","I wake up early in order to study."],
+        ["so as to","para, de modo a","con","She left early so as to avoid the traffic."]
+      ]
+    },
+    {
+      "p": [
+        ["acquire","adquirir","v","You acquire vocabulary by reading a lot."],
+        ["define","definir","v","How would you define success?"],
+        ["qualify","qualificar-se, classificar-se","v","Our team qualified for the final."],
+        ["retire","aposentar-se","v","My grandfather retired at sixty-five."],
+        ["negotiate","negociar","v","We negotiated a better price."],
+        ["deliver","entregar","v","The package was delivered this morning."],
+        ["achievement","conquista, realização","n","Learning to swim was a big achievement for me."],
+        ["wage","salário (por hora ou semana)","n","The minimum wage went up this year."],
+        ["workplace","local de trabalho","n","Phones are not allowed in the workplace."],
+        ["concept","conceito","n","It's a difficult concept to understand."],
+        ["competitive","competitivo","adj","The job market is very competitive."],
+        ["skilled","habilidoso, qualificado","adj","He is a skilled carpenter."],
+        ["properly","direito, corretamente","adv","I didn't sleep properly last night."]
+      ],
+      "c": [
+        ["because of","por causa de","con","The game was canceled because of the rain."],
+        ["due to","devido a","con","The flight was delayed due to bad weather."]
+      ]
+    },
+    {
+      "p": [
+        ["investigate","investigar","v","The police are investigating the robbery."],
+        ["summarize","resumir","v","Can you summarize the article in two sentences?"],
+        ["promote","promover; divulgar","v","She was promoted to manager."],
+        ["assign","atribuir, designar","v","The teacher assigned us a project."],
+        ["submit","enviar, entregar (formalmente)","v","Submit your essay by Monday."],
+        ["accomplish","realizar, concluir","v","We accomplished a lot this week."],
+        ["certificate","certificado","n","You get a certificate at the end of the course."],
+        ["client","cliente (de um serviço)","n","The lawyer has a meeting with a client."],
+        ["duty","dever, obrigação","n","It's your duty to help your team."],
+        ["criticism","crítica","n","She takes criticism well."],
+        ["efficient","eficiente","adj","Trains are an efficient way to travel."],
+        ["capable","capaz","adj","You are capable of much more."],
+        ["gradually","gradualmente, aos poucos","adv","My English is gradually getting better."]
+      ],
+      "c": [
+        ["thanks to","graças a","con","Thanks to your help, I passed."],
+        ["according to","de acordo com, segundo","con","According to the news, it will snow tomorrow."]
+      ]
+    },
+    {
+      "p": [
+        ["translate","traduzir","v","Can you translate this sentence?"],
+        ["assess","avaliar","v","The teacher will assess our speaking skills."],
+        ["estimate","estimar, calcular aproximadamente","v","I estimate it will take two hours."],
+        ["divide","dividir","v","Divide the class into four groups."],
+        ["approve","aprovar","v","The school approved our trip."],
+        ["consult","consultar","v","You should consult a doctor."],
+        ["employment","emprego (de forma geral)","n","Employment in the city has increased."],
+        ["responsibility","responsabilidade","n","Feeding the dog is my responsibility."],
+        ["budget","orçamento","n","We are on a tight budget this month."],
+        ["textbook","livro didático","n","Open your textbook to page 40."],
+        ["experienced","experiente","adj","We need an experienced teacher."],
+        ["ambitious","ambicioso","adj","She is ambitious and wants to be a CEO."],
+        ["fully","totalmente, completamente","adv","I'm not fully ready for the test."]
+      ],
+      "c": [
+        ["in general","em geral","con","In general, I prefer to study at night."],
+        ["in particular","em particular, especialmente","con","I love fruit, mangoes in particular."]
+      ]
+    },
+    {
+      "p": [
+        ["evaluate","avaliar (algo com cuidado)","v","We need to evaluate both options."],
+        ["calculate","calcular","v","Calculate the total cost."],
+        ["select","selecionar, escolher","v","Select the correct answer."],
+        ["propose","propor","v","I propose that we start at nine."],
+        ["advise","aconselhar","v","The doctor advised me to rest."],
+        ["invest","investir","v","He invested his savings in a small business."],
+        ["leadership","liderança","n","She showed great leadership during the project."],
+        ["profit","lucro","n","The café made a profit in its first year."],
+        ["contract","contrato","n","Read the contract before you sign it."],
+        ["curriculum","currículo (escolar, grade de matérias)","n","Coding is now part of the school curriculum."],
+        ["determined","determinado, decidido","adj","She is determined to win."],
+        ["thorough","minucioso, completo","adj","The doctor did a thorough check-up."],
+        ["practical","prático","adj","We need a practical solution."]
+      ],
+      "c": [
+        ["for this reason","por esse motivo","con","The road is dangerous. For this reason, it is closed at night."],
+        ["to begin with","para começar","con","To begin with, I need to find a good book."]
+      ]
+    },
+    {
+      "p": [
+        ["measure","medir","v","Measure the room before you buy a sofa."],
+        ["outline","esboçar, resumir em linhas gerais","v","The teacher outlined the plan for the term."],
+        ["draft","rascunhar, redigir","v","I drafted my essay last night."],
+        ["assist","ajudar, auxiliar","v","A nurse assisted the doctor."],
+        ["operate","operar, funcionar","v","The machine operates day and night."],
+        ["charge","cobrar; carregar (bateria)","v","They charged me ten dollars for delivery."],
+        ["debt","dívida","n","He paid off all his debt."],
+        ["agreement","acordo","n","We reached an agreement after an hour."],
+        ["presentation","apresentação","n","I have to give a presentation tomorrow."],
+        ["grade","nota; série (escolar)","n","I got a good grade in math."],
+        ["complicated","complicado","adj","The instructions were too complicated."],
+        ["relevant","relevante, pertinente","adj","Only include relevant information."],
+        ["suitable","adequado","adj","This movie is not suitable for children."]
+      ],
+      "c": [
+        ["in the first place","em primeiro lugar; para começo de conversa","con","Why did you buy it in the first place?"],
+        ["on top of that","além disso, ainda por cima","con","It was cold and, on top of that, it started to rain."]
+      ]
+    },
+    {
+      "p": [
+        ["edit","editar","v","She edits videos for a YouTube channel."],
+        ["contribute","contribuir","v","Everyone contributed to the project."],
+        ["participate","participar","v","All students must participate in the debate."],
+        ["supply","fornecer, abastecer","v","The farm supplies vegetables to local shops."],
+        ["establish","estabelecer, fundar","v","The school was established in 1950."],
+        ["conclude","concluir","v","The study concluded that sleep helps memory."],
+        ["loan","empréstimo","n","She took out a loan to pay for college."],
+        ["chapter","capítulo","n","Read chapter three for tomorrow."],
+        ["requirement","requisito, exigência","n","English is a requirement for this job."],
+        ["expertise","conhecimento especializado","n","We need someone with expertise in design."],
+        ["strict","rígido, rigoroso","adj","My teacher is strict about homework."],
+        ["compulsory","obrigatório","adj","School uniform is compulsory here."],
+        ["temporary","temporário","adj","It's only a temporary job."]
+      ],
+      "c": [
+        ["what's more","além disso, e mais","con","The phone is cheap. What's more, the battery lasts two days."],
+        ["not only... but also","não só... mas também","con","She is not only smart but also very kind."]
+      ]
+    }
   ]
 }
