@@ -782,7 +782,9 @@ const dadosPalavra = en => { for (let w = PRE; w < N_SEM; w++) for (const d of V
 function trocarPalavra(slot) {
   const [w, d, i] = slot.split('-').map(Number), x = itensDia(w, d)[i]; if (!x) return;
   const usadas = new Set(Object.values(trocas));
-  const livres = RES.filter(r => !sabidas[r[0]] && !usadas.has(r[0]));
+  // palavras da reserva que vieram do mesmo dia da P2 (5º campo) são parecidas: no máximo uma por dia
+  const origensDoDia = new Set(itensDia(w, d).filter(y => y.troca).map(y => (daReserva(y.en) || [])[4]).filter(Boolean));
+  const livres = RES.filter(r => !sabidas[r[0]] && !usadas.has(r[0]) && !(r[4] && origensDoDia.has(r[4])));
   const grupo = c => (c === 'adj' || c === 'adv' ? 'a' : c);
   const nova = livres.find(r => r[2] === x.cl) || livres.find(r => grupo(r[2]) === grupo(x.cl)) || livres[0];
   if (!nova) { toast('A reserva acabou. Me peça mais palavras.'); return; }
