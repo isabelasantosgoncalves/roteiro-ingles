@@ -563,3 +563,4 @@ h1, h2, h3, p { margin: 0; }
 .ogrp { padding: 16px 0 2px; font: 500 11px var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
 .orow.pre h3 { color: var(--ink-2); }
 @media (max-width: 760px) { .sbr { grid-template-columns: minmax(0, 1fr) auto; } .sbr .pt, .sbr .muted { grid-column: 1 / -1; } }
+.arqlink { margin: 12px 0 0; }

@@ -93,6 +93,9 @@ const completo = (w, d) => nB(w, d) === NB(w, d);
 const completoIdx = i => completo(Math.floor(i / N_DIA), i % N_DIA);
 const pendente = (w, d) => !ehPre(w) && idxDia(w, d) < idxHoje() && !completo(w, d);
 const wDone = w => R.dias.filter((_, d) => completo(w, d)).length;
+/* semanas preliminares e semanas com os 7 dias feitos saem do menu e da visão geral e ficam em Arquivadas */
+const arquivada = w => ehPre(w) || wDone(w) === N_DIA;
+const arquivadas = () => R.semanas.map((_, i) => i).filter(arquivada);
 const estMin = (w, d) => R.blocosFixos.leitura.min + R.blocosFixos.palavras.min + R.dias[d].bloco.min + (temRevisao(w, d) ? R.revisaoGramatica.min : 0);
 function firstUndone(w) { const d = R.dias.findIndex((_, d) => !completo(w, d)); return d < 0 ? 0 : d; }
 function nextUp() { for (let w = PRE; w < N_SEM; w++) for (let d = 0; d < N_DIA; d++) if (!completo(w, d)) return { w, d }; return null; }
@@ -274,7 +277,7 @@ async function revisaAcao(escopo, B) {
 /* ---------- estado de tela ---------- */
 let ui = load(K.ui);
 if (desfez) ui.cw = Number.isInteger(ui.cw) && ui.cw >= 1 ? ui.cw - 1 : undefined;
-let view = ['ov', 'w', 'fim', 'notas', 'nota', 'sabidas'].includes(ui.view) ? ui.view : 'w';
+let view = ['ov', 'w', 'fim', 'notas', 'nota', 'sabidas', 'arquivo'].includes(ui.view) ? ui.view : 'w';
 let nid = typeof ui.nid === 'string' ? ui.nid : null;   // nota aberta
 let soFaltam = !!ui.soFaltam;                           // vocabulário da semana: só as ainda não estudadas
 let cw = Number.isInteger(ui.cw) && ui.cw >= 0 && ui.cw < N_SEM ? ui.cw : null;
@@ -443,11 +446,13 @@ function renderSide() {
   $('#nav').innerHTML =
     `<button class="nv" data-act="ov" ${view === 'ov' ? 'aria-current="page"' : ''}>${ic('grid', '', 16)}<span class="tt">Visão geral</span></button>
 ` +
+    `<div class="nav-label">Ciclo · ${CICLO} semanas</div>` +
     R.semanas.map((w, i) => {
+      if (arquivada(i)) return '';
       const c = wDone(i);
-      return (i === 0 ? '<div class="nav-label">Semanas preliminares</div>' : i === PRE ? `<div class="nav-label">Ciclo · ${CICLO} semanas</div>` : '') +
-        `<button class="nv ${c === N_DIA ? 'full' : ''}" data-act="week" data-a="${i}" ${(view === 'w' || view === 'quiz') && cw === i ? 'aria-current="page"' : ''}><span class="num">${numSem(i)}</span><span class="tt">${esc(w.titulo)}</span><span class="count">${c}/${N_DIA}</span></button>`;
+      return `<button class="nv ${c === N_DIA ? 'full' : ''}" data-act="week" data-a="${i}" ${(view === 'w' || view === 'quiz') && cw === i ? 'aria-current="page"' : ''}><span class="num">${numSem(i)}</span><span class="tt">${esc(w.titulo)}</span><span class="count">${c}/${N_DIA}</span></button>`;
     }).join('') +
+    (arquivadas().length ? `<button class="nv" data-act="arquivo" ${view === 'arquivo' || ((view === 'w' || view === 'quiz') && arquivada(cw)) ? 'aria-current="page"' : ''}>${ic('check', '', 16)}<span class="tt">Arquivadas</span><span class="count">${arquivadas().length}</span></button>` : '') +
     `<div class="nav-label">Caderno</div><button class="nv" data-act="notas" ${view === 'notas' || view === 'nota' ? 'aria-current="page"' : ''}>${ic('note', '', 16)}<span class="tt">Notas e vídeos</span><span class="count">${Object.keys(anot).length}</span></button>` +
     `<button class="nv" data-act="sabidas" ${view === 'sabidas' ? 'aria-current="page"' : ''}>${ic('check', '', 16)}<span class="tt">Já sei</span><span class="count">${Object.keys(sabidas).length}</span></button>` +
     `<div class="nav-label">Fim do ciclo</div><button class="nv" data-act="fim" ${view === 'fim' ? 'aria-current="page"' : ''}>${ic('check', '', 16)}<span class="tt">Avaliação final</span></button>`;
@@ -723,15 +728,36 @@ function renderOv(anim) {
       ${nx ? `<div class="head-actions"><button class="btn primary" data-act="continue">Continuar de onde parei ${ic('right', '', 16)}</button></div>` : ''}
       <div class="metrics"><span><b>${s.dias}</b>/${TOTAL_C} dias</span><span><b>${s.sem}</b>/${CICLO} semanas</span><span><b>${s.pal}</b> palavras</span><span><b>${s.con}</b> conectivos</span><span>sequência <b>${s.seq}</b></span>${s.pend ? `<span class="pc"><b>${s.pend}</b> pendentes</span>` : ''}</div>
     </div></header>
-    <div class="card board" role="group" aria-label="Semanas preliminares e as 6 semanas do ciclo">
-      <div class="ohead"><span></span><div class="days">${R.dias.map(x => `<span>${x.abv}</span>`).join('')}</div></div>`;
-  h += R.semanas.map((w, i) => `${i === 0 ? '<div class="ogrp">Semanas preliminares</div>' : i === PRE ? '<div class="ogrp">Ciclo · 6 semanas</div>' : ''}<div class="orow ${nx && nx.w === i ? 'now' : ''}${ehPre(i) ? ' pre' : ''}">
+    `;
+  const abertas = R.semanas.map((_, i) => i).filter(i => !arquivada(i)), nArq = arquivadas().length;
+  h += abertas.length ? quadroSemanas(abertas, nx, 'Semanas do ciclo que faltam') : '<div class="card"><p class="note" style="margin:0">Todas as semanas estão arquivadas.</p></div>';
+  if (nArq) h += `<p class="arqlink"><button class="btn ghost" data-act="arquivo">${plural(nArq, 'semana arquivada', 'semanas arquivadas')} ${ic('right', '', 16)}</button></p>`;
+  h += restoOv();
+  $('#main').innerHTML = h;
+}
+function quadroSemanas(lista, nx, rotulo) {
+  return `<div class="card board" role="group" aria-label="${rotulo}">
+      <div class="ohead"><span></span><div class="days">${R.dias.map(x => `<span>${x.abv}</span>`).join('')}</div></div>` +
+    lista.map(i => linhaSemana(i, nx)).join('') + '</div>';
+}
+function renderArquivo() {
+  const lista = arquivadas();
+  $('#main').innerHTML = `<div class="page"><header class="page-head"><div><div class="eyebrow">Arquivadas</div>
+      <h1 class="display">Semanas <em class="hl">arquivadas</em>.</h1>
+      <p class="lede">As semanas preliminares e as semanas com os 7 dias feitos saem do menu e da visão geral e ficam aqui. Tudo continua salvo: abra uma semana para rever o que fez.</p></div></header>
+    ${lista.length ? quadroSemanas(lista, null, 'Semanas arquivadas') : '<div class="card"><p class="note" style="margin:0">Nenhuma semana arquivada ainda.</p></div>'}</div>`;
+}
+function linhaSemana(i, nx) {
+  const w = R.semanas[i];
+  return `<div class="orow ${nx && nx.w === i ? 'now' : ''}${ehPre(i) ? ' pre' : ''}">
       <button class="lnk" data-act="week" data-a="${i}"><span class="n">${ehPre(i) ? numSem(i) : pad(semNum(i))}</span><span><h3>${esc(w.titulo)}${nx && nx.w === i ? '<span class="tag-now">você está aqui</span>' : ''}</h3><p>${esc(G[topicoDaSemana(i)].titulo)} · ${dm(dataDia(i, 0))} a ${dm(dataDia(i, 6))}</p></span></button>
       <div class="cells">${R.dias.map((dia, d) => {
         const n = nB(i, d), dn = completo(i, d), pend = pendente(i, d), cur = nx && nx.w === i && nx.d === d ? ' cur' : '';
         return `<button class="cell ${dn ? 'done' : n ? 'part' : ''}${pend ? ' pend' : ''}${cur}" ${n && !dn ? `style="--p:${Math.round(n / NB(i, d) * 100)}%"` : ''} data-act="goto" data-a="${i}" data-b="${d}" aria-label="${nomeSem(i)}, ${dia.nome}, ${dm(dataDia(i, d))}${dn ? ' (concluído)' : n ? ` (${n} de ${NB(i, d)} blocos)` : ''}${pend ? ' (pendente)' : ''}">${dia.abv}</button>`;
-      }).join('')}</div></div>`).join('') + '</div>';
-
+      }).join('')}</div></div>`;
+}
+function restoOv() {
+  let h = '';
   const hoje = hojeD();
   h += `<div class="sec-head"><h2>Datas</h2><span class="sp"></span><span class="meta">contagem regressiva</span></div><div class="metas">${R.metas.map(m => {
       const [y, mo] = m.mes.split('-').map(Number), alvo = new Date(y, mo - 1, 1), dd = diasEntre(hoje, alvo);
@@ -746,7 +772,7 @@ function renderOv(anim) {
 
   h += `<div class="sec-head"><h2>Como é cada dia</h2><span class="sp"></span><span class="meta">igual em todas as semanas · tempo é só estimativa · a revisão de gramática (quarta e domingo) vale a partir de ${dm(REV_INI)}</span></div>
     <div class="card struct">${R.dias.map((dia, d) => `<div class="srow"><b>${dia.nome}</b><span>${esc(dia.bloco.resumo)}</span><span class="parts"><i>Leitura<em>${R.blocosFixos.leitura.faixa}'</em></i><i>Palavras<em>${R.blocosFixos.palavras.faixa}'</em></i><i>${esc(dia.bloco.nome)}<em>${dia.bloco.min}'</em></i>${R.revisaoGramatica.dias.includes(d) ? `<i>${esc(R.revisaoGramatica.nome)}<em>${R.revisaoGramatica.min}'</em></i>` : ''}</span><span class="tot">~${estMin(1, d)} min</span></div>`).join('')}</div></div>`;
-  $('#main').innerHTML = h;
+  return h;
 }
 
 /* ---------- fim do ciclo ---------- */
@@ -1025,7 +1051,7 @@ function draw(moved) {
   const a = document.activeElement;
   const key = a && a.dataset && a.dataset.act ? [a.dataset.act, a.dataset.a, a.dataset.b] : null;
   renderSide();
-  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else if (view === 'notas') renderNotas(); else if (view === 'nota') renderNota(); else if (view === 'drill') renderDrill(); else if (view === 'sabidas') renderSabidas(); else renderWeek(moved);
+  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else if (view === 'notas') renderNotas(); else if (view === 'nota') renderNota(); else if (view === 'drill') renderDrill(); else if (view === 'sabidas') renderSabidas(); else if (view === 'arquivo') renderArquivo(); else renderWeek(moved);
   if (view === 'nota') { montarVideos(); atualizarContagem(); }
   if (view === 'drill') armarDrill();
   saveUI();
@@ -1124,6 +1150,7 @@ document.addEventListener('click', e => {
     case 'ov': view = 'ov'; draw(true); break;
     case 'fim': view = 'fim'; draw(true); break;
     case 'sabidas': view = 'sabidas'; draw(true); break;
+    case 'arquivo': view = 'arquivo'; draw(true); break;
     case 'desfazer': desfazerSabida(A); break;
     case 'jasei': trocarPalavra(A); break;
     case 'revelar': if (revelados.has(A)) revelados.delete(A); else revelados.add(A); draw(); break;
