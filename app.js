@@ -13,7 +13,7 @@ const CL = { n: 'substantivo', v: 'verbo', adj: 'adjetivo', adv: 'advérbio', pr
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
 /* ---------- armazenamento ---------- */
-const K = { revs: 'roteiro-c1-revisoes', errosRev: 'roteiro-c1-erros-revisao', anot: 'roteiro-c1-anotacoes', blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao', cards: 'roteiro-c1-cards', trocas: 'roteiro-c1-trocas', sabidas: 'roteiro-c1-sabidas', passos: 'roteiro-c1-passos', ligue: 'roteiro-c1-ligue' };
+const K = { revs: 'roteiro-c1-revisoes', errosRev: 'roteiro-c1-erros-revisao', anot: 'roteiro-c1-anotacoes', blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao', cards: 'roteiro-c1-cards', trocas: 'roteiro-c1-trocas', sabidas: 'roteiro-c1-sabidas', passos: 'roteiro-c1-passos', ligue: 'roteiro-c1-ligue', recolhidos: 'roteiro-c1-recolhidos' };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: segue sem salvar */ } }
@@ -29,6 +29,7 @@ let revs = load(K.revs);       // revisão de gramática: "semana-dia" -> {quiz:
 let errosRev = load(K.errosRev); // erros da revisão: "rev:slug:i" e "drill:slug:i"
 let cards = load(K.cards);     // seus cards do ciclo novo: palavra -> {f: sua frase (frente), v: verso}
 let trocas = load(K.trocas);   // "semana-dia-posição" -> palavra da reserva que entrou no lugar
+let recolhidos = load(K.recolhidos); // partes do bloco de palavras que você minimizou: nome -> true (vale para todos os dias)
 let sabidas = load(K.sabidas); // palavras que você já sabe: palavra -> {slot, t}
 let passos = load(K.passos);   // passos do bloco de palavras: "semana-dia" -> {1: true, ...}
 let ligue = load(K.ligue);     // "Ligue as ideias": "semana-i" -> {t: texto, ver: true}
@@ -305,7 +306,11 @@ function ultimaNota(t, modo) {
 /* "Ver mais": lembra quais ficaram abertos (a tela é redesenhada a cada marcação) */
 const abertos = new Set();
 const mais = (chave, rotulo, html) => `<details class="mais" data-k="${chave}" ${abertos.has(chave) ? 'open' : ''}><summary>${rotulo}</summary><div class="maisc">${html}</div></details>`;
+/* partes que começam abertas e podem ser minimizadas; a escolha fica salva */
+const recolhe = (nome, rotulo, html) => `<details class="rec" data-rk="${nome}" ${recolhidos[nome] ? '' : 'open'}><summary>${rotulo}</summary><div class="recc">${html}</div></details>`;
 document.addEventListener('toggle', e => {
+  const rk = e.target && e.target.dataset && e.target.dataset.rk;
+  if (rk) { if (e.target.open) delete recolhidos[rk]; else recolhidos[rk] = true; sv(K.recolhidos, recolhidos); return; }
   const k = e.target && e.target.dataset && e.target.dataset.k; if (!k) return;
   if (e.target.open) abertos.add(k); else abertos.delete(k);
 }, true);
@@ -408,14 +413,14 @@ function blocoPalavrasNovo(w, d) {
       <label>Verso do card<input type="text" data-card="${esc(x.en)}" data-f="v" value="${esc(c.v || '')}" placeholder="Ex.: a palavra, o sentido e uma dica sua"></label></div>`; }).join('');
   return { titulo: 'Palavras do dia', faixa: R.blocosFixos.palavras.faixa, html:
     `<p class="bdesc">${pal.length} palavras e ${con.length} conectivos. Aparece só o inglês: a tradução, a classe e o exemplo ficam em <b>Revelar</b>. Se já souber uma palavra, use <b>Já sei — trocar</b>.</p>
-     <div class="wlist">${pal.map(linhaPalavra).join('')}</div>
-     <div class="wlist">${con.map(linhaPalavra).join('')}</div>
-     <div class="passos">
+     ${recolhe('lista', `Lista de palavras <span class="muted">${pal.length} + ${con.length}</span>`, `<div class="wlist">${pal.map(linhaPalavra).join('')}</div>
+     <div class="wlist">${con.map(linhaPalavra).join('')}</div>`)}
+     ${recolhe('passos', 'Passos de estudo', `<div class="passos">
      ${passoHtml(w, d, 1, 'Pesquisar', '<p class="bdesc">Abra cada palavra no Cambridge (botões acima) e leia o significado e os exemplos.</p>')}
      ${passoHtml(w, d, 2, 'Usar em voz alta com IA', '<p class="bdesc">Copie o prompt, cole numa IA e responda falando (ou digitando) usando as palavras.</p><div class="links"><button class="btn primary sm" data-act="promptconv">' + ic('copy', '', 15) + 'Copiar prompt de conversa</button></div>')}
      ${passoHtml(w, d, 3, 'Criar os próprios cards', `<p class="bdesc">Para cada palavra, escreva uma frase sua (frente) e o verso do card. O app salva e exporta para o Revisa. <span class="muted">${nFeitos} de ${it.length} prontos.</span></p>${mais(`cards-${w}-${d}`, 'Escrever os cards', `<div class="cfs">${campos}</div>${botoesRevisa('dia', w, d)}`)}`)}
      ${passoHtml(w, d, 4, 'Pedir correção <span class="muted">(opcional)</span>', '<p class="bdesc">Junta as suas frases num prompt que pede para a IA corrigir, apontar o erro e dizer se soa natural, sem reescrever tudo.</p><div class="links"><button class="btn ghost sm" data-act="promptcorr">' + ic('copy', '', 15) + 'Copiar prompt de correção</button></div>')}
-     </div>` };
+     </div>`)}` };
 }
 function botaoConectivos(w) {
   return `<button class="btn ghost sm" data-act="vercon" data-a="${w}" aria-expanded="${conVistos.has(w)}">${conVistos.has(w) ? 'Esconder conectivos da semana' : 'Ver conectivos da semana'}</button>`;
