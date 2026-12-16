@@ -5,51 +5,184 @@
   "preliminares": 2,
   "inicioCiclo": "2026-12-14",
   "metas": [
-    { "id": "videos", "nome": "Vídeos do intercâmbio", "mes": "2027-01" },
-    { "id": "b1", "nome": "B1 sólido", "mes": "2027-05" },
-    { "id": "sat", "nome": "SAT", "mes": "2027-05" },
-    { "id": "troca", "nome": "Intercâmbio", "mes": "2027-08" }
+    {
+      "id": "videos",
+      "nome": "Vídeos do intercâmbio",
+      "mes": "2027-01"
+    },
+    {
+      "id": "b1",
+      "nome": "B1 sólido",
+      "mes": "2027-05"
+    },
+    {
+      "id": "sat",
+      "nome": "SAT",
+      "mes": "2027-05"
+    },
+    {
+      "id": "troca",
+      "nome": "Intercâmbio",
+      "mes": "2027-08"
+    }
   ],
   "arquivos": {
-    "vocabulario": ["vocab-1.json", "vocab-2.json", "vocab-3.json", "vocab-4.json", "vocab-5.json", "vocab-6.json", "vocab-7.json", "vocab-8.json"],
-    "gramatica": ["gramatica-01.json", "gramatica-02.json", "gramatica-03.json", "gramatica-04.json", "gramatica-05.json", "gramatica-06.json", "gramatica-07.json", "gramatica-08.json", "gramatica-09.json", "gramatica-10.json", "gramatica-11.json", "gramatica-12.json", "gramatica-13.json", "gramatica-14.json", "gramatica-15.json", "gramatica-16.json"],
+    "vocabulario": [
+      "vocab-1.json",
+      "vocab-2.json",
+      "vocab-3.json",
+      "vocab-4.json",
+      "vocab-5.json",
+      "vocab-6.json",
+      "vocab-7.json",
+      "vocab-8.json"
+    ],
+    "gramatica": [
+      "gramatica-01.json",
+      "gramatica-02.json",
+      "gramatica-03.json",
+      "gramatica-04.json",
+      "gramatica-05.json",
+      "gramatica-06.json",
+      "gramatica-07.json",
+      "gramatica-08.json",
+      "gramatica-09.json",
+      "gramatica-10.json",
+      "gramatica-11.json",
+      "gramatica-12.json",
+      "gramatica-13.json",
+      "gramatica-14.json",
+      "gramatica-15.json",
+      "gramatica-16.json"
+    ],
     "cartoes": "cartoes.json",
     "revisao": "revisao.json",
     "leitura": "leitura.json",
     "materiais": "materiais.json",
     "reserva": "reserva.json",
-    "ligue": "ligue.json"
+    "ligue": "ligue.json",
+    "diario": "diario.json"
   },
   "revisaoGramatica": {
     "nome": "Revisão de gramática",
     "min": 10,
-    "dias": [2, 6],
+    "dias": [
+      2,
+      6
+    ],
     "aPartirDe": "2026-12-06",
-    "questoes": { "atual": 3, "anteriores": 3, "primeiraSemana": 5 },
+    "questoes": {
+      "atual": 3,
+      "anteriores": 3,
+      "primeiraSemana": 5
+    },
     "drill": 6,
     "segundos": 5
   },
   "blocosFixos": {
-    "leitura": { "nome": "Leitura", "min": 15, "faixa": "15" },
-    "palavras": { "nome": "Palavras", "min": 20, "faixa": "15–20" }
+    "leitura": {
+      "nome": "Leitura",
+      "min": 15,
+      "faixa": "15"
+    },
+    "palavras": {
+      "nome": "Palavras",
+      "min": 20,
+      "faixa": "15–20"
+    }
   },
   "dias": [
-    { "abv": "Seg", "nome": "Segunda", "bloco": { "tipo": "gramatica", "nome": "Gramática", "min": 25, "resumo": "Explicação do tópico + exemplos + quiz de 10 questões" } },
-    { "abv": "Ter", "nome": "Terça", "bloco": { "tipo": "fala", "nome": "Fala", "min": 25, "resumo": "Shadowing + responder a uma pergunta gravando 1–2 min" } },
-    { "abv": "Qua", "nome": "Quarta", "bloco": { "tipo": "escrita", "nome": "Escrita", "min": 25, "resumo": "Parágrafo de 80–120 palavras (você escolhe os conectivos) + Ligue as ideias" } },
-    { "abv": "Qui", "nome": "Quinta", "bloco": { "tipo": "fala-det", "nome": "Fala (DET)", "min": 25, "resumo": "Shadowing + pergunta no formato DET" } },
-    { "abv": "Sex", "nome": "Sexta", "bloco": { "tipo": "revisao", "nome": "Gramática (revisão)", "min": 20, "resumo": "Quiz de revisão + refazer as questões erradas" } },
-    { "abv": "Sáb", "nome": "Sábado", "bloco": { "tipo": "escrita-longa", "nome": "Escrita longa", "min": 30, "resumo": "Resenha de 150–200 palavras de um artigo lido na semana" } },
-    { "abv": "Dom", "nome": "Domingo", "bloco": { "tipo": "escuta", "nome": "Escuta", "min": 25, "resumo": "Transcrição no estilo Listen and Type do DET" } }
+    {
+      "abv": "Seg",
+      "nome": "Segunda",
+      "bloco": {
+        "tipo": "gramatica",
+        "nome": "Gramática",
+        "min": 25,
+        "resumo": "Explicação do tópico + exemplos + quiz de 10 questões"
+      }
+    },
+    {
+      "abv": "Ter",
+      "nome": "Terça",
+      "bloco": {
+        "tipo": "fala",
+        "nome": "Fala",
+        "min": 25,
+        "resumo": "Shadowing + responder a uma pergunta gravando 1–2 min"
+      }
+    },
+    {
+      "abv": "Qua",
+      "nome": "Quarta",
+      "bloco": {
+        "tipo": "escrita",
+        "nome": "Escrita",
+        "min": 25,
+        "resumo": "Parágrafo de 80–120 palavras (você escolhe os conectivos) + Ligue as ideias"
+      }
+    },
+    {
+      "abv": "Qui",
+      "nome": "Quinta",
+      "bloco": {
+        "tipo": "fala-det",
+        "nome": "Fala (DET)",
+        "min": 25,
+        "resumo": "Shadowing + pergunta no formato DET"
+      }
+    },
+    {
+      "abv": "Sex",
+      "nome": "Sexta",
+      "bloco": {
+        "tipo": "revisao",
+        "nome": "Gramática (revisão)",
+        "min": 20,
+        "resumo": "Quiz de revisão + refazer as questões erradas"
+      }
+    },
+    {
+      "abv": "Sáb",
+      "nome": "Sábado",
+      "bloco": {
+        "tipo": "escrita-longa",
+        "nome": "Escrita longa",
+        "min": 30,
+        "resumo": "Resenha de 150–200 palavras de um artigo lido na semana"
+      }
+    },
+    {
+      "abv": "Dom",
+      "nome": "Domingo",
+      "bloco": {
+        "tipo": "escuta",
+        "nome": "Escuta",
+        "min": 25,
+        "resumo": "Transcrição no estilo Listen and Type do DET"
+      }
+    }
   ],
-  "temasLeitura": ["Ciência", "Tecnologia", "Esporte", "Música", "Educação", "Espaço", "Saúde"],
+  "temasLeitura": [
+    "Ciência",
+    "Tecnologia",
+    "Esporte",
+    "Música",
+    "Educação",
+    "Espaço",
+    "Saúde"
+  ],
   "semanas": [
     {
       "n": 1,
       "titulo": "Casa e coisas do dia a dia",
       "tema": "Casa, objetos e coisas do dia a dia",
       "fala": "Describe your home or your room. What is in it, and what do you like or dislike about it?",
-      "det": { "tipo": "foto", "busca": "busy kitchen", "texto": "Escolha uma foto (na galeria ou buscando 'busy kitchen') e descreva por cerca de 1 minuto: onde é, quais objetos aparecem, quem está lá e o que está acontecendo." },
+      "det": {
+        "tipo": "foto",
+        "busca": "busy kitchen",
+        "texto": "Escolha uma foto (na galeria ou buscando 'busy kitchen') e descreva por cerca de 1 minuto: onde é, quais objetos aparecem, quem está lá e o que está acontecendo."
+      },
       "escrita": "Describe your ideal bedroom: what is in it, how it looks and how you feel there."
     },
     {
@@ -57,7 +190,11 @@
       "titulo": "Rotina, tempo e frequência",
       "tema": "Rotina, tempo e frequência",
       "fala": "Describe a normal weekday, from the moment you wake up until you go to bed.",
-      "det": { "tipo": "ler", "leia": "Some people wake up early to get more done, while others work better at night.", "texto": "Leia a frase, pense por 20 segundos e fale por 1–2 minutos: qual dos dois você é e por quê? Dê um exemplo da sua semana." },
+      "det": {
+        "tipo": "ler",
+        "leia": "Some people wake up early to get more done, while others work better at night.",
+        "texto": "Leia a frase, pense por 20 segundos e fale por 1–2 minutos: qual dos dois você é e por quê? Dê um exemplo da sua semana."
+      },
       "escrita": "Write about your morning routine and one habit you want to change."
     },
     {
@@ -65,7 +202,11 @@
       "titulo": "Palavras que movem frases",
       "tema": "Verbos e palavras de alta frequência",
       "fala": "Talk about something you managed to do this year that was hard for you. What did you have to avoid or give up?",
-      "det": { "tipo": "ler", "leia": "It is better to fail many times than to never try.", "texto": "Leia a frase, pense por 20 segundos e fale por 1–2 minutos: você concorda? Dê um exemplo da sua vida." },
+      "det": {
+        "tipo": "ler",
+        "leia": "It is better to fail many times than to never try.",
+        "texto": "Leia a frase, pense por 20 segundos e fale por 1–2 minutos: você concorda? Dê um exemplo da sua vida."
+      },
       "escrita": "Write about a goal you are working on now: why it matters to you, what makes it hard and how you are dealing with it."
     },
     {
@@ -73,7 +214,11 @@
       "titulo": "Emoções e relações",
       "tema": "Emoções, amizade, família e convivência",
       "fala": "Talk about a time you had a disagreement with a friend or relative. What happened, how did you feel and how did it end?",
-      "det": { "tipo": "foto", "busca": "family dinner", "texto": "Escolha uma foto de pessoas juntas (busque 'family dinner'). Descreva quem está lá, o que parecem sentir e qual é a relação entre elas." },
+      "det": {
+        "tipo": "foto",
+        "busca": "family dinner",
+        "texto": "Escolha uma foto de pessoas juntas (busque 'family dinner'). Descreva quem está lá, o que parecem sentir e qual é a relação entre elas."
+      },
       "escrita": "Describe a friendship that changed you. How did you meet, what do you admire in this person and what did you learn?"
     },
     {
@@ -81,7 +226,11 @@
       "titulo": "Estudos e trabalho",
       "tema": "Escola, estudos, profissões e trabalho",
       "fala": "What job would you like to have in ten years? Explain what it involves and what you need to do to get there.",
-      "det": { "tipo": "ler", "leia": "School should teach practical skills, like managing money, not only academic subjects.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Dê duas razões e um exemplo." },
+      "det": {
+        "tipo": "ler",
+        "leia": "School should teach practical skills, like managing money, not only academic subjects.",
+        "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Dê duas razões e um exemplo."
+      },
       "escrita": "Compare two ways of studying for a test (for example, alone or in a group). Which works better for you, and why?"
     },
     {
@@ -89,7 +238,11 @@
       "titulo": "Saúde, corpo e dia a dia",
       "tema": "Saúde, corpo, comida e tarefas do dia a dia",
       "fala": "Describe a time you were sick or injured. What happened, what did you feel and how did you get better?",
-      "det": { "tipo": "foto", "busca": "busy supermarket", "texto": "Escolha uma foto de um mercado ou cozinha (busque 'busy supermarket'). Descreva o lugar, as pessoas e o que elas estão fazendo." },
+      "det": {
+        "tipo": "foto",
+        "busca": "busy supermarket",
+        "texto": "Escolha uma foto de um mercado ou cozinha (busque 'busy supermarket'). Descreva o lugar, as pessoas e o que elas estão fazendo."
+      },
       "escrita": "Explain one healthy habit you have and one unhealthy habit you want to change, and how you plan to do it."
     },
     {
@@ -97,7 +250,11 @@
       "titulo": "Ciência, tecnologia e sociedade",
       "tema": "Ciência, tecnologia, meio ambiente e sociedade",
       "fala": "Choose one technology that changed the world. Explain how it works in simple words and how it affects people today.",
-      "det": { "tipo": "ler", "leia": "Social media does more harm than good to teenagers.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Mostre os dois lados antes de dar a sua opinião." },
+      "det": {
+        "tipo": "ler",
+        "leia": "Social media does more harm than good to teenagers.",
+        "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Mostre os dois lados antes de dar a sua opinião."
+      },
       "escrita": "Write about an environmental problem in your city or country: what causes it, who it affects and one realistic solution."
     },
     {
@@ -105,7 +262,11 @@
       "titulo": "Opinião, argumentação e viagem",
       "tema": "Opinião, argumentação, viagem e intercâmbio",
       "fala": "Introduce yourself as if you were talking to a host family or an admissions team: who you are, what you like and why you want an exchange year.",
-      "det": { "tipo": "ler", "leia": "Studying abroad changes how you see your own country.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Inclua uma experiência sua e uma expectativa para o intercâmbio." },
+      "det": {
+        "tipo": "ler",
+        "leia": "Studying abroad changes how you see your own country.",
+        "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Inclua uma experiência sua e uma expectativa para o intercâmbio."
+      },
       "escrita": "Should every student spend some time studying abroad? Give your opinion with two arguments and answer one argument against it."
     }
   ],
@@ -129,18 +290,156 @@
   },
   "fimCiclo": {
     "checklist": [
-      { "id": "det", "texto": "Fazer o teste do Duolingo English Test e registrar a nota", "campo": "nota" },
-      { "id": "comparar", "texto": "Comparar o primeiro e o último vídeo/gravação (a primeira gravação do ciclo com a da semana 6)" },
-      { "id": "auto", "texto": "Preencher a autoavaliação de 1 a 5 abaixo" }
+      {
+        "id": "det",
+        "texto": "Fazer o teste do Duolingo English Test e registrar a nota",
+        "campo": "nota"
+      },
+      {
+        "id": "comparar",
+        "texto": "Comparar o primeiro e o último vídeo/gravação (a primeira gravação do ciclo com a da semana 6)"
+      },
+      {
+        "id": "auto",
+        "texto": "Preencher a autoavaliação de 1 a 5 abaixo"
+      }
     ],
     "areas": [
-      { "id": "vocabulario", "nome": "Vocabulário" },
-      { "id": "conectivos", "nome": "Conectivos" },
-      { "id": "fala", "nome": "Fala" },
-      { "id": "escrita", "nome": "Escrita" },
-      { "id": "leitura", "nome": "Leitura" },
-      { "id": "escuta", "nome": "Escuta" }
+      {
+        "id": "vocabulario",
+        "nome": "Vocabulário"
+      },
+      {
+        "id": "conectivos",
+        "nome": "Conectivos"
+      },
+      {
+        "id": "fala",
+        "nome": "Fala"
+      },
+      {
+        "id": "escrita",
+        "nome": "Escrita"
+      },
+      {
+        "id": "leitura",
+        "nome": "Leitura"
+      },
+      {
+        "id": "escuta",
+        "nome": "Escuta"
+      }
     ],
-    "regra": { "mediaMinima": 3.5, "areaMinima": 3 }
+    "regra": {
+      "mediaMinima": 3.5,
+      "areaMinima": 3
+    }
+  },
+  "cicloDia": {
+    "aviso": "Estrutura de cada dia do ciclo (Semana 1 a 6): 5 blocos curtos todos os dias, gramática só na segunda e na sexta. Os blocos 0, 2, 3 e 4 podem ser passados para o dia seguinte (no máximo um dia de atraso).",
+    "blocos": [
+      {
+        "nome": "Leitura",
+        "min": 15,
+        "adiavel": true
+      },
+      {
+        "nome": "Palavras do dia",
+        "min": 15
+      },
+      {
+        "nome": "Escrita · diário",
+        "min": 12,
+        "adiavel": true
+      },
+      {
+        "nome": "Fala · diário falado",
+        "min": 12,
+        "adiavel": true
+      },
+      {
+        "nome": "Escuta ativa",
+        "min": 10,
+        "adiavel": true
+      }
+    ],
+    "gramatica": {
+      "0": {
+        "tipo": "gramatica",
+        "nome": "Gramática",
+        "min": 20
+      },
+      "4": {
+        "tipo": "revisao",
+        "nome": "Gramática · revisão",
+        "min": 15
+      }
+    },
+    "escuta": [
+      "ditado",
+      "sons",
+      "ditado",
+      "shadowing",
+      "sons",
+      "ditado",
+      "transcricao"
+    ],
+    "dinamicas": {
+      "ditado": {
+        "nome": "Mini-ditado",
+        "resumo": "1 minuto de áudio: ouvir, escrever e conferir",
+        "passos": [
+          "Escolha 1 minuto de um vídeo ou podcast com legenda em inglês (desligue a legenda).",
+          "Ouça uma vez inteiro, sem escrever.",
+          "Ouça de novo, pausando a cada frase, e escreva o que ouviu, mesmo com lacunas.",
+          "Ligue a legenda (ou abra a transcrição) e confira. Anote as palavras que escaparam."
+        ]
+      },
+      "sons": {
+        "nome": "Caça aos sons",
+        "resumo": "música ou cena sem legenda: pegar os sons, mesmo sem saber a palavra",
+        "passos": [
+          "Escolha um trecho de 30 a 60 segundos de uma música ou de uma cena de série/filme. Sem legenda.",
+          "Ouça 3 vezes e escreva os sons do jeito que você ouve, mesmo sem saber a palavra (ex.: “gonna”, “wadja”, “lemme”).",
+          "Marque onde as palavras se juntam e onde algum som some.",
+          "Abra a letra ou a legenda e compare: o que era cada som? Anote 2 ou 3 juntas de palavras para reconhecer da próxima vez."
+        ]
+      },
+      "shadowing": {
+        "nome": "Shadowing",
+        "resumo": "ouvir e repetir junto, no mesmo ritmo",
+        "passos": [
+          "Escolha um trecho de 1 minuto, com legenda em inglês.",
+          "Ouça uma vez acompanhando a legenda.",
+          "Repita junto com o áudio, frase por frase, imitando ritmo e entonação (4 a 6 vezes).",
+          "Na última vez, tente sem a legenda."
+        ]
+      },
+      "transcricao": {
+        "nome": "Transcrição",
+        "resumo": "estilo Listen and Type do DET, um pouco maior",
+        "passos": [
+          "Pegue 1 a 2 minutos com transcrição oficial.",
+          "Ouça uma frase por vez (até 3 vezes) e digite o que entendeu.",
+          "Compare com a transcrição e marque cada diferença.",
+          "Anote as palavras que você não reconheceu."
+        ]
+      }
+    },
+    "escrita": {
+      "min": 60,
+      "max": 100,
+      "palavras": 3
+    },
+    "resenha": {
+      "min": 60,
+      "max": 80,
+      "instrucoes": "Mini-resenha: escolha um artigo que você leu nesta semana e escreva de 60 a 80 palavras.",
+      "estrutura": [
+        "Do que o artigo trata (1 frase)",
+        "Um ponto principal, com suas palavras",
+        "Sua opinião em 1 ou 2 frases"
+      ]
+    }
   }
 }

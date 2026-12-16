@@ -576,3 +576,14 @@ h1, h2, h3, p { margin: 0; }
 .wrh .cb { flex: none; margin: 0; }
 .wr label.en { cursor: pointer; }
 .wr.feita label.en { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+/* ciclo: bloco que veio de ontem, passar para amanhã e diário */
+.divida { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--line-2); border-radius: 12px; background: var(--surface); }
+.divida > :first-child { margin-top: 0; }
+.adiado { margin-top: 10px; font-size: 13.5px; color: var(--ink-3); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dlist { padding: 4px 18px; }
+.drow { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--line); }
+.drow:first-child { border-top: 0; }
+.dq { display: grid; gap: 4px; flex: 1 1 320px; }
+.dq .dt { font-size: 14.5px; color: var(--ink-2); }
+.drow .links { margin-top: 0; }
+.lnk-t { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

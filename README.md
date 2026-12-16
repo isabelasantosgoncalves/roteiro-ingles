@@ -111,3 +111,12 @@ Os links levam a seções, canais, podcasts ou páginas de busca (todos conferid
 ## Para editar o conteúdo
 
 Tudo fica em `dados/`. Vocabulário: cada dia tem `p` (9 itens `[inglês, português, classe, frase]`) e `c` (o conectivo). Classes: `n`, `v`, `adj`, `adv`, `prep`, `conj`, `exp`, `pv`. Questões de gramática: `t` é `l` (lacuna), `m` (escolha) ou `c` (corrigir); `o` são as alternativas, `c` o índice da certa e `x` a explicação de cada uma (começando por "Certo:" ou "Errado:").
+
+## Dia novo do ciclo (dez/2026)
+
+Nas Semanas 1 a 6, todo dia tem 5 blocos curtos: leitura (15 min), palavras (15), escrita no diário (12), fala no diário falado (12) e escuta ativa (10). A gramática fica na segunda (explicação + quiz, 20 min) e na sexta (revisão, 15 min).
+
+- **Diário** (`dados/diario.json`): um tema de escrita e 3 perguntas de fala por dia. O sábado tem mini-resenha (60–80 palavras) e a quinta tem fala no formato DET. Na quarta, a escrita traz também o "Ligue as ideias". A página Diário (menu Caderno) lista os dias, e a nota de escrita marca as palavras do dia que foram usadas.
+- **Escuta**: mini-ditado (seg, qua, sáb), caça aos sons em música ou cena sem legenda (ter, sex), shadowing (qui) e transcrição (dom). As dinâmicas ficam em `roteiro.json` → `cicloDia`.
+- **Passar para amanhã**: leitura, escrita, fala e escuta podem ser adiadas. O bloco conta como resolvido, e o do dia seguinte vem com o de ontem junto (no máximo um dia de atraso).
+- O progresso marcado no formato antigo foi convertido (chave `roteiro-c1-layout` = 2).

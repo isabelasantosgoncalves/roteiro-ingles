@@ -13,7 +13,7 @@ const CL = { n: 'substantivo', v: 'verbo', adj: 'adjetivo', adv: 'advérbio', pr
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
 /* ---------- armazenamento ---------- */
-const K = { revs: 'roteiro-c1-revisoes', errosRev: 'roteiro-c1-erros-revisao', anot: 'roteiro-c1-anotacoes', blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao', cards: 'roteiro-c1-cards', trocas: 'roteiro-c1-trocas', sabidas: 'roteiro-c1-sabidas', passos: 'roteiro-c1-passos', ligue: 'roteiro-c1-ligue', recolhidos: 'roteiro-c1-recolhidos' };
+const K = { revs: 'roteiro-c1-revisoes', errosRev: 'roteiro-c1-erros-revisao', anot: 'roteiro-c1-anotacoes', blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao', cards: 'roteiro-c1-cards', trocas: 'roteiro-c1-trocas', sabidas: 'roteiro-c1-sabidas', passos: 'roteiro-c1-passos', ligue: 'roteiro-c1-ligue', recolhidos: 'roteiro-c1-recolhidos', adiados: 'roteiro-c1-adiados', layout: 'roteiro-c1-layout' };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: segue sem salvar */ } }
@@ -33,6 +33,33 @@ let recolhidos = load(K.recolhidos); // partes do bloco de palavras que você mi
 let sabidas = load(K.sabidas); // palavras que você já sabe: palavra -> {slot, t}
 let passos = load(K.passos);   // passos do bloco de palavras: "semana-dia" -> {1: true, ...}
 let ligue = load(K.ligue);     // "Ligue as ideias": "semana-i" -> {t: texto, ver: true}
+let adiados = load(K.adiados); // blocos passados para o dia seguinte: "semana-dia-bloco" -> true
+/* Dia novo do ciclo (dez/2026): 0 leitura, 1 palavras, 2 escrita, 3 fala, 4 escuta, 5 gramática (seg e sex).
+   No formato antigo o bloco 2 era o bloco do dia e o 3 a revisão de quarta/domingo. Converte as marcações do ciclo. */
+const NOVO_DO_ANTIGO = [5, 3, 2, 3, 5, 2, 4]; // por dia da semana: para onde vai o antigo bloco 2
+const migrarBlocos = o => {
+  const n = {};
+  for (const k of Object.keys(o)) {
+    const p = k.split('-').map(Number), [w, d, b] = p;
+    if (w < PRE || b <= 1) { n[k] = o[k]; continue; }
+    if (b === 2) n[w + '-' + d + '-' + NOVO_DO_ANTIGO[d]] = o[k];
+  }
+  for (let w = PRE; w < N_SEM; w++) for (let d = 0; d < N_DIA; d++) {
+    const velho = [0, 1, 2].concat(d === 2 || d === 6 ? [3] : []);
+    if (velho.every(b => o[w + '-' + d + '-' + b])) for (let b = 0; b < (d === 0 || d === 4 ? 6 : 5); b++) n[w + '-' + d + '-' + b] = true;
+  }
+  return n;
+};
+if (store.get(K.layout) !== '2') {
+  blocos = migrarBlocos(blocos);
+  for (const id of Object.keys(anot)) {
+    const n = anot[id]; if (!n || n.tipo === 'livre' || n.w < PRE || n.b !== 2) continue;
+    const b = NOVO_DO_ANTIGO[n.d]; if (b === 5) continue;
+    const novo = n.w + '-' + n.d + '-' + b; if (anot[novo]) continue;
+    delete anot[id]; n.id = novo; n.b = b; n.tipo = ['', '', 'diario-e', 'diario-f', 'escuta-c'][b]; anot[novo] = n;
+  }
+  store.set(K.blocos, JSON.stringify(blocos)); store.set(K.anot, JSON.stringify(anot)); store.set(K.layout, '2');
+}
 if (!fimC.check) fimC.check = {};
 if (!fimC.auto) fimC.auto = {};
 const sv = (k, o) => store.set(k, JSON.stringify(o));
@@ -59,16 +86,16 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
 
 /* ---------- dados (carregados de dados/*.json) ---------- */
-let R, V, G, L, M, C, REV, REV_INI, INI, FIM, RES = [], LG = {};
+let R, V, G, L, M, C, REV, REV_INI, INI, FIM, RES = [], LG = {}, DI = {};
 async function carregar() {
   const get = u => fetch('dados/' + u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' (' + r.status + ')'); return r.json(); });
   R = await get('roteiro.json');
-  const [voc, gr, le, ma, ca, rv, res, lg] = await Promise.all([
+  const [voc, gr, le, ma, ca, rv, res, lg, di] = await Promise.all([
     Promise.all(R.arquivos.vocabulario.map(get)), Promise.all(R.arquivos.gramatica.map(get)),
     get(R.arquivos.leitura), get(R.arquivos.materiais), get(R.arquivos.cartoes), get(R.arquivos.revisao),
-    get(R.arquivos.reserva), get(R.arquivos.ligue)
+    get(R.arquivos.reserva), get(R.arquivos.ligue), get(R.arquivos.diario)
   ]);
-  V = voc; G = gr; L = le; M = ma.semanas; C = ca; REV = rv; RES = res.palavras; LG = lg.semanas;
+  V = voc; G = gr; L = le; M = ma.semanas; C = ca; REV = rv; RES = res.palavras; LG = lg.semanas; DI = di.semanas;
   const ri = R.revisaoGramatica.aPartirDe.split('-').map(Number); REV_INI = new Date(ri[0], ri[1] - 1, ri[2]);
   const [y, m, d] = R.inicio.split('-').map(Number); INI = new Date(y, m - 1, d);
   const f = R.fim.split('-').map(Number); FIM = new Date(f[0], f[1] - 1, f[2]);
@@ -85,10 +112,16 @@ const idxHoje = () => diasEntre(INI, hojeD());
 
 /* ---------- progresso ---------- */
 const bk = (w, d, b) => w + '-' + d + '-' + b;
-const isB = (w, d, b) => !!blocos[bk(w, d, b)];
+const isB = (w, d, b) => !!blocos[bk(w, d, b)] || !!adiados[bk(w, d, b)];
 /* quarta e domingo ganham um 4º bloco (revisão de gramática), só a partir da data configurada em roteiro.json */
-const temRevisao = (w, d) => R.revisaoGramatica.dias.includes(d) && dataDia(w, d) >= REV_INI;
-const NB = (w, d) => (temRevisao(w, d) ? 4 : 3);
+const temRevisao = (w, d) => ehPre(w) && R.revisaoGramatica.dias.includes(d) && dataDia(w, d) >= REV_INI;
+/* ciclo: 5 blocos todo dia + gramática na segunda e na sexta */
+const gramDia = (w, d) => (ehPre(w) ? null : R.cicloDia.gramatica[d] || null);
+const NB = (w, d) => (ehPre(w) ? (temRevisao(w, d) ? 4 : 3) : 5 + (gramDia(w, d) ? 1 : 0));
+const anterior = (w, d) => { const i = idxDia(w, d) - 1; return i < PRE * N_DIA ? null : { w: Math.floor(i / N_DIA), d: i % N_DIA }; };
+const proximo = (w, d) => { const i = idxDia(w, d) + 1; return i >= N_SEM * N_DIA ? null : { w: Math.floor(i / N_DIA), d: i % N_DIA }; };
+/* bloco que veio de ontem (passado para hoje); no máximo um dia de atraso */
+const divida = (w, d, b) => { if (ehPre(w)) return null; const p = anterior(w, d); return p && adiados[bk(p.w, p.d, b)] ? p : null; };
 const nB = (w, d) => { let n = 0; for (let b = 0; b < NB(w, d); b++) if (isB(w, d, b)) n++; return n; };
 const completo = (w, d) => nB(w, d) === NB(w, d);
 const completoIdx = i => completo(Math.floor(i / N_DIA), i % N_DIA);
@@ -97,7 +130,12 @@ const wDone = w => R.dias.filter((_, d) => completo(w, d)).length;
 /* semanas preliminares e semanas com os 7 dias feitos saem do menu e da visão geral e ficam em Arquivadas */
 const arquivada = w => ehPre(w) || wDone(w) === N_DIA;
 const arquivadas = () => R.semanas.map((_, i) => i).filter(arquivada);
-const estMin = (w, d) => R.blocosFixos.leitura.min + R.blocosFixos.palavras.min + R.dias[d].bloco.min + (temRevisao(w, d) ? R.revisaoGramatica.min : 0);
+const estMin = (w, d) => (ehPre(w)
+  ? R.blocosFixos.leitura.min + R.blocosFixos.palavras.min + R.dias[d].bloco.min + (temRevisao(w, d) ? R.revisaoGramatica.min : 0)
+  : R.cicloDia.blocos.reduce((s, x, b) => s + x.min * (divida(w, d, b) ? 2 : 1), 0) + (gramDia(w, d) ? gramDia(w, d).min : 0));
+/* nome curto do dia (faixa de dias e cabeçalho) */
+const DIN = (w, d) => R.cicloDia.dinamicas[R.cicloDia.escuta[d]];
+const rotuloDia = (w, d) => (ehPre(w) ? R.dias[d].bloco.nome : gramDia(w, d) ? gramDia(w, d).nome : DIN(w, d).nome);
 function firstUndone(w) { const d = R.dias.findIndex((_, d) => !completo(w, d)); return d < 0 ? 0 : d; }
 function nextUp() { for (let w = PRE; w < N_SEM; w++) for (let d = 0; d < N_DIA; d++) if (!completo(w, d)) return { w, d }; return null; }
 function sequencia() {
@@ -278,7 +316,7 @@ async function revisaAcao(escopo, B) {
 /* ---------- estado de tela ---------- */
 let ui = load(K.ui);
 if (desfez) ui.cw = Number.isInteger(ui.cw) && ui.cw >= 1 ? ui.cw - 1 : undefined;
-let view = ['ov', 'w', 'fim', 'notas', 'nota', 'sabidas', 'arquivo'].includes(ui.view) ? ui.view : 'w';
+let view = ['ov', 'w', 'fim', 'notas', 'nota', 'sabidas', 'arquivo', 'diario'].includes(ui.view) ? ui.view : 'w';
 let nid = typeof ui.nid === 'string' ? ui.nid : null;   // nota aberta
 let soFaltam = !!ui.soFaltam;                           // vocabulário da semana: só as ainda não estudadas
 let cw = Number.isInteger(ui.cw) && ui.cw >= 0 && ui.cw < N_SEM ? ui.cw : null;
@@ -317,18 +355,10 @@ document.addEventListener('toggle', e => {
 
 /* ---------- blocos de cada dia ---------- */
 function bloco(w, d, b) {
+  if (!ehPre(w)) return blocoCiclo(w, d, b);
   if (b === 3) return blocoRevisao(w, d);
   const S = R.semanas[w], dia = R.dias[d];
-  if (b === 0) {
-    const [fk, tit, busca, direto] = L.semanas[w][d], f = L.fontes[fk];
-    const busy = f.q ? f.q.replace('{q}', encodeURIComponent(busca)) : '';
-    const botoes = direto
-      ? link(direto, 'Abrir o artigo') + (busy ? link(busy, 'Buscar outro sobre ' + busca) : '') + link(f.url, 'Abrir fonte')
-      : (busy ? link(busy, 'Buscar “' + busca + '”') : '') + link(f.url, 'Abrir fonte');
-    return { titulo: 'Leitura · ' + R.temasLeitura[d], faixa: String(R.blocosFixos.leitura.faixa), html:
-      `<p class="bdesc">Leia 1 artigo. Tema de hoje: <b>${esc(tit)}</b>.</p>
-       <p class="bdesc">${direto ? 'Artigo de hoje em' : `Procure por ${chip(busca)} em`} ${esc(f.nome)}.</p><div class="links">${botoes}</div>` };
-  }
+  if (b === 0) return blocoLeitura(w, d);
   if (b === 1 && ehNovo(w)) return blocoPalavrasNovo(w, d);
   if (b === 1) {
     const it = itensDia(w, d);
@@ -340,6 +370,7 @@ function bloco(w, d, b) {
   }
   const t = topicoDaSemana(w), tp = G[t], tipo = dia.bloco.tipo;
   const base = { titulo: dia.bloco.nome, faixa: String(dia.bloco.min) };
+  if (tipo === 'gramatica' || tipo === 'revisao') return { ...base, ...blocoGramatica(w, tipo) };
   if (tipo === 'gramatica') {
     const u = ultimaNota(t, 'aula');
     return { ...base, titulo: 'Gramática · ' + tp.titulo, html:
@@ -382,6 +413,76 @@ function bloco(w, d, b) {
   }
   return { ...base, html: `<p class="bdesc">${esc(R.escuta.instrucoes)}</p>${lista('ol', R.escuta.passos)}${matHtml(M[w].dom, 'Material para a transcrição')}` };
 }
+function blocoLeitura(w, d) {
+  const [fk, tit, busca, direto] = L.semanas[w][d], f = L.fontes[fk];
+  const busy = f.q ? f.q.replace('{q}', encodeURIComponent(busca)) : '';
+  const botoes = direto
+    ? link(direto, 'Abrir o artigo') + (busy ? link(busy, 'Buscar outro sobre ' + busca) : '') + link(f.url, 'Abrir fonte')
+    : (busy ? link(busy, 'Buscar “' + busca + '”') : '') + link(f.url, 'Abrir fonte');
+  return { titulo: 'Leitura · ' + R.temasLeitura[d], faixa: String(R.blocosFixos.leitura.faixa), html:
+    `<p class="bdesc">Leia 1 artigo. Tema de hoje: <b>${esc(tit)}</b>.</p>
+     <p class="bdesc">${direto ? 'Artigo de hoje em' : `Procure por ${chip(busca)} em`} ${esc(f.nome)}.</p><div class="links">${botoes}</div>` };
+}
+function blocoGramatica(w, tipo) {
+  const t = topicoDaSemana(w), tp = G[t];
+  if (tipo === 'gramatica') {
+    const u = ultimaNota(t, 'aula');
+    return { titulo: 'Gramática · ' + tp.titulo, html:
+      `<p class="bdesc">Leia a explicação e os exemplos em <b>Gramática da semana</b> e faça o quiz de 10 questões. Ao responder, você vê por que cada alternativa está certa ou errada.</p>
+       <div class="links"><button class="btn primary sm" data-act="quiz" data-a="aula">Fazer o quiz</button>${u ? `<span class="muted">Última nota: ${u.ok}/${u.n}</span>` : ''}</div>` };
+  }
+  const n = errosDoTopico(t), u = ultimaNota(t);
+  return { titulo: 'Gramática · revisão', html:
+    `<p class="bdesc">Faça o quiz de revisão (começa pelas questões que você errou) e refaça as erradas até acertar. Tópico: <b>${esc(tp.titulo)}</b>.</p>
+     <div class="links"><button class="btn primary sm" data-act="quiz" data-a="rev">Quiz de revisão</button><button class="btn ghost sm" data-act="quiz" data-a="erradas" ${n ? '' : 'disabled'}>Refazer as erradas (${n})</button>${u ? `<span class="muted">Última nota: ${u.ok}/${u.n}</span>` : ''}</div>
+     ${mais(`rev-${w}`, 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', w, 0))}` };
+}
+/* ---------- ciclo: um pouco de cada coisa todo dia ---------- */
+const diaDiario = (w, d) => (DI[w] && DI[w][d]) || { e: '', f: [] };
+const MAT_ESCUTA = ['ter', null, 'qui', 'qui', null, 'dom', 'dom']; // material da semana usado em cada dia
+function nucleoCiclo(w, d, b) {
+  const S = R.semanas[w], dd = diaDiario(w, d), tp = G[topicoDaSemana(w)];
+  if (b === 0) return blocoLeitura(w, d);
+  if (b === 2 && d === 5) {
+    const rs = R.cicloDia.resenha;
+    return { titulo: 'Escrita · mini-resenha', html: `<p class="bdesc">${esc(rs.instrucoes)}</p>${lista('ul', rs.estrutura)}
+      <p class="bdesc">Artigos da semana para escolher:</p><div class="chips">${L.semanas[w].slice(0, 6).map(x => chip(x[1])).join('')}</div>` };
+  }
+  if (b === 2) {
+    const e = R.cicloDia.escrita;
+    return { titulo: 'Escrita · diário', html: `<p class="prompt">${esc(dd.e)}</p>
+      <p class="bdesc">Escreva de <b>${e.min} a ${e.max} palavras</b> no seu diário, usando pelo menos <b>${e.palavras} palavras de hoje</b>. Se der, use a gramática da semana (${esc(tp.titulo)}).</p>
+      ${d === 2 ? `<p class="bdesc">Hoje tem também o <b>Ligue as ideias</b>: junte as frases com o conectivo que você escolher.</p><div class="links">${botaoConectivos(w)}</div>${chipsConectivos(w)}${ligueHtml(w)}` : ''}` };
+  }
+  if (b === 3 && d === 3) {
+    const det = S.det;
+    return { titulo: 'Fala · formato DET', html: (det.tipo === 'foto'
+        ? `<p class="bdesc"><span class="tagx">DET</span> <b>Speak about the photo</b></p><p class="bdesc">${esc(det.texto)}</p>`
+        : `<p class="bdesc"><span class="tagx">DET</span> <b>Read, then speak</b></p><p class="prompt">“${esc(det.leia)}”</p><p class="bdesc">${esc(det.texto)}</p>`) +
+      '<p class="bdesc">Grave a resposta no seu diário falado.</p>' };
+  }
+  if (b === 3) {
+    return { titulo: 'Fala · diário falado', html: (d === 1 ? `<p class="bdesc"><b>Antes, 3 minutos de shadowing:</b> repita junto um trecho curto, imitando ritmo e entonação.</p><div class="links">${link(M[w].ter.url, M[w].ter.fonte)}</div>` : '') +
+      `<p class="bdesc">Fale de 1 a 2 minutos sobre estas perguntas (pode gravar no app). Tente usar palavras de hoje.</p>${lista('ul', dd.f)}` };
+  }
+  const k = R.cicloDia.escuta[d], din = R.cicloDia.dinamicas[k], mk = MAT_ESCUTA[d];
+  const mat = mk ? `<p class="bdesc"><b>Sugestão de material:</b> ${esc(M[w][mk].fonte)}. <span class="muted">${esc(M[w][mk].nota)}</span></p><div class="links">${link(M[w][mk].url, 'Abrir')}</div>`
+    : `<p class="bdesc"><b>Material:</b> ${d === 1 ? 'uma música em inglês que você goste' : 'uma cena curta de série ou filme'}. Escolha você.</p><div class="links">${link('https://www.youtube.com/results?search_query=' + encodeURIComponent(d === 1 ? 'english song lyrics' : 'tv series scene english'), 'Buscar no YouTube')}</div>`;
+  return { titulo: 'Escuta · ' + din.nome, html: `<p class="bdesc"><b>${esc(din.nome)}:</b> ${esc(din.resumo)}.</p>${lista('ol', din.passos)}${mat}` };
+}
+function blocoCiclo(w, d, b) {
+  const cfg = R.cicloDia;
+  if (b === 5) { const g = gramDia(w, d); return { ...blocoGramatica(w, g.tipo), faixa: String(g.min) }; }
+  if (b === 1) return blocoPalavrasNovo(w, d);
+  const nu = nucleoCiclo(w, d, b), p = divida(w, d, b);
+  let html = nu.html;
+  if (p) {
+    const pn = nucleoCiclo(p.w, p.d, b);
+    html += `<div class="divida"><p class="bdesc"><span class="tagx">de ontem</span> <b>${esc(pn.titulo)}</b> · ${R.dias[p.d].nome.toLowerCase()}, ${dm(dataDia(p.w, p.d))}. Você passou para hoje, então hoje são os dois.</p>${pn.html}${atalhoNota(p.w, p.d, b)}</div>`;
+  }
+  return { titulo: nu.titulo + (p ? ' · + ontem' : ''), faixa: String(cfg.blocos[b].min * (p ? 2 : 1)), html };
+}
+
 /* ---------- ciclo novo: palavras com estudo ativo ---------- */
 const revelados = new Set();   // palavras com a tradução aberta (só nesta visita)
 const conVistos = new Set();   // semanas em que você já abriu "Ver conectivos da semana"
@@ -428,7 +529,15 @@ function taskHtml(w, d, b) {
   return `<div class="task ${on ? 'on' : ''}">
     <input class="cb" id="${id}" type="checkbox" data-act="bloco" data-a="${b}" ${on ? 'checked' : ''} aria-label="Concluir: ${esc(B.titulo)}">
     <span class="mins${B.faixa.length > 2 ? ' rng' : ''}">${B.faixa}<small>min</small></span>
-    <div class="tx"><label class="btitle" for="${id}">${esc(B.titulo)}</label>${B.html}${atalhoNota(w, d, b)}</div></div>`;
+    <div class="tx"><label class="btitle" for="${id}">${esc(B.titulo)}</label>${B.html}${atalhoNota(w, d, b)}${adiarHtml(w, d, b)}</div></div>`;
+}
+
+function adiarHtml(w, d, b) {
+  if (ehPre(w) || b > 4 || !R.cicloDia.blocos[b].adiavel) return '';
+  const k = bk(w, d, b);
+  if (adiados[k]) return `<p class="adiado">Passado para amanhã: o bloco de amanhã vem com este junto. <button class="btn ghost sm" data-act="adiar" data-a="${b}">Desfazer</button></p>`;
+  if (blocos[k] || !proximo(w, d)) return '';
+  return `<div class="links"><button class="btn ghost sm" data-act="adiar" data-a="${b}">Hoje não dá · passar para amanhã</button></div>`;
 }
 
 /* ---------- menu lateral ---------- */
@@ -445,14 +554,14 @@ function renderSide() {
       return `<button class="nv ${c === N_DIA ? 'full' : ''}" data-act="week" data-a="${i}" ${(view === 'w' || view === 'quiz') && cw === i ? 'aria-current="page"' : ''}><span class="num">${numSem(i)}</span><span class="tt">${esc(w.titulo)}</span><span class="count">${c}/${N_DIA}</span></button>`;
     }).join('') +
     (arquivadas().length ? `<button class="nv" data-act="arquivo" ${view === 'arquivo' || ((view === 'w' || view === 'quiz') && arquivada(cw)) ? 'aria-current="page"' : ''}>${ic('check', '', 16)}<span class="tt">Arquivadas</span><span class="count">${arquivadas().length}</span></button>` : '') +
-    `<div class="nav-label">Caderno</div><button class="nv" data-act="notas" ${view === 'notas' || view === 'nota' ? 'aria-current="page"' : ''}>${ic('note', '', 16)}<span class="tt">Notas e vídeos</span><span class="count">${Object.keys(anot).length}</span></button>` +
+    `<div class="nav-label">Caderno</div><button class="nv" data-act="diario" ${view === 'diario' || (view === 'nota' && anot[nid] && /^diario/.test(anot[nid].tipo)) ? 'aria-current="page"' : ''}>${ic('edit', '', 16)}<span class="tt">Diário</span><span class="count">${Object.values(anot).filter(n => /^diario/.test(n.tipo) && n.texto.trim()).length}</span></button><button class="nv" data-act="notas" ${view === 'notas' || view === 'nota' ? 'aria-current="page"' : ''}>${ic('note', '', 16)}<span class="tt">Notas e vídeos</span><span class="count">${Object.keys(anot).length}</span></button>` +
     `<button class="nv" data-act="sabidas" ${view === 'sabidas' ? 'aria-current="page"' : ''}>${ic('check', '', 16)}<span class="tt">Já sei</span><span class="count">${Object.keys(sabidas).length}</span></button>` +
     `<div class="nav-label">Fim do ciclo</div><button class="nv" data-act="fim" ${view === 'fim' ? 'aria-current="page"' : ''}>${ic('check', '', 16)}<span class="tt">Avaliação final</span></button>`;
   $('#sideCard').innerHTML = `<div class="side-card"><div class="eyebrow">Progresso</div>
     <div class="big">${s.dias}<small>de ${TOTAL_C} dias do ciclo</small></div>
     <div class="bar" role="img" aria-label="${p}% concluído"><i style="width:${p}%"></i></div>
     <div class="mini">sequência ${s.seq} · ${s.pal + s.con} palavras</div>
-    ${nx ? `<div class="t">${nomeSem(nx.w)} · ${R.dias[nx.d].nome}, ${dm(dataDia(nx.w, nx.d))}</div><div class="sd">${esc(R.dias[nx.d].bloco.nome)}</div><button class="btn primary sm" data-act="continue">Continuar ${ic('right', '', 16)}</button>`
+    ${nx ? `<div class="t">${nomeSem(nx.w)} · ${R.dias[nx.d].nome}, ${dm(dataDia(nx.w, nx.d))}</div><div class="sd">${esc(rotuloDia(nx.w, nx.d))}</div><button class="btn primary sm" data-act="continue">Continuar ${ic('right', '', 16)}</button>`
          : `<div class="t">Ciclo completo</div><div class="sd">Faça a avaliação final.</div>`}</div>`;
 }
 
@@ -466,14 +575,14 @@ function renderWeek(anim) {
       <div class="head-meta"><span><b>${c}</b>/${N_DIA} dias feitos</span><span>${esc(S.tema)}</span></div></header>
     <div class="strip" role="group" aria-label="Dias da semana">${R.dias.map((dia, d) => {
       const n = nB(cw, d), pend = pendente(cw, d), eh = idxDia(cw, d) === hj;
-      return `<button class="d ${completo(cw, d) ? 'done' : ''} ${pend ? 'pend' : ''} ${eh ? 'hoje' : ''}" data-act="day" data-a="${d}" aria-pressed="${cd === d}" aria-label="${dia.nome}, ${dm(dataDia(cw, d))}, ${dia.bloco.nome}, ${n} de ${NB(cw, d)} blocos${pend ? ', pendente' : ''}${eh ? ', hoje' : ''}">
-        <b>${dia.abv}</b><span class="f">${esc(dia.bloco.nome)}</span>
+      return `<button class="d ${completo(cw, d) ? 'done' : ''} ${pend ? 'pend' : ''} ${eh ? 'hoje' : ''}" data-act="day" data-a="${d}" aria-pressed="${cd === d}" aria-label="${dia.nome}, ${dm(dataDia(cw, d))}, ${rotuloDia(cw, d)}, ${n} de ${NB(cw, d)} blocos${pend ? ', pendente' : ''}${eh ? ', hoje' : ''}">
+        <b>${dia.abv}</b><span class="f">${esc(rotuloDia(cw, d))}</span>
         <span class="dots">${Array.from({ length: NB(cw, d) }, (_, b) => `<i class="${isB(cw, d, b) ? 'on' : ''}"></i>`).join('')}<span class="m">${pend ? 'pendente' : dm(dataDia(cw, d))}</span></span></button>`;
     }).join('')}</div>`;
 
   const dia = R.dias[cd], ok = completo(cw, cd), last = cw === N_SEM - 1 && cd === N_DIA - 1;
   h += `<div class="cols"><section class="card" id="detail" aria-label="Plano do dia">
-      <div class="dayhead"><div><div class="eyebrow">${dia.nome} · ${dm(dataDia(cw, cd))} · ~${estMin(cw, cd)} min (estimativa)</div><h2>${esc(dia.bloco.nome)}</h2></div>
+      <div class="dayhead"><div><div class="eyebrow">${dia.nome} · ${dm(dataDia(cw, cd))} · ~${estMin(cw, cd)} min (estimativa)</div><h2>${esc(ehPre(cw) ? dia.bloco.nome : 'Diário, palavras e ' + rotuloDia(cw, cd).toLowerCase())}</h2></div>
       <span class="progress-pill">${nB(cw, cd)}/${NB(cw, cd)}</span></div>
       ${pendente(cw, cd) ? '<p class="pendnote">Este dia ficou pendente. Você pode concluir quando quiser, sem bloquear os próximos.</p>' : ''}
       ${Array.from({ length: NB(cw, cd) }, (_, b) => taskHtml(cw, cd, b)).join('')}
@@ -489,11 +598,13 @@ function renderWeek(anim) {
       <section class="card"><div class="eyebrow">Recursos e conteúdos</div><dl class="res">
         <div><dt>Vocabulário</dt><dd>${esc(V[cw].tema)} · ${ehNovo(cw) ? '91 palavras + 14 conectivos' : '63 palavras + 7 conectivos'}</dd></div>
         <div><dt>Leitura</dt><dd>${[...new Set(L.semanas[cw].map(x => x[0]))].map(k => link(L.fontes[k].url, L.fontes[k].nome)).join(' · ')}</dd></div>
-        <div><dt>Shadowing (ter)</dt><dd>${link(M[cw].ter.url, M[cw].ter.fonte)}</dd></div>
+        ${ehPre(cw) ? `<div><dt>Shadowing (ter)</dt><dd>${link(M[cw].ter.url, M[cw].ter.fonte)}</dd></div>
         <div><dt>Shadowing (qui)</dt><dd>${link(M[cw].qui.url, M[cw].qui.fonte)}</dd></div>
         <div><dt>Escuta (dom)</dt><dd>${link(M[cw].dom.url, M[cw].dom.fonte)}</dd></div>
         <div><dt>Fala (ter)</dt><dd>${esc(S.fala)}</dd></div>
-        <div><dt>Escrita (qua)</dt><dd>${esc(S.escrita)}</dd></div>
+        <div><dt>Escrita (qua)</dt><dd>${esc(S.escrita)}</dd></div>`
+        : `<div><dt>Áudio e vídeo</dt><dd>${['ter', 'qui', 'dom'].map(k => link(M[cw][k].url, M[cw][k].fonte)).join(' · ')}</dd></div>
+        <div><dt>Diário</dt><dd><button class="lnk-t" data-act="diario">Abrir o diário</button></dd></div>`}
         <div><dt>Tags no Revisa</dt><dd><span class="mono">ingles-vocab-sem${semNum(cw)}</span>, ${ehNovo(cw) ? '' : `<span class="mono">ingles-conectivo-sem${semNum(cw)}</span>, `} <span class="mono">ingles-gramatica-${esc(tp.slug)}</span></dd></div></dl></section>
     </div></div>`;
 
@@ -713,7 +824,7 @@ function renderOv(anim) {
     : s.dias === 0 ? `Comece pela <em class="hl${anim ? ' draw' : ''}">semana 1</em>.` : `Você está na <em class="hl${anim ? ' draw' : ''}">semana ${semNum(nx.w)}</em>.`;
   const lede = !nx ? 'As 6 semanas do ciclo estão feitas. Faça a avaliação final para decidir o próximo passo.'
     : antes ? `O ciclo começa na segunda, ${dm(INI)}/${INI.getFullYear()}, em ${plural(-hj, 'dia', 'dias')}. Você já pode adiantar a Semana 1, e nenhum dia fica pendente antes do início.`
-    : `${s.dias} de ${TOTAL_C} dias do ciclo feitos${s.pend ? `, ${plural(s.pend, 'pendente', 'pendentes')}` : ''}. Próximo: ${R.dias[nx.d].nome.toLowerCase()}, ${R.dias[nx.d].bloco.nome.toLowerCase()}. Cada dia tem leitura, palavras e um bloco, sempre em ordem livre e com tempo só estimado.`;
+    : `${s.dias} de ${TOTAL_C} dias do ciclo feitos${s.pend ? `, ${plural(s.pend, 'pendente', 'pendentes')}` : ''}. Próximo: ${R.dias[nx.d].nome.toLowerCase()}, ${rotuloDia(nx.w, nx.d).toLowerCase()}. Todo dia tem um pouco de cada coisa: leitura, palavras, escrita, fala e escuta, em blocos curtos. Gramática na segunda e na sexta.`;
   let h = `<div class="page"><header class="page-head"><div>
       <div class="eyebrow">Ciclo ${R.ciclo} · ${dm(dataDia(PRE, 0))}/${dataDia(PRE, 0).getFullYear()} a ${dm(FIM)}/${FIM.getFullYear()} · 6 semanas</div>
       <h1 class="display">${head}</h1><p class="lede">${lede}</p>
@@ -762,8 +873,11 @@ function restoOv() {
       return `<div class="nrow"><span class="nt">${esc(g.titulo)}</span>${spark(n.map(x => x.ok / x.n))}<span class="nn">${u.ok}/${u.n}</span><span class="nm">${plural(n.length, 'tentativa', 'tentativas')} · melhor ${melhor}/${u.n}</span></div>`;
     }).join('') : '<p class="note" style="margin:0">Nenhum quiz feito ainda. A primeira nota aparece depois do quiz de segunda.</p>'}</div>${mais('ov-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}`;
 
-  h += `<div class="sec-head"><h2>Como é cada dia</h2><span class="sp"></span><span class="meta">igual em todas as semanas · tempo é só estimativa · a revisão de gramática (quarta e domingo) vale a partir de ${dm(REV_INI)}</span></div>
-    <div class="card struct">${R.dias.map((dia, d) => `<div class="srow"><b>${dia.nome}</b><span>${esc(dia.bloco.resumo)}</span><span class="parts"><i>Leitura<em>${R.blocosFixos.leitura.faixa}'</em></i><i>Palavras<em>${R.blocosFixos.palavras.faixa}'</em></i><i>${esc(dia.bloco.nome)}<em>${dia.bloco.min}'</em></i>${R.revisaoGramatica.dias.includes(d) ? `<i>${esc(R.revisaoGramatica.nome)}<em>${R.revisaoGramatica.min}'</em></i>` : ''}</span><span class="tot">~${estMin(1, d)} min</span></div>`).join('')}</div></div>`;
+  h += `<div class="sec-head"><h2>Como é cada dia</h2><span class="sp"></span><span class="meta">igual em todas as semanas do ciclo · tempo é só estimativa</span></div>
+    <div class="card struct">${R.dias.map((dia, d) => { const g = R.cicloDia.gramatica[d], din = DIN(PRE, d);
+      const extra = [d === 1 ? 'shadowing antes da fala' : '', d === 2 ? 'Ligue as ideias' : '', d === 3 ? 'fala no formato DET' : '', d === 5 ? 'mini-resenha' : ''].filter(Boolean).join(' · ');
+      return `<div class="srow"><b>${dia.nome}</b><span>Escuta: ${esc(din.nome.toLowerCase())}${extra ? ' · ' + extra : ''}</span><span class="parts">${R.cicloDia.blocos.map(x => `<i>${esc(x.nome.split(' · ')[0])}<em>${x.min}'</em></i>`).join('')}${g ? `<i>${esc(g.nome)}<em>${g.min}'</em></i>` : ''}</span><span class="tot">~${estMin(PRE, d)} min</span></div>`; }).join('')}</div>
+    <p class="note">Sem tempo para algum bloco? Use <b>Hoje não dá · passar para amanhã</b> (leitura, escrita, fala e escuta). O dia não fica pendente, e o bloco de amanhã vem com o de hoje junto, no máximo um dia de atraso.</p></div>`;
   return h;
 }
 
@@ -836,12 +950,14 @@ function renderSabidas() {
 /* ---------- notas e vídeos ---------- */
 const palavrasDe = t => (String(t || '').match(/[A-Za-zÀ-ÿ0-9'’-]+/g) || []).length;
 const TIPOS_NOTA = ['escrita', 'escrita-longa', 'escuta', 'fala', 'fala-det'];
-const tipoDoBloco = (w, d, b) => (b <= 1 || b === 3 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
+const tipoDoBloco = (w, d, b) => (!ehPre(w) ? ([null, null, 'diario-e', 'diario-f', 'escuta-c'][b] || null) : b <= 1 || b === 3 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
 const idNota = (w, d, b) => w + '-' + d + '-' + b;
 const agoraISO = () => new Date().toISOString();
 const salvarAnot = () => sv(K.anot, anot);
 const dataCurta = iso => { const x = new Date(iso); return dm(x) + ' ' + pad(x.getHours()) + ':' + pad(x.getMinutes()); };
 const tamanho = b => (b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
+/* palavra do dia usada no texto: aceita formas como achieved, studies, avoiding */
+const usouPalavra = (txt, p) => new RegExp('(^|[^A-Za-z])' + escRe(p.length > 3 ? p.replace(/(e|y)$/i, '') : p) + '[A-Za-z]{0,4}(?![A-Za-z])', 'i').test(txt);
 const usou = (txt, c) => c.split('…').map(s => s.trim()).filter(Boolean).every(p => new RegExp('(^|[^A-Za-z])' + escRe(p) + '(?![A-Za-z])', 'i').test(txt));
 const ytId = u => {
   try {
@@ -868,6 +984,18 @@ const idb = (() => {
 function modeloNota(w, d, b) {
   const tipo = tipoDoBloco(w, d, b), S = R.semanas[w], dia = R.dias[d];
   const ctx = `${nomeSem(w)} · ${dia.nome}, ${dm(dataDia(w, d))}`;
+  if (tipo === 'diario-e' || tipo === 'diario-f' || tipo === 'escuta-c') {
+    const nu = nucleoCiclo(w, d, b), quando = dia.nome + ', ' + dm(dataDia(w, d));
+    if (tipo === 'diario-e') {
+      const rs = d === 5, e = rs ? R.cicloDia.resenha : R.cicloDia.escrita;
+      return { tipo, ctx, titulo: (rs ? 'Mini-resenha · ' : 'Diário · ') + quando, min: e.min, max: e.max, inicial: '', cab: nu.html.replace(/<div class="ligue">[\s\S]*$/, ''),
+        chips: rs ? null : itensDia(w, d).filter(x => !x.conn).map(x => x.en), palavras: !rs };
+    }
+    if (tipo === 'diario-f') return { tipo, ctx, titulo: 'Diário falado · ' + quando, inicial: 'Pontos que vou falar:\n- \n- \n- \n', cab: nu.html + '<p class="bdesc">Grave de 1 a 2 minutos e guarde o vídeo ao lado.</p>' };
+    const k = R.cicloDia.escuta[d];
+    const ini = { ditado: 'O que eu ouvi:\n\n\nO que era de verdade:\n\n\nPalavras que escaparam:\n', sons: 'Sons que eu ouvi (do meu jeito):\n\n\nO que era na letra ou na legenda:\n\n\nJuntas de palavras para lembrar:\n', shadowing: 'Frases que eu repeti:\n\n\nO que foi difícil de imitar:\n', transcricao: 'O que eu ouvi:\n\n\nTranscrição oficial (cole aqui):\n\n\nDiferenças e palavras novas:\n' }[k];
+    return { tipo, ctx, titulo: 'Escuta · ' + R.cicloDia.dinamicas[k].nome + ' · ' + quando, inicial: ini, cab: nu.html };
+  }
   if (tipo === 'leitura') {
     const [fk, tit] = L.semanas[w][d];
     return { tipo, ctx, titulo: 'Leitura · ' + R.temasLeitura[d], inicial: '1. \n\n2. \n\n3. \n',
@@ -884,10 +1012,10 @@ function modeloNota(w, d, b) {
 }
 function atalhoNota(w, d, b) {
   const tipo = tipoDoBloco(w, d, b); if (!tipo) return '';
-  const n = anot[idNota(w, d, b)], video = tipo === 'fala' || tipo === 'fala-det';
-  const rotulo = n ? 'Abrir a nota' : (video ? 'Escrever e guardar o vídeo no app' : 'Escrever no app');
+  const n = anot[idNota(w, d, b)], video = tipo === 'fala' || tipo === 'fala-det' || tipo === 'diario-f';
+  const rotulo = n ? (tipo === 'diario-e' || tipo === 'diario-f' ? 'Abrir no diário' : 'Abrir a nota') : tipo === 'diario-e' ? 'Escrever no diário' : tipo === 'diario-f' ? 'Gravar no diário falado' : tipo === 'escuta-c' ? 'Anotar no app' : (video ? 'Escrever e guardar o vídeo no app' : 'Escrever no app');
   const info = n ? `<span class="muted">${plural(palavrasDe(n.texto), 'palavra', 'palavras')}${n.videos.length ? ' · ' + plural(n.videos.length, 'vídeo', 'vídeos') : ''}</span>` : '';
-  return `<div class="links"><button class="btn ${n ? 'ghost' : 'primary'} sm" data-act="nota" data-a="${b}">${ic('edit', '', 15)}${rotulo}</button>${info}</div>`;
+  return `<div class="links"><button class="btn ${n ? 'ghost' : 'primary'} sm" data-act="notade" data-a="${w}-${d}-${b}">${ic('edit', '', 15)}${rotulo}</button>${info}</div>`;
 }
 function abrirNotaDoBloco(w, d, b) {
   const id = idNota(w, d, b);
@@ -919,13 +1047,29 @@ function atualizarContagem() {
   if (c) { const car = t.value.length, sem = t.value.replace(/\s/g, '').length; c.textContent = plural(q, 'palavra', 'palavras') + ' · ' + plural(car, 'caractere', 'caracteres'); c.title = `${sem} caracteres sem contar os espaços`; }
   const meta = $('#nmeta');
   if (meta && m.min) { meta.textContent = `meta ${m.min}–${m.max}`; meta.className = 'nmeta ' + (q < m.min ? 'curto' : q > m.max ? 'longo' : 'ok'); }
-  if (m.chips) {
-    const us = m.chips.filter(c2 => usou(t.value, c2));
+    if (m.chips) {
+    const us = m.chips.filter(c2 => (m.palavras ? usouPalavra : usou)(t.value, c2));
     document.querySelectorAll('#nchips .chip').forEach(el => el.classList.toggle('soft', !us.includes(el.dataset.c)));
-    const u = $('#nusados'); if (u) u.textContent = `${us.length} de ${m.chips.length} usados`;
+    const u = $('#nusados'); if (u) u.textContent = `${us.length} de ${m.chips.length} ${m.palavras ? "usadas" : "usados"}`;
   }
 }
 
+function renderDiario() {
+  const fimI = Math.min(Math.max(idxHoje(), PRE * N_DIA), N_SEM * N_DIA - 1), dias = [];
+  for (let i = fimI; i >= PRE * N_DIA; i--) dias.push({ w: Math.floor(i / N_DIA), d: i % N_DIA });
+  const linha = ({ w, d }) => {
+    const ne = anot[idNota(w, d, 2)], nf = anot[idNota(w, d, 3)], dd = diaDiario(w, d), rs = d === 5;
+    const pe = ne ? palavrasDe(ne.texto) : 0, vf = nf ? nf.videos.length : 0;
+    return `<div class="drow"><div class="dq"><span class="nctx">${nomeSem(w)} · ${R.dias[d].nome}, ${dm(dataDia(w, d))}</span>
+      <span class="dt">${esc(rs ? 'Mini-resenha de um artigo da semana' : dd.e)}</span></div>
+      <div class="links"><button class="btn ${ne ? 'ghost' : 'primary'} sm" data-act="notade" data-a="${w}-${d}-2">${ic('edit', '', 15)}${ne ? `Escrita · ${plural(pe, 'palavra', 'palavras')}` : 'Escrever'}</button>
+      <button class="btn ghost sm" data-act="notade" data-a="${w}-${d}-3">${ic('video', '', 15)}${nf ? `Fala${vf ? ' · ' + plural(vf, 'vídeo', 'vídeos') : ' · com notas'}` : 'Falar'}</button></div></div>`;
+  };
+  $('#main').innerHTML = `<div class="page"><header class="page-head"><div>
+      <div class="eyebrow">Caderno</div><h1 class="display">Meu <em class="hl">diário</em></h1>
+      <p class="lede">Todo dia: um textinho sobre o tema do dia, usando as palavras que você aprendeu, e um diário falado sobre outras perguntas. Tudo fica guardado aqui, do dia mais recente para o mais antigo.</p></div></header>
+    <div class="card dlist">${dias.map(linha).join('')}</div></div>`;
+}
 function renderNotas() {
   const todas = Object.values(anot);
   $('#main').innerHTML = `<div class="page"><header class="page-head"><div>
@@ -965,14 +1109,14 @@ function renderNota() {
   const n = anot[nid]; if (!n) { view = 'notas'; return renderNotas(); }
   const livre = n.tipo === 'livre', m = livre ? {} : modeloNota(n.w, n.d, n.b);
   $('#main').innerHTML = `<div class="page nota"><header class="page-head"><div>
-      <div class="eyebrow">${esc(ctxNota(n))}${livre ? '' : ' · ' + esc(R.dias[n.d].bloco.nome)}</div>
+      <div class="eyebrow">${esc(ctxNota(n))}${livre ? '' : ' · ' + esc(ehPre(n.w) ? R.dias[n.d].bloco.nome : bloco(n.w, n.d, n.b).titulo)}</div>
       ${livre ? `<input class="ntit" id="ntit" value="${esc(n.titulo)}" aria-label="Título da nota">` : `<h1 class="display sm">${titleHl(n.titulo)}</h1>`}</div>
       <div class="head-meta">${livre ? '' : `<button class="btn ghost sm" data-act="notadia">${ic('left', '', 15)}Voltar ao dia</button>`}<button class="btn ghost sm" data-act="notas">Todas as notas</button></div></header>
     <div class="cols"><section class="card">${m.cab ? `<div class="ncab">${m.cab}</div>` : ''}
       <textarea id="nt" class="nt" spellcheck="true" lang="en" placeholder="Escreva aqui…" aria-label="Texto da nota">${esc(n.texto)}</textarea>
       <div class="nbar"><span id="nwc"></span><span id="nmeta" class="nmeta"></span><span id="nsalvo" class="muted">Salvo</span></div>
       <div class="actions"><button class="btn ghost sm" data-act="notacopiar">${ic('copy', '', 15)}Copiar texto</button><button class="btn ghost sm" data-act="notatxt">${ic('down', '', 15)}.txt</button><button class="btn ghost sm" data-act="notaexcluir">${ic('trash', '', 15)}${confNota ? 'Confirmar: apagar nota e vídeos' : 'Excluir nota'}</button></div></section>
-    <div class="stack">${m.chips && ehNovo(n.w) && !conVistos.has(n.w) ? `<section class="card"><div class="eyebrow">Conectivos da semana</div><p class="bdesc" style="margin-top:10px">Escreva primeiro, escolhendo sozinha. Depois abra a lista para comparar.</p><div class="links">${botaoConectivos(n.w)}</div></section>` : ''}${m.chips && (!ehNovo(n.w) || conVistos.has(n.w)) ? `<section class="card"><div class="eyebrow">Conectivos da semana · <span id="nusados"></span></div><div class="chips" id="nchips" style="margin-top:10px">${m.chips.map(c => `<span class="chip soft" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div></section>` : ''}${videosHtml(n)}</div></div></div>`;
+    <div class="stack">${m.palavras ? `<section class="card"><div class="eyebrow">Palavras de hoje · <span id="nusados"></span></div><p class="bdesc" style="margin-top:8px">Use pelo menos ${R.cicloDia.escrita.palavras}. As usadas ficam marcadas.</p><div class="chips" id="nchips">${m.chips.map(c => `<span class="chip soft" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div></section>` : ''}${m.chips && !m.palavras && ehNovo(n.w) && !conVistos.has(n.w) ? `<section class="card"><div class="eyebrow">Conectivos da semana</div><p class="bdesc" style="margin-top:10px">Escreva primeiro, escolhendo sozinha. Depois abra a lista para comparar.</p><div class="links">${botaoConectivos(n.w)}</div></section>` : ''}${m.chips && !m.palavras && (!ehNovo(n.w) || conVistos.has(n.w)) ? `<section class="card"><div class="eyebrow">Conectivos da semana · <span id="nusados"></span></div><div class="chips" id="nchips" style="margin-top:10px">${m.chips.map(c => `<span class="chip soft" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div></section>` : ''}${videosHtml(n)}</div></div></div>`;
 }
 function liberarUrls() { (liberarUrls.l || []).forEach(u => URL.revokeObjectURL(u)); liberarUrls.l = []; }
 async function montarVideos() {
@@ -1043,7 +1187,7 @@ function draw(moved) {
   const a = document.activeElement;
   const key = a && a.dataset && a.dataset.act ? [a.dataset.act, a.dataset.a, a.dataset.b] : null;
   renderSide();
-  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else if (view === 'notas') renderNotas(); else if (view === 'nota') renderNota(); else if (view === 'drill') renderDrill(); else if (view === 'sabidas') renderSabidas(); else if (view === 'arquivo') renderArquivo(); else renderWeek(moved);
+  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else if (view === 'notas') renderNotas(); else if (view === 'nota') renderNota(); else if (view === 'drill') renderDrill(); else if (view === 'sabidas') renderSabidas(); else if (view === 'arquivo') renderArquivo(); else if (view === 'diario') renderDiario(); else renderWeek(moved);
   if (view === 'nota') { montarVideos(); atualizarContagem(); }
   if (view === 'drill') armarDrill();
   saveUI();
@@ -1069,7 +1213,7 @@ function paintTheme() { const d = curDark(); $('#themeBtn').innerHTML = `${ic(d 
 
 /* ---------- backup e restauração do progresso ---------- */
 function backup() {
-  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 6, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC, anotacoes: anot, revisoes: revs, errosRevisao: errosRev, cards, trocas, sabidas, passos, ligue }, null, 2));
+  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 6, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC, anotacoes: anot, revisoes: revs, errosRevisao: errosRev, cards, trocas, sabidas, passos, ligue, adiados, layout: 2 }, null, 2));
   toast('Backup salvo');
 }
 $('#file').addEventListener('change', e => {
@@ -1080,7 +1224,8 @@ $('#file').addEventListener('change', e => {
       const j = JSON.parse(r.result);
       if (!j || j.app !== 'roteiro-ingles' || !j.blocos) throw new Error('formato');
       let n = 0;
-      for (const k of Object.keys(j.blocos)) if (/^[0-7]-[0-6]-[0-3]$/.test(k) && j.blocos[k] === true) { if (!blocos[k]) n++; blocos[k] = true; }
+      const jb = j.layout === 2 ? j.blocos : migrarBlocos(j.blocos);
+      for (const k of Object.keys(jb)) if (/^[0-7]-[0-6]-[0-5]$/.test(k) && jb[k] === true) { if (!blocos[k]) n++; blocos[k] = true; }
       for (const s of Object.keys(j.notas || {})) {
         const atual = notas[s] = notas[s] || [];
         (j.notas[s] || []).forEach(x => { if (x && typeof x.t === 'string' && !atual.some(y => y.t === x.t)) atual.push({ t: x.t, m: String(x.m), ok: +x.ok, n: +x.n }); });
@@ -1117,7 +1262,8 @@ $('#file').addEventListener('change', e => {
       if (obj(j.trocas)) for (const k of Object.keys(j.trocas)) if (/^[0-7]-[0-6]-\d+$/.test(k) && typeof j.trocas[k] === 'string' && daReserva(j.trocas[k])) trocas[k] = j.trocas[k];
       if (obj(j.passos)) for (const k of Object.keys(j.passos)) if (/^[0-7]-[0-6]$/.test(k) && obj(j.passos[k])) { const p = passos[k] = passos[k] || {}; for (const n of Object.keys(j.passos[k])) if (j.passos[k][n] === true && (/^[1-4]$/.test(n) || /^w:.{1,60}$/.test(n))) p[n] = true; }
       if (obj(j.ligue)) for (const k of Object.keys(j.ligue)) if (/^[0-7]-\d+$/.test(k) && obj(j.ligue[k]) && !(ligue[k] && ligue[k].t)) ligue[k] = { t: String(j.ligue[k].t || ''), ver: !!j.ligue[k].ver };
-      [[K.cards, cards], [K.sabidas, sabidas], [K.trocas, trocas], [K.passos, passos], [K.ligue, ligue]].forEach(([k, o]) => sv(k, o));
+      if (j.layout === 2 && j.adiados && typeof j.adiados === 'object') for (const k of Object.keys(j.adiados)) if (/^[2-7]-[0-6]-[0-4]$/.test(k) && j.adiados[k] === true && !blocos[k]) adiados[k] = true;
+      [[K.cards, cards], [K.sabidas, sabidas], [K.trocas, trocas], [K.passos, passos], [K.ligue, ligue], [K.adiados, adiados]].forEach(([k, o]) => sv(k, o));
       salvarAnot();
       saveAll(); draw();
       toast([n ? plural(n, 'bloco restaurado', 'blocos restaurados') : '', nn ? plural(nn, 'nota restaurada', 'notas restauradas') : '', semArq ? plural(semArq, 'vídeo de arquivo não vem no backup', 'vídeos de arquivo não vêm no backup') : ''].filter(Boolean).join(' · ') || 'Nada novo para restaurar');
@@ -1143,6 +1289,15 @@ document.addEventListener('click', e => {
     case 'fim': view = 'fim'; draw(true); break;
     case 'sabidas': view = 'sabidas'; draw(true); break;
     case 'arquivo': view = 'arquivo'; draw(true); break;
+    case 'diario': view = 'diario'; draw(true); break;
+    case 'notade': { const [w2, d2, b2] = String(A).split('-').map(Number); abrirNotaDoBloco(w2, d2, b2); break; }
+    case 'adiar': {
+      const k = bk(cw, cd, x);
+      if (adiados[k]) { delete adiados[k]; toast('Voltou para hoje'); }
+      else { adiados[k] = true; delete blocos[k]; toast(completo(cw, cd) ? 'Passado para amanhã. Dia concluído!' : 'Passado para amanhã: o bloco de amanhã vem com este junto'); }
+      sv(K.adiados, adiados); sv(K.blocos, blocos); draw();
+      break;
+    }
     case 'desfazer': desfazerSabida(A); break;
     case 'jasei': trocarPalavra(A); break;
     case 'revelar': if (revelados.has(A)) revelados.delete(A); else revelados.add(A); draw(); break;
@@ -1172,15 +1327,15 @@ document.addEventListener('click', e => {
     case 'day': cd = x; draw(); break;
     case 'bloco': {
       const k = bk(cw, cd, x), antes = completo(cw, cd);
-      if (blocos[k]) delete blocos[k]; else blocos[k] = true;
+      if (adiados[k]) { delete adiados[k]; blocos[k] = true; sv(K.adiados, adiados); } else if (blocos[k]) delete blocos[k]; else blocos[k] = true;
       sv(K.blocos, blocos); draw();
       if (!antes && completo(cw, cd)) toast('Dia concluído. Bom estudo!');
       break;
     }
     case 'toggle': {
       const ok = !completo(cw, cd);
-      for (let b = 0; b < NB(cw, cd); b++) { if (ok) blocos[bk(cw, cd, b)] = true; else delete blocos[bk(cw, cd, b)]; }
-      sv(K.blocos, blocos); draw(); toast(ok ? 'Dia concluído. Bom estudo!' : 'Dia desmarcado');
+      for (let b = 0; b < NB(cw, cd); b++) { if (ok) blocos[bk(cw, cd, b)] = true; else { delete blocos[bk(cw, cd, b)]; delete adiados[bk(cw, cd, b)]; } }
+      sv(K.blocos, blocos); sv(K.adiados, adiados); draw(); toast(ok ? 'Dia concluído. Bom estudo!' : 'Dia desmarcado');
       break;
     }
     case 'next': if (cd < N_DIA - 1) { cd++; draw(); } else if (cw < N_SEM - 1) goWeek(cw + 1, 0); break;
@@ -1246,7 +1401,7 @@ document.addEventListener('click', e => {
     case 'import': $('#file').click(); break;
     case 'reset': $('#resetAsk').hidden = false; break;
     case 'resetNo': $('#resetAsk').hidden = true; break;
-    case 'resetYes': blocos = {}; notas = {}; erros = {}; gram = {}; revs = {}; errosRev = {}; passos = {}; fimC = { check: {}, auto: {} }; saveAll(); sv(K.passos, passos); $('#resetAsk').hidden = true; Q = null; view = 'ov'; draw(true); toast('Progresso zerado'); break;
+    case 'resetYes': blocos = {}; notas = {}; erros = {}; gram = {}; revs = {}; errosRev = {}; passos = {}; adiados = {}; fimC = { check: {}, auto: {} }; saveAll(); sv(K.passos, passos); sv(K.adiados, adiados); $('#resetAsk').hidden = true; Q = null; view = 'ov'; draw(true); toast('Progresso zerado'); break;
     case 'install': if (deferred) { deferred.prompt(); deferred = null; $('#installBtn').hidden = true; } break;
   }
 });

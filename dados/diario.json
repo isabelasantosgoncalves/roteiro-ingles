@@ -1,0 +1,323 @@
+{
+  "aviso": "Temas do Diário do ciclo 1. Para cada semana (índice 2 a 7), um item por dia (segunda a domingo). e = tema da escrita; f = perguntas do diário falado. Sábado não tem e (a escrita é a mini-resenha) e quinta não tem f (a fala é no formato DET da semana).",
+  "semanas": {
+    "2": [
+      {
+        "e": "Write about something you were doing yesterday when something unexpected happened. What were you doing, and what happened?",
+        "f": [
+          "What did you do this morning, step by step?",
+          "What is something you managed to finish this week?",
+          "What usually makes you give up on a task?"
+        ]
+      },
+      {
+        "e": "Describe a moment this week when you had to make a quick decision. What were you doing at that moment?",
+        "f": [
+          "Tell me about a habit you want to build. Why?",
+          "What do you do when you feel stuck in your studies?",
+          "Who helps you the most when you need advice?"
+        ]
+      },
+      {
+        "e": "Write about a time you tried to avoid something (a task, a person, a conversation). What happened in the end?",
+        "f": [
+          "Describe your study space. What would you change in it?",
+          "What did you learn this week that surprised you?",
+          "What do you do to relax after a long day?"
+        ]
+      },
+      {
+        "e": "Write about the last time you lost or forgot something important. Where were you and what were you doing?",
+        "f": []
+      },
+      {
+        "e": "Describe a small achievement from this week. What did you do, and how did you feel while you were doing it?",
+        "f": [
+          "What was the best part of your week so far?",
+          "What is something you keep postponing? Why?",
+          "If you had a free day tomorrow, how would you spend it?"
+        ]
+      },
+      {
+        "f": [
+          "What did you do last Saturday?",
+          "Describe a place in your city you like to visit.",
+          "What were you doing at this time yesterday?"
+        ]
+      },
+      {
+        "e": "Look back at your week: what were you doing on Monday at this time, and what has changed since then?",
+        "f": [
+          "Tell the story of your week in one minute.",
+          "What was the hardest moment of the week?",
+          "What do you want to do differently next week?"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "e": "Write about a person you have known for a long time. How did you meet, and what have you shared since then?",
+        "f": [
+          "Who is someone you have always admired? Why?",
+          "Have you ever lost touch with a good friend? What happened?",
+          "How do you show people that you care about them?"
+        ]
+      },
+      {
+        "e": "Describe a feeling you have had a lot this week (stress, joy, worry, pride…). What caused it?",
+        "f": [
+          "What makes you laugh the most?",
+          "Have you ever had to apologize for something? Tell the story.",
+          "What do you do when you feel anxious?"
+        ]
+      },
+      {
+        "e": "Write about a misunderstanding you have had with someone. How did you solve it (or have you solved it yet)?",
+        "f": [
+          "Describe your family in a few sentences.",
+          "What is something your family has taught you?",
+          "Have you ever been homesick? When?"
+        ]
+      },
+      {
+        "e": "Write about something you have just done for the first time, or something you have never done but want to do.",
+        "f": []
+      },
+      {
+        "e": "Describe a conversation that made you think this week. Who was it with, and what have you thought about since?",
+        "f": [
+          "What qualities do you look for in a friend?",
+          "Have you ever made a friend online? Tell me about it.",
+          "What is the kindest thing someone has done for you?"
+        ]
+      },
+      {
+        "f": [
+          "Who do you usually spend your weekends with?",
+          "Have you ever had a big argument with a friend? How did it end?",
+          "Describe someone who always makes you feel better."
+        ]
+      },
+      {
+        "e": "Write about your week: what have you already done that you planned, and what haven't you done yet?",
+        "f": [
+          "How have you felt this week, in general?",
+          "Who did you spend the most time with?",
+          "What are you grateful for this week?"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "e": "Write about your studies this year: what have you learned so far, and what did you find hardest at the beginning?",
+        "f": [
+          "What subject do you enjoy the most? Why?",
+          "How do you organize your study time?",
+          "What job would you like to have in ten years?"
+        ]
+      },
+      {
+        "e": "Describe your typical study day. What have you changed in your routine recently, and why?",
+        "f": [
+          "Have you ever worked or volunteered? What did you do?",
+          "What is the most useful skill you have learned outside school?",
+          "Do you prefer studying alone or in a group? Why?"
+        ]
+      },
+      {
+        "e": "Write about a teacher or mentor who has influenced you. What did they do, and what have you learned from them?",
+        "f": [
+          "Describe a project you are proud of.",
+          "What do you do when you have too much to do?",
+          "How do you deal with deadlines?"
+        ]
+      },
+      {
+        "e": "Write about a mistake you made in your studies. What happened, and what have you done differently since?",
+        "f": []
+      },
+      {
+        "e": "Describe your plans for studying abroad. What have you already done for your applications, and what is still missing?",
+        "f": [
+          "Why do you want to study abroad?",
+          "What do you think university life will be like?",
+          "What scares you and what excites you about it?"
+        ]
+      },
+      {
+        "f": [
+          "What have you done this weekend so far?",
+          "Describe the perfect place to study.",
+          "What have you learned outside school this year?"
+        ]
+      },
+      {
+        "e": "Write about your week: what did you study, what have you finished and what will you focus on next week?",
+        "f": [
+          "What was your most productive moment this week?",
+          "What distracted you the most?",
+          "Give yourself one piece of advice for next week."
+        ]
+      }
+    ],
+    "5": [
+      {
+        "e": "Write about your plans for this week. What are you going to do for your health, and what will probably be difficult?",
+        "f": [
+          "Describe what you usually eat on a normal day.",
+          "How much do you sleep? Is it enough?",
+          "What kind of exercise do you enjoy?"
+        ]
+      },
+      {
+        "e": "Describe how you felt physically today: your energy, your sleep, your body. What will you do to feel better tomorrow?",
+        "f": [
+          "What do you do when you get sick?",
+          "Have you ever broken a bone or had an injury? What happened?",
+          "What is a healthy habit you are going to start soon?"
+        ]
+      },
+      {
+        "e": "Write about your evening routine. What are you doing tonight, and how are you going to prepare for tomorrow?",
+        "f": [
+          "Describe your perfect weekend.",
+          "How do you take care of your mental health?",
+          "What will your life look like in five years?"
+        ]
+      },
+      {
+        "e": "Write about a time you felt really tired or sick. What happened, and what will you do differently next time?",
+        "f": []
+      },
+      {
+        "e": "Describe your plans for the weekend. Who are you meeting, and what are you going to do?",
+        "f": [
+          "What does a healthy life mean to you?",
+          "Do you think people today are healthier than in the past?",
+          "What is one thing you will change in your routine next month?"
+        ]
+      },
+      {
+        "f": [
+          "What are you going to eat today?",
+          "Describe a sport or activity you would like to try.",
+          "How are you going to rest this weekend?"
+        ]
+      },
+      {
+        "e": "Write about your week: how did you take care of yourself, and what will you do better next week?",
+        "f": [
+          "How did you sleep this week?",
+          "What was the healthiest thing you did?",
+          "What are you going to do tomorrow morning?"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "e": "Compare your life today with your life five years ago. What is easier, harder or better now?",
+        "f": [
+          "Which app do you use the most? Why?",
+          "Is your phone more useful or more distracting? Explain.",
+          "What technology could you not live without?"
+        ]
+      },
+      {
+        "e": "Write about how you used technology today, from morning to night. Which moment was the most useful, and which was the biggest waste of time?",
+        "f": [
+          "Do you think artificial intelligence helps or hurts students?",
+          "What is the best invention of the last 20 years?",
+          "How do you check if information online is true?"
+        ]
+      },
+      {
+        "e": "Compare two ways of studying (for example, on paper and on a screen). Which one works better for you, and why?",
+        "f": [
+          "How has social media changed friendships?",
+          "Would you like to live without the internet for a week? Why?",
+          "What problem in your city could technology solve?"
+        ]
+      },
+      {
+        "e": "Write about a science topic that you find interesting. Why is it more interesting than other topics?",
+        "f": []
+      },
+      {
+        "e": "Describe the biggest problem in your city or country today. Is it worse or better than it was a few years ago?",
+        "f": [
+          "What is the most important scientific discovery, in your opinion?",
+          "Are people today more or less connected than in the past?",
+          "What job do you think robots will never do?"
+        ]
+      },
+      {
+        "f": [
+          "Which is better for you: weekends at home or out? Why?",
+          "Describe the most useful app on your phone.",
+          "What was the most interesting video you watched recently?"
+        ]
+      },
+      {
+        "e": "Write about your week: what was the best, the worst and the most surprising moment?",
+        "f": [
+          "How much time did you spend on screens this week?",
+          "What did you learn about science or technology?",
+          "What would you like to learn next?"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "e": "Write about a rule (at home, at school or in society) that you think should change. What should be different, and why?",
+        "f": [
+          "What should every student do before going to university?",
+          "Do you have to do anything you don't like every day? What?",
+          "What advice would you give to a friend who is moving abroad?"
+        ]
+      },
+      {
+        "e": "Write about a trip you would like to take. What must you plan, and what should you avoid?",
+        "f": [
+          "Describe the best trip you have ever taken.",
+          "Do you prefer traveling alone or with friends? Why?",
+          "What must you always take when you travel?"
+        ]
+      },
+      {
+        "e": "Give your opinion: should students have to learn a second language at school? Give two reasons and one example.",
+        "f": [
+          "What is a common opinion that you disagree with?",
+          "How do you react when someone disagrees with you?",
+          "Should people always say what they think? Why or why not?"
+        ]
+      },
+      {
+        "e": "Write about what you have to do before your study abroad starts. What must you do first, and what should you not forget?",
+        "f": []
+      },
+      {
+        "e": "Give your opinion: is it better to live in a big city or in a small town? Defend your side and answer one argument against it.",
+        "f": [
+          "What should a good leader do?",
+          "What do you have to improve in your English before the DET?",
+          "What would you tell yourself at the start of this cycle?"
+        ]
+      },
+      {
+        "f": [
+          "Which country would you most like to visit? Why?",
+          "What should tourists know about Brazil?",
+          "What do you have to pack for a long trip?"
+        ]
+      },
+      {
+        "e": "Look back at the whole cycle: what have you learned, what should you keep doing and what must change in the next cycle?",
+        "f": [
+          "How has your English changed in these six weeks?",
+          "What was your favorite part of the cycle?",
+          "What will you do differently in the next cycle?"
+        ]
+      }
+    ]
+  }
+}
