@@ -572,3 +572,7 @@ h1, h2, h3, p { margin: 0; }
 .rec:not([open]) summary::after { content: "+"; }
 .rec summary .muted { font-weight: 400; }
 .recc > :first-child { margin-top: 6px; }
+/* caixinha de cada palavra */
+.wrh .cb { flex: none; margin: 0; }
+.wr label.en { cursor: pointer; }
+.wr.feita label.en { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }

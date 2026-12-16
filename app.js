@@ -395,32 +395,19 @@ function promptCorrecao(w, d) {
   if (!fr.length) return '';
   return 'Corrija as minhas frases em inglês abaixo. Para cada uma: aponte o erro (se houver), explique em poucas palavras e diga se a frase soa natural. Não reescreva tudo: mude só o necessário.\n\n' + fr.map((x, i) => `${i + 1}. (${x.en}) ${x.f}`).join('\n');
 }
-function linhaPalavra(x) {
-  const aberta = revelados.has(x.en), ipa = C.ipa && C.ipa[x.en];
-  return `<div class="wr${x.conn ? ' conn' : ''}"><div class="wrh"><span class="en">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}</span>${x.troca ? '<span class="tagx">da reserva</span>' : ''}
+function linhaPalavra(x, w, d) {
+  const aberta = revelados.has(x.en), ipa = C.ipa && C.ipa[x.en], feita = !!passosDe(w, d)['w:' + x.en], id = 'pf-' + x.slot;
+  return `<div class="wr${x.conn ? ' conn' : ''}${feita ? ' feita' : ''}"><div class="wrh"><input class="cb" type="checkbox" id="${id}" data-act="pfeita" data-a="${esc(x.en)}" ${feita ? 'checked' : ''} aria-label="Estudei ${esc(x.en)}"><label class="en" for="${id}">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}</label>${x.troca ? '<span class="tagx">da reserva</span>' : ''}
     <span class="wra"><a class="btn ghost sm" href="${esc(cambridge(x.en))}" target="_blank" rel="noopener noreferrer">Cambridge${ic('ext', '', 13)}</a><button class="btn ghost sm" data-act="revelar" data-a="${esc(x.en)}" aria-expanded="${aberta}">${aberta ? 'Esconder' : 'Revelar'}</button>${x.conn ? '' : `<button class="btn ghost sm" data-act="jasei" data-a="${x.slot}">Já sei — trocar</button>`}</span></div>
     ${aberta ? `<div class="wrv"><span class="cl">${x.conn ? 'conectivo' : esc(CL[x.cl] || x.cl)}${ipa ? ' · /' + esc(ipa) + '/' : ''}</span><span class="pt">${esc(x.pt)}</span><span class="ex">${esc(x.ex)}</span></div>` : ''}</div>`;
 }
-function passoHtml(w, d, k, titulo, corpo) {
-  const on = !!passosDe(w, d)[k], id = 'ps-' + k;
-  return `<div class="passo${on ? ' on' : ''}"><input class="cb" type="checkbox" id="${id}" data-act="passo" data-a="${k}" ${on ? 'checked' : ''}><div><label class="ptit" for="${id}">${k}. ${titulo}</label>${corpo}</div></div>`;
-}
 function blocoPalavrasNovo(w, d) {
   const it = itensDia(w, d), pal = it.filter(x => !x.conn), con = it.filter(x => x.conn);
-  const nFeitos = it.filter(x => { const c = cards[x.en] || {}; return String(c.f || '').trim() && String(c.v || '').trim(); }).length;
-  const campos = it.map(x => { const c = cards[x.en] || {}; return `<div class="cf"><span class="en">${esc(x.en)}</span>
-      <label>Sua frase (frente do card)<textarea rows="2" data-card="${esc(x.en)}" data-f="f" lang="en" spellcheck="true" placeholder="Escreva uma frase sua com ${esc(x.en)}">${esc(c.f || '')}</textarea></label>
-      <label>Verso do card<input type="text" data-card="${esc(x.en)}" data-f="v" value="${esc(c.v || '')}" placeholder="Ex.: a palavra, o sentido e uma dica sua"></label></div>`; }).join('');
+  const nOk = it.filter(x => passosDe(w, d)['w:' + x.en]).length;
   return { titulo: 'Palavras do dia', faixa: R.blocosFixos.palavras.faixa, html:
-    `<p class="bdesc">${pal.length} palavras e ${con.length} conectivos. Aparece só o inglês: a tradução, a classe e o exemplo ficam em <b>Revelar</b>. Se já souber uma palavra, use <b>Já sei — trocar</b>.</p>
-     ${recolhe('lista', `Lista de palavras <span class="muted">${pal.length} + ${con.length}</span>`, `<div class="wlist">${pal.map(linhaPalavra).join('')}</div>
-     <div class="wlist">${con.map(linhaPalavra).join('')}</div>`)}
-     ${recolhe('passos', 'Passos de estudo', `<div class="passos">
-     ${passoHtml(w, d, 1, 'Pesquisar', '<p class="bdesc">Abra cada palavra no Cambridge (botões acima) e leia o significado e os exemplos.</p>')}
-     ${passoHtml(w, d, 2, 'Usar em voz alta com IA', '<p class="bdesc">Copie o prompt, cole numa IA e responda falando (ou digitando) usando as palavras.</p><div class="links"><button class="btn primary sm" data-act="promptconv">' + ic('copy', '', 15) + 'Copiar prompt de conversa</button></div>')}
-     ${passoHtml(w, d, 3, 'Criar os próprios cards', `<p class="bdesc">Para cada palavra, escreva uma frase sua (frente) e o verso do card. O app salva e exporta para o Revisa. <span class="muted">${nFeitos} de ${it.length} prontos.</span></p>${mais(`cards-${w}-${d}`, 'Escrever os cards', `<div class="cfs">${campos}</div>${botoesRevisa('dia', w, d)}`)}`)}
-     ${passoHtml(w, d, 4, 'Pedir correção <span class="muted">(opcional)</span>', '<p class="bdesc">Junta as suas frases num prompt que pede para a IA corrigir, apontar o erro e dizer se soa natural, sem reescrever tudo.</p><div class="links"><button class="btn ghost sm" data-act="promptcorr">' + ic('copy', '', 15) + 'Copiar prompt de correção</button></div>')}
-     </div>`)}` };
+    `<p class="bdesc">${pal.length} palavras e ${con.length} conectivos. Marque cada palavra quando terminar; com todas marcadas, o bloco se conclui sozinho. Para estudar tudo de uma vez, marque direto <b>Palavras do dia</b>. A tradução fica em <b>Revelar</b>; se já souber uma palavra, use <b>Já sei — trocar</b>.</p>
+     ${recolhe('lista', `Lista de palavras <span class="muted">${nOk} de ${it.length} feitas</span>`, `<div class="wlist">${pal.map(x => linhaPalavra(x, w, d)).join('')}</div>
+     <div class="wlist">${con.map(x => linhaPalavra(x, w, d)).join('')}</div>`)}` };
 }
 function botaoConectivos(w) {
   return `<button class="btn ghost sm" data-act="vercon" data-a="${w}" aria-expanded="${conVistos.has(w)}">${conVistos.has(w) ? 'Esconder conectivos da semana' : 'Ver conectivos da semana'}</button>`;
@@ -1128,7 +1115,7 @@ $('#file').addEventListener('change', e => {
       if (obj(j.cards)) for (const k of Object.keys(j.cards)) { const x = j.cards[k]; if (obj(x) && (!cards[k] || String(cards[k].t || '') < String(x.t || ''))) cards[k] = { f: String(x.f || ''), v: String(x.v || ''), t: String(x.t || '') }; }
       if (obj(j.sabidas)) for (const k of Object.keys(j.sabidas)) { const x = j.sabidas[k]; if (obj(x) && /^[0-7]-[0-6]-\d+$/.test(x.slot) && !sabidas[k]) sabidas[k] = { slot: x.slot, t: String(x.t || '') }; }
       if (obj(j.trocas)) for (const k of Object.keys(j.trocas)) if (/^[0-7]-[0-6]-\d+$/.test(k) && typeof j.trocas[k] === 'string' && daReserva(j.trocas[k])) trocas[k] = j.trocas[k];
-      if (obj(j.passos)) for (const k of Object.keys(j.passos)) if (/^[0-7]-[0-6]$/.test(k) && obj(j.passos[k])) { const p = passos[k] = passos[k] || {}; for (const n of [1, 2, 3, 4]) if (j.passos[k][n] === true) p[n] = true; }
+      if (obj(j.passos)) for (const k of Object.keys(j.passos)) if (/^[0-7]-[0-6]$/.test(k) && obj(j.passos[k])) { const p = passos[k] = passos[k] || {}; for (const n of Object.keys(j.passos[k])) if (j.passos[k][n] === true && (/^[1-4]$/.test(n) || /^w:.{1,60}$/.test(n))) p[n] = true; }
       if (obj(j.ligue)) for (const k of Object.keys(j.ligue)) if (/^[0-7]-\d+$/.test(k) && obj(j.ligue[k]) && !(ligue[k] && ligue[k].t)) ligue[k] = { t: String(j.ligue[k].t || ''), ver: !!j.ligue[k].ver };
       [[K.cards, cards], [K.sabidas, sabidas], [K.trocas, trocas], [K.passos, passos], [K.ligue, ligue]].forEach(([k, o]) => sv(k, o));
       salvarAnot();
@@ -1161,6 +1148,14 @@ document.addEventListener('click', e => {
     case 'revelar': if (revelados.has(A)) revelados.delete(A); else revelados.add(A); draw(); break;
     case 'vercon': if (conVistos.has(x)) conVistos.delete(x); else conVistos.add(x); draw(); break;
     case 'ligver': { const s = ligue[A] = ligue[A] || {}; s.ver = !s.ver; sv(K.ligue, ligue); draw(); break; }
+    case 'pfeita': {
+      const k = cw + '-' + cd, p = passos[k] = passos[k] || {}, chave = 'w:' + A;
+      if (p[chave]) delete p[chave]; else p[chave] = true;
+      sv(K.passos, passos);
+      if (itensDia(cw, cd).every(z => p['w:' + z.en]) && !isB(cw, cd, 1)) { blocos[bk(cw, cd, 1)] = true; sv(K.blocos, blocos); toast(completo(cw, cd) ? 'Dia concluído. Bom estudo!' : 'Palavras do dia concluídas'); }
+      draw();
+      break;
+    }
     case 'passo': {
       const k = cw + '-' + cd, p = passos[k] = passos[k] || {};
       if (p[x]) delete p[x]; else p[x] = true;
