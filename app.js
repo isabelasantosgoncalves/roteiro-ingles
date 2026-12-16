@@ -37,14 +37,18 @@ let adiados = load(K.adiados); // blocos passados para o dia seguinte: "semana-d
 /* Dia novo do ciclo (dez/2026): 0 leitura, 1 palavras, 2 escrita, 3 fala, 4 escuta, 5 gramática (seg e sex).
    No formato antigo o bloco 2 era o bloco do dia e o 3 a revisão de quarta/domingo. Converte as marcações do ciclo. */
 const NOVO_DO_ANTIGO = [5, 3, 2, 3, 5, 2, 4]; // por dia da semana: para onde vai o antigo bloco 2
+/* Dias já feitos nunca mudam: seg 14, ter 15 e qua 16/12 do ciclo ficam no formato antigo (o novo vale de 17/12 em diante). */
+const ANTIGO_ATE = PRE * N_DIA + 3; // índice do primeiro dia no formato novo
+const TIPO_ANTIGO = ['gramatica', 'fala', 'escrita', 'fala-det', 'revisao', 'escrita-longa', 'escuta']; // bloco 2 antigo de cada dia
 const migrarBlocos = o => {
   const n = {};
   for (const k of Object.keys(o)) {
     const p = k.split('-').map(Number), [w, d, b] = p;
-    if (w < PRE || b <= 1) { n[k] = o[k]; continue; }
+    if (w < PRE || b <= 1 || w * N_DIA + d < ANTIGO_ATE) { n[k] = o[k]; continue; }
     if (b === 2) n[w + '-' + d + '-' + NOVO_DO_ANTIGO[d]] = o[k];
   }
   for (let w = PRE; w < N_SEM; w++) for (let d = 0; d < N_DIA; d++) {
+    if (w * N_DIA + d < ANTIGO_ATE) continue;
     const velho = [0, 1, 2].concat(d === 2 || d === 6 ? [3] : []);
     if (velho.every(b => o[w + '-' + d + '-' + b])) for (let b = 0; b < (d === 0 || d === 4 ? 6 : 5); b++) n[w + '-' + d + '-' + b] = true;
   }
@@ -53,13 +57,39 @@ const migrarBlocos = o => {
 if (store.get(K.layout) !== '2') {
   blocos = migrarBlocos(blocos);
   for (const id of Object.keys(anot)) {
-    const n = anot[id]; if (!n || n.tipo === 'livre' || n.w < PRE || n.b !== 2) continue;
+    const n = anot[id]; if (!n || n.tipo === 'livre' || n.w < PRE || n.b !== 2 || n.w * N_DIA + n.d < ANTIGO_ATE) continue;
     const b = NOVO_DO_ANTIGO[n.d]; if (b === 5) continue;
     const novo = n.w + '-' + n.d + '-' + b; if (anot[novo]) continue;
     delete anot[id]; n.id = novo; n.b = b; n.tipo = ['', '', 'diario-e', 'diario-f', 'escuta-c'][b]; anot[novo] = n;
   }
-  store.set(K.blocos, JSON.stringify(blocos)); store.set(K.anot, JSON.stringify(anot)); store.set(K.layout, '2');
+  store.set(K.blocos, JSON.stringify(blocos)); store.set(K.anot, JSON.stringify(anot)); store.set(K.layout, '3');
 }
+/* volta as marcações dos dias já feitos que foram convertidos para o formato novo */
+const voltarAntigos = o => {
+  const n = Object.assign({}, o);
+  for (let i = PRE * N_DIA; i < ANTIGO_ATE; i++) {
+    const w = Math.floor(i / N_DIA), d = i % N_DIA, nb = d === 0 || d === 4 ? 6 : 5, k = b => w + '-' + d + '-' + b;
+    const tudo = [...Array(nb).keys()].every(b => o[k(b)]), b2 = !!o[k(NOVO_DO_ANTIGO[d])];
+    for (let b = 2; b <= 5; b++) delete n[k(b)];
+    if (tudo) [0, 1, 2].concat(d === 2 || d === 6 ? [3] : []).forEach(b => { n[k(b)] = true; });
+    else if (b2) n[k(2)] = true;
+  }
+  return n;
+};
+const voltarNotas = a => {
+  for (const id of Object.keys(a)) {
+    const n = a[id]; if (!n || n.tipo === 'livre' || n.w < PRE || n.w * N_DIA + n.d >= ANTIGO_ATE || !/^(diario-e|diario-f|escuta-c)$/.test(n.tipo)) continue;
+    if (n.b !== NOVO_DO_ANTIGO[n.d]) continue;
+    const velho = n.w + '-' + n.d + '-2'; if (id !== velho && a[velho]) continue;
+    delete a[id]; n.id = velho; n.b = 2; n.tipo = TIPO_ANTIGO[n.d]; a[velho] = n;
+  }
+};
+if (store.get(K.layout) === '2') {
+  blocos = voltarAntigos(blocos); voltarNotas(anot);
+  for (const k of Object.keys(adiados)) { const p = k.split('-').map(Number); if (p[0] * N_DIA + p[1] < ANTIGO_ATE) delete adiados[k]; }
+  store.set(K.blocos, JSON.stringify(blocos)); store.set(K.anot, JSON.stringify(anot)); store.set(K.adiados, JSON.stringify(adiados));
+}
+store.set(K.layout, '3');
 if (!fimC.check) fimC.check = {};
 if (!fimC.auto) fimC.auto = {};
 const sv = (k, o) => store.set(k, JSON.stringify(o));
@@ -112,16 +142,17 @@ const idxHoje = () => diasEntre(INI, hojeD());
 
 /* ---------- progresso ---------- */
 const bk = (w, d, b) => w + '-' + d + '-' + b;
+const antigo = (w, d) => ehPre(w) || idxDia(w, d) < ANTIGO_ATE;
 const isB = (w, d, b) => !!blocos[bk(w, d, b)] || !!adiados[bk(w, d, b)];
 /* quarta e domingo ganham um 4º bloco (revisão de gramática), só a partir da data configurada em roteiro.json */
-const temRevisao = (w, d) => ehPre(w) && R.revisaoGramatica.dias.includes(d) && dataDia(w, d) >= REV_INI;
+const temRevisao = (w, d) => antigo(w, d) && R.revisaoGramatica.dias.includes(d) && dataDia(w, d) >= REV_INI;
 /* ciclo: 5 blocos todo dia + gramática na segunda e na sexta */
-const gramDia = (w, d) => (ehPre(w) ? null : R.cicloDia.gramatica[d] || null);
-const NB = (w, d) => (ehPre(w) ? (temRevisao(w, d) ? 4 : 3) : 5 + (gramDia(w, d) ? 1 : 0));
+const gramDia = (w, d) => (antigo(w, d) ? null : R.cicloDia.gramatica[d] || null);
+const NB = (w, d) => (antigo(w, d) ? (temRevisao(w, d) ? 4 : 3) : 5 + (gramDia(w, d) ? 1 : 0));
 const anterior = (w, d) => { const i = idxDia(w, d) - 1; return i < PRE * N_DIA ? null : { w: Math.floor(i / N_DIA), d: i % N_DIA }; };
 const proximo = (w, d) => { const i = idxDia(w, d) + 1; return i >= N_SEM * N_DIA ? null : { w: Math.floor(i / N_DIA), d: i % N_DIA }; };
 /* bloco que veio de ontem (passado para hoje); no máximo um dia de atraso */
-const divida = (w, d, b) => { if (ehPre(w)) return null; const p = anterior(w, d); return p && adiados[bk(p.w, p.d, b)] ? p : null; };
+const divida = (w, d, b) => { if (antigo(w, d)) return null; const p = anterior(w, d); return p && adiados[bk(p.w, p.d, b)] ? p : null; };
 const nB = (w, d) => { let n = 0; for (let b = 0; b < NB(w, d); b++) if (isB(w, d, b)) n++; return n; };
 const completo = (w, d) => nB(w, d) === NB(w, d);
 const completoIdx = i => completo(Math.floor(i / N_DIA), i % N_DIA);
@@ -130,12 +161,12 @@ const wDone = w => R.dias.filter((_, d) => completo(w, d)).length;
 /* semanas preliminares e semanas com os 7 dias feitos saem do menu e da visão geral e ficam em Arquivadas */
 const arquivada = w => ehPre(w) || wDone(w) === N_DIA;
 const arquivadas = () => R.semanas.map((_, i) => i).filter(arquivada);
-const estMin = (w, d) => (ehPre(w)
+const estMin = (w, d) => (antigo(w, d)
   ? R.blocosFixos.leitura.min + R.blocosFixos.palavras.min + R.dias[d].bloco.min + (temRevisao(w, d) ? R.revisaoGramatica.min : 0)
   : R.cicloDia.blocos.reduce((s, x, b) => s + x.min * (divida(w, d, b) ? 2 : 1), 0) + (gramDia(w, d) ? gramDia(w, d).min : 0));
 /* nome curto do dia (faixa de dias e cabeçalho) */
 const DIN = (w, d) => R.cicloDia.dinamicas[R.cicloDia.escuta[d]];
-const rotuloDia = (w, d) => (ehPre(w) ? R.dias[d].bloco.nome : gramDia(w, d) ? gramDia(w, d).nome : DIN(w, d).nome);
+const rotuloDia = (w, d) => (antigo(w, d) ? R.dias[d].bloco.nome : gramDia(w, d) ? gramDia(w, d).nome : DIN(w, d).nome);
 function firstUndone(w) { const d = R.dias.findIndex((_, d) => !completo(w, d)); return d < 0 ? 0 : d; }
 function nextUp() { for (let w = PRE; w < N_SEM; w++) for (let d = 0; d < N_DIA; d++) if (!completo(w, d)) return { w, d }; return null; }
 function sequencia() {
@@ -355,7 +386,7 @@ document.addEventListener('toggle', e => {
 
 /* ---------- blocos de cada dia ---------- */
 function bloco(w, d, b) {
-  if (!ehPre(w)) return blocoCiclo(w, d, b);
+  if (!antigo(w, d)) return blocoCiclo(w, d, b);
   if (b === 3) return blocoRevisao(w, d);
   const S = R.semanas[w], dia = R.dias[d];
   if (b === 0) return blocoLeitura(w, d);
@@ -533,7 +564,7 @@ function taskHtml(w, d, b) {
 }
 
 function adiarHtml(w, d, b) {
-  if (ehPre(w) || b > 4 || !R.cicloDia.blocos[b].adiavel) return '';
+  if (antigo(w, d) || b > 4 || !R.cicloDia.blocos[b].adiavel) return '';
   const k = bk(w, d, b);
   if (adiados[k]) return `<p class="adiado">Passado para amanhã: o bloco de amanhã vem com este junto. <button class="btn ghost sm" data-act="adiar" data-a="${b}">Desfazer</button></p>`;
   if (blocos[k] || !proximo(w, d)) return '';
@@ -582,7 +613,7 @@ function renderWeek(anim) {
 
   const dia = R.dias[cd], ok = completo(cw, cd), last = cw === N_SEM - 1 && cd === N_DIA - 1;
   h += `<div class="cols"><section class="card" id="detail" aria-label="Plano do dia">
-      <div class="dayhead"><div><div class="eyebrow">${dia.nome} · ${dm(dataDia(cw, cd))} · ~${estMin(cw, cd)} min (estimativa)</div><h2>${esc(ehPre(cw) ? dia.bloco.nome : 'Diário, palavras e ' + rotuloDia(cw, cd).toLowerCase())}</h2></div>
+      <div class="dayhead"><div><div class="eyebrow">${dia.nome} · ${dm(dataDia(cw, cd))} · ~${estMin(cw, cd)} min (estimativa)</div><h2>${esc(antigo(cw, cd) ? dia.bloco.nome : 'Diário, palavras e ' + rotuloDia(cw, cd).toLowerCase())}</h2></div>
       <span class="progress-pill">${nB(cw, cd)}/${NB(cw, cd)}</span></div>
       ${pendente(cw, cd) ? '<p class="pendnote">Este dia ficou pendente. Você pode concluir quando quiser, sem bloquear os próximos.</p>' : ''}
       ${Array.from({ length: NB(cw, cd) }, (_, b) => taskHtml(cw, cd, b)).join('')}
@@ -874,9 +905,9 @@ function restoOv() {
     }).join('') : '<p class="note" style="margin:0">Nenhum quiz feito ainda. A primeira nota aparece depois do quiz de segunda.</p>'}</div>${mais('ov-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}`;
 
   h += `<div class="sec-head"><h2>Como é cada dia</h2><span class="sp"></span><span class="meta">igual em todas as semanas do ciclo · tempo é só estimativa</span></div>
-    <div class="card struct">${R.dias.map((dia, d) => { const g = R.cicloDia.gramatica[d], din = DIN(PRE, d);
+    <div class="card struct">${R.dias.map((dia, d) => { const g = R.cicloDia.gramatica[d], din = DIN(PRE + 1, d);
       const extra = [d === 1 ? 'shadowing antes da fala' : '', d === 2 ? 'Ligue as ideias' : '', d === 3 ? 'fala no formato DET' : '', d === 5 ? 'mini-resenha' : ''].filter(Boolean).join(' · ');
-      return `<div class="srow"><b>${dia.nome}</b><span>Escuta: ${esc(din.nome.toLowerCase())}${extra ? ' · ' + extra : ''}</span><span class="parts">${R.cicloDia.blocos.map(x => `<i>${esc(x.nome.split(' · ')[0])}<em>${x.min}'</em></i>`).join('')}${g ? `<i>${esc(g.nome)}<em>${g.min}'</em></i>` : ''}</span><span class="tot">~${estMin(PRE, d)} min</span></div>`; }).join('')}</div>
+      return `<div class="srow"><b>${dia.nome}</b><span>Escuta: ${esc(din.nome.toLowerCase())}${extra ? ' · ' + extra : ''}</span><span class="parts">${R.cicloDia.blocos.map(x => `<i>${esc(x.nome.split(' · ')[0])}<em>${x.min}'</em></i>`).join('')}${g ? `<i>${esc(g.nome)}<em>${g.min}'</em></i>` : ''}</span><span class="tot">~${estMin(PRE + 1, d)} min</span></div>`; }).join('')}</div>
     <p class="note">Sem tempo para algum bloco? Use <b>Hoje não dá · passar para amanhã</b> (leitura, escrita, fala e escuta). O dia não fica pendente, e o bloco de amanhã vem com o de hoje junto, no máximo um dia de atraso.</p></div>`;
   return h;
 }
@@ -950,7 +981,7 @@ function renderSabidas() {
 /* ---------- notas e vídeos ---------- */
 const palavrasDe = t => (String(t || '').match(/[A-Za-zÀ-ÿ0-9'’-]+/g) || []).length;
 const TIPOS_NOTA = ['escrita', 'escrita-longa', 'escuta', 'fala', 'fala-det'];
-const tipoDoBloco = (w, d, b) => (!ehPre(w) ? ([null, null, 'diario-e', 'diario-f', 'escuta-c'][b] || null) : b <= 1 || b === 3 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
+const tipoDoBloco = (w, d, b) => (!antigo(w, d) ? ([null, null, 'diario-e', 'diario-f', 'escuta-c'][b] || null) : b <= 1 || b === 3 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
 const idNota = (w, d, b) => w + '-' + d + '-' + b;
 const agoraISO = () => new Date().toISOString();
 const salvarAnot = () => sv(K.anot, anot);
@@ -1055,8 +1086,8 @@ function atualizarContagem() {
 }
 
 function renderDiario() {
-  const fimI = Math.min(Math.max(idxHoje(), PRE * N_DIA), N_SEM * N_DIA - 1), dias = [];
-  for (let i = fimI; i >= PRE * N_DIA; i--) dias.push({ w: Math.floor(i / N_DIA), d: i % N_DIA });
+  const fimI = Math.min(Math.max(idxHoje(), ANTIGO_ATE), N_SEM * N_DIA - 1), dias = [];
+  for (let i = fimI; i >= ANTIGO_ATE; i--) dias.push({ w: Math.floor(i / N_DIA), d: i % N_DIA });
   const linha = ({ w, d }) => {
     const ne = anot[idNota(w, d, 2)], nf = anot[idNota(w, d, 3)], dd = diaDiario(w, d), rs = d === 5;
     const pe = ne ? palavrasDe(ne.texto) : 0, vf = nf ? nf.videos.length : 0;
@@ -1109,7 +1140,7 @@ function renderNota() {
   const n = anot[nid]; if (!n) { view = 'notas'; return renderNotas(); }
   const livre = n.tipo === 'livre', m = livre ? {} : modeloNota(n.w, n.d, n.b);
   $('#main').innerHTML = `<div class="page nota"><header class="page-head"><div>
-      <div class="eyebrow">${esc(ctxNota(n))}${livre ? '' : ' · ' + esc(ehPre(n.w) ? R.dias[n.d].bloco.nome : bloco(n.w, n.d, n.b).titulo)}</div>
+      <div class="eyebrow">${esc(ctxNota(n))}${livre ? '' : ' · ' + esc(antigo(n.w, n.d) ? R.dias[n.d].bloco.nome : bloco(n.w, n.d, n.b).titulo)}</div>
       ${livre ? `<input class="ntit" id="ntit" value="${esc(n.titulo)}" aria-label="Título da nota">` : `<h1 class="display sm">${titleHl(n.titulo)}</h1>`}</div>
       <div class="head-meta">${livre ? '' : `<button class="btn ghost sm" data-act="notadia">${ic('left', '', 15)}Voltar ao dia</button>`}<button class="btn ghost sm" data-act="notas">Todas as notas</button></div></header>
     <div class="cols"><section class="card">${m.cab ? `<div class="ncab">${m.cab}</div>` : ''}
@@ -1213,7 +1244,7 @@ function paintTheme() { const d = curDark(); $('#themeBtn').innerHTML = `${ic(d 
 
 /* ---------- backup e restauração do progresso ---------- */
 function backup() {
-  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 6, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC, anotacoes: anot, revisoes: revs, errosRevisao: errosRev, cards, trocas, sabidas, passos, ligue, adiados, layout: 2 }, null, 2));
+  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 6, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC, anotacoes: anot, revisoes: revs, errosRevisao: errosRev, cards, trocas, sabidas, passos, ligue, adiados, layout: 3 }, null, 2));
   toast('Backup salvo');
 }
 $('#file').addEventListener('change', e => {
@@ -1224,7 +1255,8 @@ $('#file').addEventListener('change', e => {
       const j = JSON.parse(r.result);
       if (!j || j.app !== 'roteiro-ingles' || !j.blocos) throw new Error('formato');
       let n = 0;
-      const jb = j.layout === 2 ? j.blocos : migrarBlocos(j.blocos);
+      const jb = j.layout === 3 ? j.blocos : j.layout === 2 ? voltarAntigos(j.blocos) : migrarBlocos(j.blocos);
+      if (j.layout === 2 && j.anotacoes && typeof j.anotacoes === 'object') voltarNotas(j.anotacoes);
       for (const k of Object.keys(jb)) if (/^[0-7]-[0-6]-[0-5]$/.test(k) && jb[k] === true) { if (!blocos[k]) n++; blocos[k] = true; }
       for (const s of Object.keys(j.notas || {})) {
         const atual = notas[s] = notas[s] || [];
@@ -1246,7 +1278,7 @@ $('#file').addEventListener('change', e => {
         const x = j.anotacoes[id];
         if (!x || typeof x !== 'object' || typeof x.texto !== 'string') continue;
         const livre = x.tipo === 'livre';
-        if (!livre && !(Number.isInteger(x.w) && x.w >= 0 && x.w < N_SEM && Number.isInteger(x.d) && x.d >= 0 && x.d < N_DIA && Number.isInteger(x.b) && x.b >= 0 && x.b <= 2)) continue;
+        if (!livre && !(Number.isInteger(x.w) && x.w >= 0 && x.w < N_SEM && Number.isInteger(x.d) && x.d >= 0 && x.d < N_DIA && Number.isInteger(x.b) && x.b >= 0 && x.b <= 4)) continue;
         const atual = anot[id];
         if (atual && String(atual.atualizado) >= String(x.atualizado)) continue;
         const todos = Array.isArray(x.videos) ? x.videos.filter(v => v && typeof v.id === 'string') : [];
@@ -1262,7 +1294,7 @@ $('#file').addEventListener('change', e => {
       if (obj(j.trocas)) for (const k of Object.keys(j.trocas)) if (/^[0-7]-[0-6]-\d+$/.test(k) && typeof j.trocas[k] === 'string' && daReserva(j.trocas[k])) trocas[k] = j.trocas[k];
       if (obj(j.passos)) for (const k of Object.keys(j.passos)) if (/^[0-7]-[0-6]$/.test(k) && obj(j.passos[k])) { const p = passos[k] = passos[k] || {}; for (const n of Object.keys(j.passos[k])) if (j.passos[k][n] === true && (/^[1-4]$/.test(n) || /^w:.{1,60}$/.test(n))) p[n] = true; }
       if (obj(j.ligue)) for (const k of Object.keys(j.ligue)) if (/^[0-7]-\d+$/.test(k) && obj(j.ligue[k]) && !(ligue[k] && ligue[k].t)) ligue[k] = { t: String(j.ligue[k].t || ''), ver: !!j.ligue[k].ver };
-      if (j.layout === 2 && j.adiados && typeof j.adiados === 'object') for (const k of Object.keys(j.adiados)) if (/^[2-7]-[0-6]-[0-4]$/.test(k) && j.adiados[k] === true && !blocos[k]) adiados[k] = true;
+      if (j.layout >= 2 && j.adiados && typeof j.adiados === 'object') for (const k of Object.keys(j.adiados)) if (/^[2-7]-[0-6]-[0-4]$/.test(k) && j.adiados[k] === true && !blocos[k] && !antigo(+k[0], +k[2])) adiados[k] = true;
       [[K.cards, cards], [K.sabidas, sabidas], [K.trocas, trocas], [K.passos, passos], [K.ligue, ligue], [K.adiados, adiados]].forEach(([k, o]) => sv(k, o));
       salvarAnot();
       saveAll(); draw();
